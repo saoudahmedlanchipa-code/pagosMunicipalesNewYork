@@ -1,0 +1,38 @@
++<div class="login-wrapper">
+  <div class="login-card">
+    <h2 class="text-center mb-4">Iniciar Sesión</h2>
+    
+    <form>
+      <div class="form-group mb-3">
+        <label class="mb-1 text-muted">Usuario</label>
+        <!-- Form-control de Bootstrap para inputs bonitos -->
+        <input type="text" class="form-control" name="usuario" placeholder="Ingrese su usuario" [(ngModel)]="usuarioInput">
+      </div>
+      
+      <div class="form-group mb-4">
+        <label class="mb-1 text-muted">Contraseña</label>
+        <input type="password" class="form-control" name="password" placeholder="Ingrese su contraseña" [(ngModel)]="passwordInput">
+      </div>
+      
+      <!-- w-100 hace que el botón ocupe todo el ancho -->
+      <button type="button" class="btn btn-primary w-100" (click)="iniciarSesion()">
+        Ingresar
+      </button>
+    </form>
+    
+    <!-- Mensaje de alerta condicional -->
+    <div *ngIf="mostrarMensaje" class="alert alert-info mt-3 text-center">
+      <b>{{ mensaje }}</b>
+    </div>
+
+    <!-- Nueva sección de registro que pediste -->
+    <div class="text-center mt-4 pt-4 border-top">
+      <p class="text-muted mb-2">¿No tienes cuenta?</p>
+      <!-- routerLink="/register" es la magia que te lleva a la otra ventana sin recargar la página -->
+      <button class="btn btn-outline-secondary w-100" routerLink="/register">
+        Crea una aquí
+      </button>
+    </div>
+
+  </div>
+</div>
