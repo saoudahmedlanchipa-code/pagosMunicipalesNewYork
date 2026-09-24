@@ -6,12 +6,14 @@ import { AppRoutingModule } from './app-routing.module'; // <-- Módulo impresci
 import { AppComponent } from './app.component';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
+import { PerfilComponent } from './components/perfil/perfil.component';   // ← trae el componente
 
 @NgModule({
   declarations: [
     AppComponent,
     LoginComponent,
     RegisterComponent
+    PerfilComponent            
   ],
   imports: [
     BrowserModule,
