@@ -4,16 +4,18 @@ import { FormsModule } from '@angular/forms'; // <-- Módulo imprescindible para
 
 import { AppRoutingModule } from './app-routing.module'; // <-- Módulo imprescindible para <router-outlet>
 import { AppComponent } from './app.component';
+import { PerfilComponent } from './components/perfil/perfil.component';
+import { UsuarioViewComponent } from './components/usuario-view/usuario-view.component';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
-import { PerfilComponent } from './components/perfil/perfil.component';   // ← trae el componente
 
 @NgModule({
   declarations: [
     AppComponent,
+    PerfilComponent,
+    UsuarioViewComponent,
     LoginComponent,
     RegisterComponent
-    PerfilComponent            
   ],
   imports: [
     BrowserModule,
