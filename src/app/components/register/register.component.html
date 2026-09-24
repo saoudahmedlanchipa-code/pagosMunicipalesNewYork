@@ -1,0 +1,55 @@
+<div class="register-wrapper">
+  <div class="register-card">
+    <h2 class="text-center mb-4">Crear Cuenta</h2>
+    
+    <form>
+      <div class="row">
+        <div class="col-md-6 form-group mb-3">
+          <label class="mb-1 text-muted">Nombre</label>
+          <input type="text" class="form-control" name="nombre" placeholder="Ej: Juan" [(ngModel)]="nombreInput">
+        </div>
+        <div class="col-md-6 form-group mb-3">
+          <label class="mb-1 text-muted">Apellido</label>
+          <input type="text" class="form-control" name="apellido" placeholder="Ej: Pérez" [(ngModel)]="apellidoInput">
+        </div>
+      </div>
+      
+      <div class="form-group mb-3">
+        <label class="mb-1 text-muted">Usuario</label>
+        <input type="text" class="form-control" name="usuario" placeholder="Ej: admin123" [(ngModel)]="usuarioInput">
+      </div>
+
+      <div class="form-group mb-3">
+        <label class="mb-1 text-muted">Correo Electrónico</label>
+        <input type="email" class="form-control" name="correo" placeholder="correo@ejemplo.com" [(ngModel)]="correoInput">
+      </div>
+      
+      <div class="form-group mb-3">
+        <label class="mb-1 text-muted">Contraseña</label>
+        <input type="password" class="form-control" name="password" placeholder="Crea una contraseña" [(ngModel)]="passwordInput">
+      </div>
+
+      <!-- Campo de archivo para la foto (Opcional) -->
+      <div class="form-group mb-4">
+        <label class="mb-1 text-muted">Foto de perfil <span style="font-size: 0.85em;">(Opcional)</span></label>
+        <input type="file" class="form-control" name="fotoPerfil" accept="image/*">
+      </div>
+      
+      <button type="button" class="btn btn-primary w-100" (click)="registrarUsuario()">
+        Registrarse
+      </button>
+    </form>
+    
+    <div *ngIf="mostrarMensaje" class="alert alert-info mt-3 text-center">
+      <b>{{ mensaje }}</b>
+    </div>
+
+    <div class="text-center mt-4 pt-4 border-top">
+      <p class="text-muted mb-2">¿Ya tienes una cuenta?</p>
+      <button class="btn btn-outline-secondary w-100" routerLink="/">
+        Volver a Iniciar Sesión
+      </button>
+    </div>
+
+  </div>
+</div>
