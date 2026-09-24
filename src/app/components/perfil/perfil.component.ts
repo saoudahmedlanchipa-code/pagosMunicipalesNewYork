@@ -1,8 +1,8 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
 
-import { IPerfil } from 'src/app/interfaces/perfil.interface';
 import { PerfilService } from 'src/app/services/perfil.service';
+import { Usuario } from 'src/app/shared/models';
 
 @Component({
   selector: 'app-perfil',
@@ -12,26 +12,30 @@ import { PerfilService } from 'src/app/services/perfil.service';
 export class PerfilComponent implements OnInit, OnDestroy {
   @ViewChild('inputImagen') inputImagen!: ElementRef<HTMLInputElement>;
 
-  public perfil: IPerfil = { nombre: '', correo: '', imagen: '' };
-  public perfilEditado: IPerfil = { nombre: '', correo: '', imagen: '' };
+  public usuario!: Usuario;
+  public usuarioEditado!: Usuario;
+  // La imagen no está en el modelo Usuario del grupo, por eso vive solo en esta vista
+  public imagen: string = '';
+  public imagenEditada: string = '';
   public editando: boolean = false;
-  private perfilSubscription: Subscription = new Subscription();
+  private usuarioSubscription: Subscription = new Subscription();
 
   constructor(private perfilService: PerfilService) {}
 
   ngOnInit(): void {
-    this.perfilSubscription = this.perfilService
-      .getPerfil$()
-      .subscribe((perfil) => (this.perfil = perfil));
+    this.usuarioSubscription = this.perfilService
+      .getUsuario$()
+      .subscribe((usuario) => (this.usuario = usuario));
   }
 
   ngOnDestroy(): void {
-    if (this.perfilSubscription) this.perfilSubscription.unsubscribe();
+    if (this.usuarioSubscription) this.usuarioSubscription.unsubscribe();
   }
 
   public editar(): void {
-    // Copia para no cambiar el perfil real hasta que se guarde
-    this.perfilEditado = { ...this.perfil };
+    // Copias para no cambiar los datos reales hasta que se guarde
+    this.usuarioEditado = { ...this.usuario };
+    this.imagenEditada = this.imagen;
     this.editando = true;
   }
 
@@ -40,7 +44,8 @@ export class PerfilComponent implements OnInit, OnDestroy {
   }
 
   public guardar(): void {
-    this.perfilService.actualizarPerfil(this.perfilEditado);
+    this.perfilService.actualizarUsuario(this.usuarioEditado);
+    this.imagen = this.imagenEditada;
     this.editando = false;
   }
 
@@ -53,7 +58,7 @@ export class PerfilComponent implements OnInit, OnDestroy {
     if (!archivo) return;
 
     const lector = new FileReader();
-    lector.onload = () => (this.perfilEditado.imagen = lector.result as string);
+    lector.onload = () => (this.imagenEditada = lector.result as string);
     lector.readAsDataURL(archivo);
   }
 }

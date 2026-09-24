@@ -4,15 +4,15 @@
   <!-- MODO VER -->
   <div *ngIf="!editando; else modoEditar" class="perfil__tarjeta">
     <div class="perfil__avatar">
-      <img *ngIf="perfil.imagen; else iconoDefecto" [src]="perfil.imagen" alt="Imagen de perfil">
+      <img *ngIf="imagen; else iconoDefecto" [src]="imagen" alt="Imagen de perfil">
     </div>
 
     <div class="perfil__datos">
       <p class="perfil__etiqueta">Nombre</p>
-      <p class="perfil__valor">{{ perfil.nombre }}</p>
+      <p class="perfil__valor">{{ usuario.nombre }} {{ usuario.apellido }}</p>
 
       <p class="perfil__etiqueta">Correo electrónico</p>
-      <p class="perfil__valor">{{ perfil.correo }}</p>
+      <p class="perfil__valor">{{ usuario.email }}</p>
 
       <button type="button" class="boton boton--primario" (click)="editar()">Editar perfil</button>
     </div>
@@ -23,7 +23,7 @@
     <form class="perfil__tarjeta" #perfilForm="ngForm" (ngSubmit)="guardar()">
       <div class="perfil__avatar-editar">
         <div class="perfil__avatar">
-          <img *ngIf="perfilEditado.imagen; else iconoDefecto" [src]="perfilEditado.imagen" alt="Imagen de perfil">
+          <img *ngIf="imagenEditada; else iconoDefecto" [src]="imagenEditada" alt="Imagen de perfil">
         </div>
         <button type="button" class="boton boton--secundario" (click)="elegirImagen()">Cambiar imagen</button>
         <input #inputImagen type="file" accept="image/*" hidden (change)="cambiarImagen($event)">
@@ -31,16 +31,22 @@
 
       <div class="perfil__datos">
         <label for="nombre" class="perfil__etiqueta">Nombre</label>
-        <input id="nombre" name="nombre" type="text" class="campo" required minlength="3"
-               [(ngModel)]="perfilEditado.nombre" #nombre="ngModel"
+        <input id="nombre" name="nombre" type="text" class="campo" required minlength="2"
+               [(ngModel)]="usuarioEditado.nombre" #nombre="ngModel"
                [class.campo--error]="nombre.invalid && nombre.touched">
-        <p *ngIf="nombre.invalid && nombre.touched" class="error">✕ Ingresa un nombre de al menos 3 letras</p>
+        <p *ngIf="nombre.invalid && nombre.touched" class="error">✕ Ingresa un nombre de al menos 2 letras</p>
 
-        <label for="correo" class="perfil__etiqueta">Correo electrónico</label>
-        <input id="correo" name="correo" type="email" class="campo" required email
-               [(ngModel)]="perfilEditado.correo" #correo="ngModel"
-               [class.campo--error]="correo.invalid && correo.touched">
-        <p *ngIf="correo.invalid && correo.touched" class="error">✕ Ingresa un correo válido, por ejemplo nombre@dominio.cl</p>
+        <label for="apellido" class="perfil__etiqueta">Apellido</label>
+        <input id="apellido" name="apellido" type="text" class="campo" required minlength="2"
+               [(ngModel)]="usuarioEditado.apellido" #apellido="ngModel"
+               [class.campo--error]="apellido.invalid && apellido.touched">
+        <p *ngIf="apellido.invalid && apellido.touched" class="error">✕ Ingresa un apellido de al menos 2 letras</p>
+
+        <label for="email" class="perfil__etiqueta">Correo electrónico</label>
+        <input id="email" name="email" type="email" class="campo" required email
+               [(ngModel)]="usuarioEditado.email" #email="ngModel"
+               [class.campo--error]="email.invalid && email.touched">
+        <p *ngIf="email.invalid && email.touched" class="error">✕ Ingresa un correo válido, por ejemplo nombre@dominio.cl</p>
 
         <div class="perfil__botones">
           <button type="submit" class="boton boton--primario" [disabled]="perfilForm.invalid">Guardar</button>

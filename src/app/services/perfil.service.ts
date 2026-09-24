@@ -1,24 +1,27 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
-import { IPerfil } from '../interfaces/perfil.interface';
+import { RolUsuario, Usuario } from 'src/app/shared/models';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PerfilService {
-  // Datos de prueba mientras no tengamos backend
-  private perfil$: BehaviorSubject<IPerfil> = new BehaviorSubject<IPerfil>({
-    nombre: 'Juanito perez',
-    correo: 'juanito.perez@mail.com',
-    imagen: '',
+  // Datos de prueba mientras el login no esté conectado
+  private usuario$: BehaviorSubject<Usuario> = new BehaviorSubject<Usuario>({
+    id: '1',
+    rut: '12.345.678-9',
+    nombre: 'Juanito',
+    apellido: 'Pérez',
+    email: 'juanito.perez@mail.com',
+    rol: RolUsuario.CIUDADANO,
   });
 
-  public getPerfil$(): Observable<IPerfil> {
-    return this.perfil$.asObservable();
+  public getUsuario$(): Observable<Usuario> {
+    return this.usuario$.asObservable();
   }
 
-  public actualizarPerfil(perfil: IPerfil): void {
-    this.perfil$.next({ ...perfil });
+  public actualizarUsuario(usuario: Usuario): void {
+    this.usuario$.next({ ...usuario });
   }
 }
