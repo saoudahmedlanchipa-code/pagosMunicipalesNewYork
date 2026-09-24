@@ -4,11 +4,13 @@ import { FormsModule } from '@angular/forms';                              // ‚Ü
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { RegisterComponent } from './components/register/register.component';
 import { PerfilComponent } from './components/perfil/perfil.component';   // ‚Üê trae el componente
 
 @NgModule({
   declarations: [
     AppComponent,
+    RegisterComponent
     PerfilComponent            
   ],
   imports: [

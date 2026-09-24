@@ -1,9 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { PerfilComponent } from './components/perfil/perfil.component';   
+import { LoginComponent } from './login/login.component';
+import { RegisterComponent } from './register/register.component';
 
 const routes: Routes = [
-  { path: 'perfil', component: PerfilComponent }                          
+  { path: '', component: LoginComponent }, // La ruta por defecto será el Login
+  { path: 'register', component: RegisterComponent }, // La ruta para el registro
+  { path: '**', redirectTo: '', pathMatch: 'full' } // Si escriben una URL que no existe, los regresa al login
 ];
 
 @NgModule({
