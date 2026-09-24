@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AuthService } from '../../auth.service'; // Importamos el servicio
 
 @Component({
   selector: 'app-register',
@@ -15,9 +16,23 @@ export class RegisterComponent {
   public mensaje: string = '';
   public mostrarMensaje: boolean = false;
 
+  // Inyectamos AuthService en el constructor
+  constructor(private authService: AuthService) {}
+
   public registrarUsuario(): void {
     if (this.nombreInput && this.apellidoInput && this.usuarioInput && this.correoInput && this.passwordInput) {
-      this.mensaje = `¡Cuenta creada con éxito para el usuario ${this.usuarioInput}!`;
+      
+      const nuevoUsuario = {
+        usuario: this.usuarioInput,
+        password: this.passwordInput,
+        nombre: this.nombreInput,
+        correo: this.correoInput
+      };
+
+      // Guardamos en el servicio centralizado
+      this.authService.registrarUsuario(nuevoUsuario);
+
+      this.mensaje = `¡Cuenta creada con éxito para ${this.usuarioInput}! Ya puedes volver e iniciar sesión.`;
     } else {
       this.mensaje = 'Por favor, completa todos los campos obligatorios.';
     }
