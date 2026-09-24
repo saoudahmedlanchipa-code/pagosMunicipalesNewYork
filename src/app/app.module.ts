@@ -4,12 +4,14 @@ import { FormsModule } from '@angular/forms';                              // �
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { PerfilComponent } from './components/perfil/perfil.component';   // ← trae el componente
+import { PerfilComponent } from './components/perfil/perfil.component';
+import { UsuarioViewComponent } from './components/usuario-view/usuario-view.component';   // ← trae el componente
 
 @NgModule({
   declarations: [
     AppComponent,
-    PerfilComponent            
+    PerfilComponent,
+    UsuarioViewComponent            
   ],
   imports: [
     BrowserModule,
