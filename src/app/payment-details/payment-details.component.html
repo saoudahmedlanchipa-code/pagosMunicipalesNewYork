@@ -1,0 +1,39 @@
+<div class="contenedor-fondo">
+  <div class="tarjeta-pago">
+    <header class="encabezado-tarjeta">
+      <h1>Datos de pago</h1>
+      <div class="iconos-encabezado">
+        <div class="icono icono-usuario">
+          <svg viewBox="0 0 24 24" fill="black" width="35px" height="35px"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+        <div class="icono icono-carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" width="35px" height="35px"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span class="contador-carrito">2</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="caja-metodos-pago">
+      <p class="titulo-metodos">Seleccione metodo de pago:</p>
+      
+      <label class="opcion-radio">
+        Tarjeta de debito
+        <input type="radio" name="paymentMethod" value="debito">
+      </label>
+      
+      <label class="opcion-radio">
+        Tarjeta de credito
+        <input type="radio" name="paymentMethod" value="credito" checked>
+      </label>
+      
+      <label class="opcion-radio">
+        Transferencia directa
+        <input type="radio" name="paymentMethod" value="transferencia">
+      </label>
+    </div>
+
+    <div class="seccion-accion">
+      <button class="btn-confirmar">Confirmar pago</button>
+    </div>
+  </div>
+</div>
