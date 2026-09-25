@@ -1,28 +1,16 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <div class="container-fluid">
-    <div class="navbar-nav me-auto">
-      <a class="nav-link" href="#">Menú</a>
-      <a class="nav-link" href="#">Deudas</a>
-      <a class="nav-link" href="#">Comprar</a>
-    </div>
-    <div class="d-flex align-items-center">
-      <i class="bi bi-person-fill fs-3 me-3"></i>
-      <div class="position-relative">
-        <i class="bi bi-cart fs-3"></i>
-        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-secondary">
-          {{ cantidadCarrito }}
-        </span>
-      </div>
-    </div>
-  </div>
-</nav>
+<app-navbar></app-navbar>
 
 <div class="container mt-5 text-center">
   <h1 class="mb-5">Municipalidad de nueva York</h1>
 
   <div class="d-flex justify-content-center gap-4 mb-5">
-    <button class="btn btn-danger btn-lg px-5 py-3">Deudas</button>
-    <button class="btn btn-success btn-lg px-5 py-3">Comprar Certificados</button>
+    <button class="btn btn-danger btn-lg px-5 py-3" (click)="irADeudas()">
+      Deudas
+    </button>
+
+    <button class="btn btn-success btn-lg px-5 py-3" (click)="irAComprar()">
+      Comprar Certificados
+    </button>
   </div>
 
   <img src="assets/img/bandera-usa.png" alt="Bandera Estados Unidos" width="250" class="img-fluid border">
