@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms'; // <-- Módulo imprescindible para [(ngModel)]
 
-import { AppRoutingModule } from './app-routing.module'; // <-- Módulo imprescindible para 
+import { AppRoutingModule } from './app-routing.module'; // <-- Módulo imprescindible para rutas
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { DeudasComponent } from './components/deudas/deudas.component';
@@ -17,8 +17,8 @@ import { UsuarioViewComponent } from './components/usuario-view/usuario-view.com
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
 
-// 1. Importación de tu nuevo componente
-import { PaymentDetailsComponent } from './payment-details/payment-details.component';
+// 1. Importación actualizada de tu nuevo componente
+import { PortalPagosComponent } from './components/portal-pagos/portal-pagos.component';
 
 @NgModule({
   declarations: [
@@ -35,8 +35,8 @@ import { PaymentDetailsComponent } from './payment-details/payment-details.compo
     UsuarioViewComponent,
     LoginComponent,
     RegisterComponent,
-    // 2. Declaración de tu nuevo componente
-    PaymentDetailsComponent
+    // 2. Declaración actualizada de tu nuevo componente
+    PortalPagosComponent
   ],
   imports: [
     BrowserModule,
