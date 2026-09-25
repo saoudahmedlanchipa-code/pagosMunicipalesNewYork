@@ -1,0 +1,11 @@
+<h2>Tu Carrito de Compras</h2>
+
+<div *ngIf="productosCarrito.length === 0">
+  <p>El carrito está vacío.</p>
+</div>
+
+<ul *ngIf="productosCarrito.length > 0">
+  <li *ngFor="let item of productosCarrito">
+    {{ item.nombre }} - ${{ item.precio }}
+  </li>
+</ul>

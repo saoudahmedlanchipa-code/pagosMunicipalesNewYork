@@ -4,6 +4,9 @@ import { FormsModule } from '@angular/forms'; // <-- Módulo imprescindible para
 
 import { AppRoutingModule } from './app-routing.module'; // <-- Módulo imprescindible para 
 import { AppComponent } from './app.component';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { DeudasComponent } from './components/deudas/deudas.component';
+import { CarritoComponent } from './components/carrito/carrito.component';
 import { AdminPanelComponent } from './components/admin-panel/admin-panel.component';
 import { TarifasComponent } from './components/tarifas/tarifas.component';
 import { ConveniosComponent } from './components/convenios/convenios.component';
@@ -20,6 +23,9 @@ import { PaymentDetailsComponent } from './payment-details/payment-details.compo
 @NgModule({
   declarations: [
     AppComponent,
+    NavbarComponent,
+    DeudasComponent,
+    CarritoComponent
     AdminPanelComponent,
     TarifasComponent,
     ConveniosComponent,

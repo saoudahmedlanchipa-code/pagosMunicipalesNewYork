@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { DeudasComponent } from './components/deudas/deudas.component';
+import { CarritoComponent } from './components/carrito/carrito.component';
 import { AdminPanelComponent } from './components/admin-panel/admin-panel.component';
 import { TarifasComponent } from './components/tarifas/tarifas.component';
 import { ConveniosComponent } from './components/convenios/convenios.component';
@@ -8,6 +10,8 @@ import { ReportesComponent } from './components/reportes/reportes.component';
 import { UsuarioViewComponent } from './components/usuario-view/usuario-view.component';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
+
+
 const routes: Routes = [
   { path: 'admin',
   component: AdminPanelComponent,
@@ -22,6 +26,8 @@ const routes: Routes = [
   { path: 'register', component: RegisterComponent },
   { path: 'usuario', component: UsuarioViewComponent },
   { path: '**', redirectTo: '', pathMatch: 'full' }
+  { path:'deudas', component: DeudasComponent},
+  { path:'carrito', component: CarritoComponent},
   ];
 
 
