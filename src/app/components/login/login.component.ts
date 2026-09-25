@@ -19,6 +19,7 @@ export class LoginComponent {
 
     if (esValido) {
       this.mensaje = `¡Inicio de sesión exitoso! Bienvenido ${this.usuarioInput}.`;
+      
     } else {
       this.mensaje = 'Usuario o contraseña incorrectos.';
     }

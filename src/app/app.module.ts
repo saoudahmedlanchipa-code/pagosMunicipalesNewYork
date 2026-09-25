@@ -25,7 +25,7 @@ import { PaymentDetailsComponent } from './payment-details/payment-details.compo
     AppComponent,
     NavbarComponent,
     DeudasComponent,
-    CarritoComponent
+    CarritoComponent,
     AdminPanelComponent,
     TarifasComponent,
     ConveniosComponent,

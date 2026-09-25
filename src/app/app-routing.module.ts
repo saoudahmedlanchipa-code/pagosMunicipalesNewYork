@@ -25,7 +25,7 @@ const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'usuario', component: UsuarioViewComponent },
-  { path: '**', redirectTo: '', pathMatch: 'full' }
+  { path: '**', redirectTo: '', pathMatch: 'full' },
   { path:'deudas', component: DeudasComponent},
   { path:'carrito', component: CarritoComponent},
   ];
