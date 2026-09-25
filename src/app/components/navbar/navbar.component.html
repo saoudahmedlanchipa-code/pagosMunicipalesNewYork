@@ -1,6 +1,20 @@
-<nav>
-  <button (click)="irAMenu()">Menú</button>
-  <button (click)="irAComprar()">Deudas</button>
-  <button (click)="irAlCarrito()">🛒 Ver Carrito</button>
-  <button (click)="irAPerfil()">Perfil</button>
+<nav class="usa-nav-container">
+  
+
+  <div class="usa-logo-container">
+    <a (click)="irAMenu()" class="usa-logo-link" style="cursor: pointer;">
+      <img src="assets/img/bandera-usa.png" alt="usa.gov logo" class="usa-logo-img">
+    </a>
+  </div>
+
+
+
+
 </nav>
+
+  <div class="usa-links-list">
+    <button class="nav-btn" (click)="irAMenu()">Menú</button>
+    <button class="nav-btn" (click)="irAComprar()">Deudas</button>
+    <button class="nav-btn" (click)="irAlCarrito()">🛒 Ver Carrito</button>
+    <button class="nav-btn" (click)="irAPerfil()">Perfil</button>
+  </div>
