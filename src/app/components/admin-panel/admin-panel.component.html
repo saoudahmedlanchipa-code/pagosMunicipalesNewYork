@@ -1,0 +1,14 @@
+<header class="barra-superior">
+  <h2>Panel de Administración Municipal</h2>
+  <nav class="menu-navegacion">
+    <a routerLink="/admin/tarifas">Tarifas y Conceptos</a>
+    <a routerLink="/admin/convenios">Convenios y Condonaciones</a>
+    <a routerLink="/admin/estado-cuenta">Estado de Cuenta</a>
+    <a routerLink="/admin/reportes">Reportes de Recaudación</a>
+  </nav>
+</header>
+
+<!-- Aquí se proyectará la vista de la opción seleccionada -->
+<main class="contenedor-vistas">
+  <router-outlet></router-outlet>
+</main>

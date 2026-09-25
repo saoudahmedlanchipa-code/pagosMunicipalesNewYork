@@ -1,11 +1,24 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms'; // <-- Módulo imprescindible para [(ngModel)]
 
-import { AppRoutingModule } from './app-routing.module';
+import { AppRoutingModule } from './app-routing.module'; // <-- Módulo imprescindible para 
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { DeudasComponent } from './components/deudas/deudas.component';
 import { CarritoComponent } from './components/carrito/carrito.component';
+import { AdminPanelComponent } from './components/admin-panel/admin-panel.component';
+import { TarifasComponent } from './components/tarifas/tarifas.component';
+import { ConveniosComponent } from './components/convenios/convenios.component';
+import { EstadoCuentaComponent } from './components/estado-cuenta/estado-cuenta.component';
+import { ReportesComponent } from './components/reportes/reportes.component';
+import { PerfilComponent } from './components/perfil/perfil.component';
+import { UsuarioViewComponent } from './components/usuario-view/usuario-view.component';
+import { LoginComponent } from './components/login/login.component';
+import { RegisterComponent } from './components/register/register.component';
+
+// 1. Importación de tu nuevo componente
+import { PaymentDetailsComponent } from './payment-details/payment-details.component';
 
 @NgModule({
   declarations: [
@@ -13,10 +26,22 @@ import { CarritoComponent } from './components/carrito/carrito.component';
     NavbarComponent,
     DeudasComponent,
     CarritoComponent
+    AdminPanelComponent,
+    TarifasComponent,
+    ConveniosComponent,
+    EstadoCuentaComponent,
+    ReportesComponent,
+    PerfilComponent,
+    UsuarioViewComponent,
+    LoginComponent,
+    RegisterComponent,
+    // 2. Declaración de tu nuevo componente
+    PaymentDetailsComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
