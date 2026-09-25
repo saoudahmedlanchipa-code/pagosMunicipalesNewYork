@@ -10,6 +10,7 @@ import { ReportesComponent } from './components/reportes/reportes.component';
 import { UsuarioViewComponent } from './components/usuario-view/usuario-view.component';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
+import { PerfilComponent } from './components/perfil/perfil.component';
 import { PortalPagosComponent } from './components/portal-pagos/portal-pagos.component';
 
 
@@ -29,6 +30,7 @@ const routes: Routes = [
   { path: 'usuario', component: UsuarioViewComponent },
   { path:'deudas', component: DeudasComponent},
   { path:'carrito', component: CarritoComponent},
+  { path:'perfil', component: PerfilComponent},
   { path: '**', redirectTo: '', pathMatch: 'full' }
   ];
 

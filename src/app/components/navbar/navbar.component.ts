@@ -14,8 +14,17 @@ export class NavbarComponent {
   }
 
   irAComprar() {
-    this.router.navigateByUrl('/comprar');
+    this.router.navigateByUrl('/deudas');
   }
+
+  irAPerfil() {
+    this.router.navigateByUrl('/perfil');
+  }
+
+  irAMenu() {
+    this.router.navigateByUrl('/usuario');
+  }
+
 
 
 
