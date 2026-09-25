@@ -4,6 +4,11 @@ import { FormsModule } from '@angular/forms'; // <-- Módulo imprescindible para
 
 import { AppRoutingModule } from './app-routing.module'; // <-- Módulo imprescindible para <router-outlet>
 import { AppComponent } from './app.component';
+import { AdminPanelComponent } from './components/admin-panel/admin-panel.component';
+import { TarifasComponent } from './components/tarifas/tarifas.component';
+import { ConveniosComponent } from './components/convenios/convenios.component';
+import { EstadoCuentaComponent } from './components/estado-cuenta/estado-cuenta.component';
+import { ReportesComponent } from './components/reportes/reportes.component';
 import { PerfilComponent } from './components/perfil/perfil.component';
 import { UsuarioViewComponent } from './components/usuario-view/usuario-view.component';
 import { LoginComponent } from './components/login/login.component';
@@ -12,6 +17,11 @@ import { RegisterComponent } from './components/register/register.component';
 @NgModule({
   declarations: [
     AppComponent,
+    AdminPanelComponent,
+    TarifasComponent,
+    ConveniosComponent,
+    EstadoCuentaComponent,
+    ReportesComponent,
     PerfilComponent,
     UsuarioViewComponent,
     LoginComponent,
