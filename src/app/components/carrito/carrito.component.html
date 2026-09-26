@@ -1,5 +1,30 @@
 <app-navbar></app-navbar>
-<h2>Tu Carrito de Compras</h2>
+
+<div class="header-container">
+  <!-- Migas de pan (Breadcrumb) -->
+  <nav class="breadcrumb">
+    <a (click)="irAMenu()" class="breadcrumb-link" style="cursor: pointer;">Menú</a> 
+    <span class="separator">›</span> 
+    <span class="current-page">Carrito de Compra</span>
+  </nav>
+
+  <!-- Título principal de la sección -->
+  <h1 class="page-title">Carrito de Compra</h1>
+</div>
+
+<!-- Línea roja decorativa inferior (si la deseas como en la imagen) -->
+<div class="red-bar"></div>
+<div class="hero-banner"></div>
+<div class="blue-bar"></div>
+
+
+<div class="texto-justificado">
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
+    Ea, debitis quos repellat, culpa mollitia corrupti id placeat,
+    reiciendis voluptas nesciunt vel ab impedit repudiandae amet<br>
+    eos autem odio! Nemo, quia.</p>
+</div>
+
 
 <div *ngIf="productosCarrito.length === 0">
   <p>El carrito está vacío.</p>
@@ -10,12 +35,16 @@
     <tr>
       <th>Nombre</th>
       <th>Precio</th>
+      <th>Estado</th>
+      <th>Concepto</th>
     </tr>
   </thead>
   <tbody>
     <tr *ngFor="let item of productosCarrito">
       <td>{{ item.nombre }}</td>
       <td>${{ item.precio }}</td>
+      <td>{{ item.estado }}</td>
+      <td>{{ item.nameC }}</td>
     </tr>
   </tbody>
 </table>

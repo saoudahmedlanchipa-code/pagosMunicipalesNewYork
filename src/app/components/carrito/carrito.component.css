@@ -14,3 +14,76 @@
   background-color: #f5f5f5;
   font-weight: bold;
 }
+
+/* Contenedor general */
+.header-container {
+  padding: 20px 40px;
+  background-color: #ffffff;
+}
+
+/* Estilos de las migas de pan */
+.breadcrumb {
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  color: #333333;
+  margin-bottom: 10px;
+}
+
+.breadcrumb-link {
+  color: #005ea2; /* Azul clásico de enlaces */
+  text-decoration: underline;
+}
+
+.breadcrumb-link:hover {
+  color: #112f4e;
+}
+
+.separator {
+  margin: 0 8px;
+  color: #5b616b;
+}
+
+.current-page {
+  color: #1b1b1b;
+}
+
+/* Estilos del Título Principal */
+.page-title {
+  font-family: serif; /* O la fuente que prefieras para simular el estilo formal */
+  font-size: 2.5rem;
+  font-weight: 1000;
+  color: #e0033e; /* Rojo institucional similar al de la imagen */
+  margin: 0;
+}
+
+/* Franja roja inferior opcional */
+.red-bar {
+  height: 10px;
+  background-color: #e0033e;
+  width: 100%;
+}
+
+.blue-bar {
+  height: 10px;
+  background-color: #5393fa;
+  width: 100%;
+}
+
+.hero-banner {
+  /* Reemplaza 'assets/img/cúpula.jpg' por la ruta de tu imagen real */
+  background-image: url('/assets/img/carrirto.jpg');
+  background-size: cover;          /* Asegura que la imagen cubra todo el espacio */
+  background-position: center;     /* Centra la imagen */
+  background-repeat: no-repeat;
+  min-height: 400px;               /* Altura mínima de la sección */
+  display: flex;
+  align-items: center;             /* Centra verticalmente el contenido */
+  padding: 40px 60px;              /* Espaciado interno para que no pegue a los bordes */
+}
+
+.texto-justificado {
+  text-align: center;       /* Justifica el texto (alineado a ambos lados) */
+  font-family: sans-serif;     /* Hereda exactamente la misma letra de toda la app */
+  font-weight: 500;
+  line-height: 2;         /* Mejora la separación entre líneas para que la lectura sea limpia */
+}
