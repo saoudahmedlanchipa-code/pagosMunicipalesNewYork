@@ -14,14 +14,10 @@ export class CarritoComponent implements OnInit{
   constructor(private carritoservi: SconceptosService, private router: Router) {}
 
   ngOnInit(){
-
-   this.productosCarrito = this.carritoservi.  obtenerCarro();
+    this.productosCarrito = this.carritoservi.obtenerCarro();
   }
 
   irAPagar() {
     this.router.navigateByUrl('/portal');
   }
-
-
-
 }

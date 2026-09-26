@@ -1,0 +1,16 @@
+.tabla-carrito {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.tabla-carrito th, .tabla-carrito td {
+  border: 1px solid #ccc;
+  padding: 12px;
+  text-align: left;
+}
+
+.tabla-carrito th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+}
