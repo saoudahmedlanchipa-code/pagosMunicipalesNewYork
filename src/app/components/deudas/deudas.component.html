@@ -1,0 +1,13 @@
+<app-navbar></app-navbar>
+
+<h2>Sección de Compras</h2>
+
+<div class="productos-container">
+  <div *ngFor="let p of Concepto1" style="border: 1px solid #ccc; padding: 10px; margin: 10px;">
+    <h3>{{ p.nombre || p.nombre }}</h3>
+    <p>Precio: ${{ p.precio }}</p>
+    <!-- Botón para enviar el producto al servicio -->
+    <button (click)="agregar(p)">Agregar al carrito</button>
+  </div>
+</div>
+
