@@ -20,4 +20,10 @@ export class CarritoComponent implements OnInit{
   irAPagar() {
     this.router.navigateByUrl('/portal');
   }
+
+  irAMenu() {
+    this.router.navigateByUrl('/usuario');
+  }
+
+
 }

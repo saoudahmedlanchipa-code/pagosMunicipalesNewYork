@@ -1,11 +1,48 @@
 <app-navbar></app-navbar>
 
-<h2>Sección de Compras</h2>
+<div class="header-container">
+  <!-- Migas de pan (Breadcrumb) -->
+  <nav class="breadcrumb">
+    <a (click)="irAMenu()" class="breadcrumb-link" style="cursor: pointer;">Menú</a> 
+    <span class="separator">›</span> 
+    <span class="current-page">Sección de Deudas</span>
+  </nav>
 
+  <!-- Título principal de la sección -->
+  <h1 class="page-title">Sección de Deudas</h1>
+</div>
+
+<!-- Línea roja decorativa inferior (si la deseas como en la imagen) -->
+<div class="red-bar"></div>
+
+<!-- Contenedor principal con la imagen de fondo -->
+<div class="hero-banner">
+</div>
+<div class="blue-bar"></div>
+<div class="texto-justificado">
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
+    Ea, debitis quos repellat, culpa mollitia corrupti id placeat,
+    reiciendis voluptas nesciunt vel ab impedit repudiandae amet<br>
+    eos autem odio! Nemo, quia.</p>
+</div>
 <div class="productos-container">
+  <h3 >Conceptos 1</h3>
+  
   <div *ngFor="let p of Concepto1" style="border: 1px solid #ccc; padding: 10px; margin: 10px;">
     <h3>{{ p.nombre || p.nombre }}</h3>
     <p>Precio: ${{ p.precio }}</p>
+    <p>Estado: {{ p.estado }}</p>
+    <!-- Botón para enviar el producto al servicio -->
+    <button (click)="agregar(p)">Agregar al carrito</button>
+  </div>
+</div>
+
+<div class="productos-container">
+  <h3>Conceptos 2</h3>
+  <div *ngFor="let p of Concepto2" style="border: 1px solid #ccc; padding: 10px; margin: 10px;">
+    <h3>{{ p.nombre || p.nombre }}</h3>
+    <p>Precio: ${{ p.precio }}</p>
+    <p>Estado: {{ p.estado }}</p>
     <!-- Botón para enviar el producto al servicio -->
     <button (click)="agregar(p)">Agregar al carrito</button>
   </div>

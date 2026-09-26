@@ -1,0 +1,114 @@
+/* Contenedor general */
+.header-container {
+  padding: 20px 40px;
+  background-color: #ffffff;
+}
+
+/* Estilos de las migas de pan */
+.breadcrumb {
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  color: #333333;
+  margin-bottom: 10px;
+}
+
+.breadcrumb-link {
+  color: #005ea2; /* Azul clásico de enlaces */
+  text-decoration: underline;
+}
+
+.breadcrumb-link:hover {
+  color: #112f4e;
+}
+
+.separator {
+  margin: 0 8px;
+  color: #5b616b;
+}
+
+.current-page {
+  color: #1b1b1b;
+}
+
+/* Estilos del Título Principal */
+.page-title {
+  font-family: serif; /* O la fuente que prefieras para simular el estilo formal */
+  font-size: 2.5rem;
+  font-weight: 1000;
+  color: #e0033e; /* Rojo institucional similar al de la imagen */
+  margin: 0;
+}
+
+/* Franja roja inferior opcional */
+.red-bar {
+  height: 10px;
+  background-color: #e0033e;
+  width: 100%;
+}
+
+/* Contenedor de la sección con la imagen de fondo */
+.hero-banner {
+  /* Reemplaza 'assets/img/cúpula.jpg' por la ruta de tu imagen real */
+  background-image: url('/assets/img/Money-700x432-1.jpg');
+  background-size: cover;          /* Asegura que la imagen cubra todo el espacio */
+  background-position: center;     /* Centra la imagen */
+  background-repeat: no-repeat;
+  min-height: 400px;               /* Altura mínima de la sección */
+  display: flex;
+  align-items: center;             /* Centra verticalmente el contenido */
+  padding: 40px 60px;              /* Espaciado interno para que no pegue a los bordes */
+}
+
+/* Estilo del cuadro azul oscuro flotante */
+.popular-card {
+  background-color: #0d233a;       /* Color azul institucional oscuro */
+  color: #ffffff;
+  padding: 30px;
+  width: 100%;
+  max-width: 420px;                /* Ancho máximo del cuadro */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Sombra para darle efecto de profundidad */
+  font-family: sans-serif;
+}
+
+/* Título dentro de la tarjeta */
+.popular-card h2 {
+  font-family: serif;
+  font-size: 1.8rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* Estilos de la lista y los enlaces */
+.popular-card ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.popular-card li {
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.popular-card a {
+  color: #00bde3;                  /* Color celeste para los enlaces */
+  text-decoration: underline;
+  font-size: 1rem;
+}
+
+.popular-card a:hover {
+  color: #ffffff;                  /* Se vuelve blanco al pasar el cursor */
+}
+
+.texto-justificado {
+  text-align: center;       /* Justifica el texto (alineado a ambos lados) */
+  font-family: sans-serif;     /* Hereda exactamente la misma letra de toda la app */
+  font-weight: 500;
+  line-height: 2;         /* Mejora la separación entre líneas para que la lectura sea limpia */
+}
+
+.blue-bar {
+  height: 10px;
+  background-color: #5393fa;
+  width: 100%;
+}
