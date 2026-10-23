@@ -1,10 +1,19 @@
+/* ==========================================
+   ESTILOS GENERALES Y TABLA
+   ========================================== */
+.contenedor-principal {
+  padding: 20px 40px;
+  min-height: 400px;
+}
+
 .tabla-carrito {
   width: 100%;
   border-collapse: collapse;
   margin-top: 20px;
 }
 
-.tabla-carrito th, .tabla-carrito td {
+.tabla-carrito th, 
+.tabla-carrito td {
   border: 1px solid #ccc;
   padding: 12px;
   text-align: left;
@@ -15,13 +24,16 @@
   font-weight: bold;
 }
 
-/* Contenedor general */
+.text-end {
+  text-align: right !important;
+}
+
+/* Header y Breadcrumbs */
 .header-container {
   padding: 20px 40px;
   background-color: #ffffff;
 }
 
-/* Estilos de las migas de pan */
 .breadcrumb {
   font-family: sans-serif;
   font-size: 0.9rem;
@@ -30,7 +42,7 @@
 }
 
 .breadcrumb-link {
-  color: #005ea2; /* Azul clásico de enlaces */
+  color: #005ea2;
   text-decoration: underline;
 }
 
@@ -47,16 +59,15 @@
   color: #1b1b1b;
 }
 
-/* Estilos del Título Principal */
 .page-title {
-  font-family: serif; /* O la fuente que prefieras para simular el estilo formal */
+  font-family: serif;
   font-size: 2.5rem;
   font-weight: 1000;
-  color: #e0033e; /* Rojo institucional similar al de la imagen */
+  color: #e0033e;
   margin: 0;
 }
 
-/* Franja roja inferior opcional */
+/* Franjas decorativas */
 .red-bar {
   height: 10px;
   background-color: #e0033e;
@@ -69,21 +80,221 @@
   width: 100%;
 }
 
-.hero-banner {
-  /* Reemplaza 'assets/img/cúpula.jpg' por la ruta de tu imagen real */
-  background-image: url('/assets/img/carrirto.jpg');
-  background-size: cover;          /* Asegura que la imagen cubra todo el espacio */
-  background-position: center;     /* Centra la imagen */
-  background-repeat: no-repeat;
-  min-height: 400px;               /* Altura mínima de la sección */
-  display: flex;
-  align-items: center;             /* Centra verticalmente el contenido */
-  padding: 40px 60px;              /* Espaciado interno para que no pegue a los bordes */
+.texto-justificado {
+  text-align: center;
+  font-family: sans-serif;
+  font-weight: 500;
+  line-height: 2;
+  margin-bottom: 20px;
 }
 
-.texto-justificado {
-  text-align: center;       /* Justifica el texto (alineado a ambos lados) */
-  font-family: sans-serif;     /* Hereda exactamente la misma letra de toda la app */
-  font-weight: 500;
-  line-height: 2;         /* Mejora la separación entre líneas para que la lectura sea limpia */
+.mensaje-vacio {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* ==========================================
+   RESUMEN Y BOTONES DE ACCIÓN
+   ========================================== */
+.resumen-pago {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f9f9f9;
+  padding: 15px 20px;
+  border-radius: 6px;
+  border: 1px solid #eee;
+}
+
+.btn-accion {
+  background-color: #e0033e;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-accion:hover {
+  background-color: #b80232;
+}
+
+.btn-secundario {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-secundario:hover {
+  background-color: #5a6268;
+}
+
+/* ==========================================
+   PASO 2: FORMULARIO DE PAGO
+   ========================================== */
+.seccion-pago {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 25px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.campo {
+  margin-bottom: 15px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.campo input, 
+.campo select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.fila-doble {
+  display: flex;
+  gap: 15px;
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+/* ==========================================
+   PASO 3: COMPROBANTE DE PAGO
+   ========================================== */
+.seccion-comprobante {
+  max-width: 650px;
+  margin: 20px auto;
+}
+
+.comprobante-card {
+  border: 2px solid #28a745;
+  padding: 30px;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+}
+
+.comprobante-header {
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.badge-aprobado {
+  background-color: #28a745;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.comprobante-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.comprobante-medio {
+  margin-bottom: 20px;
+}
+
+.comprobante-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  border-top: 2px solid #ddd;
+  padding-top: 15px;
+  margin-top: 20px;
+}
+
+.monto-exito {
+  color: #28a745;
+}
+
+.comprobante-footer {
+  text-align: center;
+  color: #777;
+  font-size: 0.85rem;
+  margin-top: 25px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+.acciones-comprobante {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+/* ==========================================
+   BANNER CON IMAGEN (AL FINAL)
+   ========================================== */
+.banner-inferior {
+  margin-top: 40px;
+}
+
+.hero-banner {
+  background-image: url('/assets/img/carrirto.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  padding: 40px 60px;
+}
+
+/* ==========================================
+   REGLAS DE IMPRESIÓN (PDF)
+   ========================================== */
+@media print {
+  app-navbar,
+  .header-container,
+  .red-bar,
+  .blue-bar,
+  .banner-inferior,
+  .no-print {
+    display: none !important;
+  }
+
+  .contenedor-principal {
+    padding: 0 !important;
+  }
+
+  .seccion-comprobante {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .comprobante-card {
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+  }
 }
