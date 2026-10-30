@@ -1,23 +1,58 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterTestingModule } from '@angular/router/testing';
+ 
 import { DeudasComponent } from './deudas.component';
-
+ 
 describe('DeudasComponent', () => {
   let component: DeudasComponent;
   let fixture: ComponentFixture<DeudasComponent>;
-
+ 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DeudasComponent ]
-    })
-    .compileComponents();
-
+      declarations: [DeudasComponent],
+      imports: [FormsModule, RouterTestingModule],
+      schemas: [NO_ERRORS_SCHEMA] // ignora <app-navbar> y <app-footer>
+    }).compileComponents();
+ 
     fixture = TestBed.createComponent(DeudasComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
-
+ 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+ 
+  it('should list all debts without filters', () => {
+    expect(component.totalResultados).toBe(6);
+  });
+ 
+  it('should offer real concept types in the filter', () => {
+    const etiquetas = component.conceptos.map(c => c.etiqueta);
+    expect(etiquetas).toContain('Multa de tránsito');
+    expect(etiquetas).toContain('Patente');
+    expect(etiquetas.some(e => e.startsWith('Concepto'))).toBeFalse();
+  });
+ 
+  it('should filter by concept type', () => {
+    component.conceptoSeleccionado = 'MULTA_TRANSITO';
+    expect(component.totalResultados).toBe(2);
+    expect(component.grupos.length).toBe(1);
+  });
+ 
+  it('should filter by estado', () => {
+    component.estadoSeleccionado = 'vigente';
+    expect(component.totalResultados).toBe(2);
+  });
+ 
+  it('should toggle the detail of a debt', () => {
+    const deuda = component.deudas[0];
+    component.alternarDetalle(deuda);
+    expect(component.deudaSeleccionada).toBe(deuda);
+    component.alternarDetalle(deuda);
+    expect(component.deudaSeleccionada).toBeNull();
+  });
 });
+ 

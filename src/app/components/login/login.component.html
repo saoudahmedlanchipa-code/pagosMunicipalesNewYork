@@ -11,46 +11,47 @@
     <h2>Iniciar sesión</h2>
     <p>Accede con tu cuenta municipal</p>
   </div>
-
+ 
   <!-- Tarjeta blanca principal -->
   <div class="card">
     <form (ngSubmit)="IniciarSecion()">
       <div class="form-group">
         <label for="correo">Correo electrónico</label>
-        <input 
-          type="email" 
-          name="correo" 
-          id="correo" 
-          [(ngModel)]="correo" 
-          placeholder="tucorreo@ejemplo.com" 
-          required 
+        <input
+          type="email"
+          name="correo"
+          id="correo"
+          [(ngModel)]="correo"
+          placeholder="tucorreo@ejemplo.com"
+          required
         />
       </div>
-
+ 
       <div class="form-group">
         <label for="contrasena">Contraseña</label>
-        <input 
-          type="password" 
-          name="contrasena" 
-          id="contrasena" 
-          [(ngModel)]="contrasena" 
-          placeholder="••••••••" 
-          required 
+        <input
+          type="password"
+          name="contrasena"
+          id="contrasena"
+          [(ngModel)]="contrasena"
+          placeholder="••••••••"
+          required
         />
       </div>
-
+ 
       <div class="forgot-password">
         <a href="#">¿Olvidaste tu contraseña?</a>
       </div>
-
+ 
       <button type="submit" class="btn-submit">Ingresar</button>
       <p *ngIf="mensajeError" role="alert" style="color: #b91c1c; margin-top: 12px;">
-  {{ mensajeError }}
-</p>
+        {{ mensajeError }}
+      </p>
     </form>
-
+  </div>
+ 
   <!-- Enlace inferior fuera de la tarjeta -->
   <div class="footer-link">
-    ¿No tienes cuenta? <a href="#">Crear una</a>
+    ¿No tienes cuenta? <a routerLink="/register">Crear una</a>
   </div>
 </div>

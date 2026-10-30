@@ -112,3 +112,190 @@
   background-color: #5393fa;
   width: 100%;
 }
+
+/* ======================================
+   HU-06: VER DETALLE DE UNA DEUDA
+   ====================================== */
+
+/* Acciones */
+
+.hu06-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.hu06-boton {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-family: var(--fuente-texto, "Source Sans 3", Arial, sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.hu06-boton-carrito {
+  background-color: var(--navy, #112F4E);
+  color: white;
+  border: 2px solid var(--navy, #112F4E);
+}
+
+.hu06-boton-carrito:hover {
+  background-color: #1A4480;
+}
+
+.hu06-boton-detalle {
+  background-color: white;
+  color: var(--navy, #112F4E);
+  border: 2px solid var(--navy, #112F4E);
+}
+
+.hu06-boton-detalle:hover {
+  background-color: var(--fondo-suave, #F4F7FA);
+}
+
+.hu06-boton:focus-visible {
+  outline: 4px solid var(--cian, #00BDE3);
+  outline-offset: 3px;
+}
+
+.hu06-boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tarjeta del detalle */
+
+.hu06-detalle {
+  margin-top: 20px;
+  background: white;
+  border: 1px solid var(--borde, #d9d9d9);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  font-family: var(--fuente-texto, "Source Sans 3", Arial, sans-serif);
+}
+
+.hu06-detalle-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--fondo-suave, #F4F7FA);
+  border-bottom: 5px solid var(--rojo, #D83933);
+  padding: 20px;
+}
+
+.hu06-detalle-header h4 {
+  margin: 0;
+  font-family: var(--fuente-titulo, Merriweather, Georgia, serif);
+  font-size: 20px;
+  color: var(--navy, #112F4E);
+}
+
+/* Estado */
+
+.hu06-estado {
+  background: var(--celeste, #D2EBF1);
+  color: var(--navy, #112F4E);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Atributos */
+
+.hu06-detalle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 24px;
+}
+
+.hu06-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hu06-campo span {
+  font-size: 13px;
+  color: var(--tx2, #5c6a79);
+}
+
+.hu06-campo strong {
+  color: var(--navy, #112F4E);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* Pie del detalle */
+
+.hu06-detalle-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--borde, #d9d9d9);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hu06-boton-cerrar {
+  background: white;
+  color: var(--navy, #112F4E);
+  border: 2px solid var(--navy, #112F4E);
+}
+
+.hu06-boton-cerrar:hover {
+  background: var(--fondo-suave, #F4F7FA);
+}
+
+/* Adaptación para móviles */
+
+@media (max-width: 600px) {
+  .hu06-detalle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hu06-acciones {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ===== Barra de búsqueda y filtros ===== */
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0 40px 12px;
+}
+
+.search { min-width: 280px; flex: 1; max-width: 420px; }
+.filters select { min-width: 180px; }
+
+.filters input, .filters select {
+  padding: 8px 10px;
+  border: 1px solid #b5bec7;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.filters input:focus, .filters select:focus { outline: 2px solid #00BDE3; }
+
+.limpiar {
+  background: none;
+  border: none;
+  color: #005ea2;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sin-resultados { padding: 0 40px; }
+
+@media (max-width: 700px) { .search { min-width: 100%; } }
