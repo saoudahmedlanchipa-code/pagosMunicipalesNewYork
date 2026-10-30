@@ -100,6 +100,19 @@
   margin: 0 0 16px;
 }
 
+/* Campo de solo lectura (correo de acceso) */
+.campo[readonly] {
+  background: #f0f0f0;
+  color: #555555;
+  margin-bottom: 4px;
+}
+
+.perfil__ayuda {
+  color: #555555;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
 /* Botones: 44px de alto, radio 4px (lo único redondeado), foco cian */
 .boton {
   height: 44px;

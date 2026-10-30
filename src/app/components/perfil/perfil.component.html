@@ -45,10 +45,10 @@
         <p *ngIf="apellido.invalid && apellido.touched" class="error">✕ Ingresa un apellido de al menos 2 letras</p>
 
         <label for="email" class="perfil__etiqueta">Correo electrónico</label>
-        <input id="email" name="email" type="email" class="campo" required email
-               [(ngModel)]="usuarioEditado.email" #email="ngModel"
-               [class.campo--error]="email.invalid && email.touched">
-        <p *ngIf="email.invalid && email.touched" class="error">✕ Ingresa un correo válido, por ejemplo nombre@dominio.cl</p>
+        <!-- El correo es el usuario del login, por eso no se puede cambiar aquí -->
+        <input id="email" name="email" type="email" class="campo" readonly
+               [(ngModel)]="usuarioEditado.email">
+        <p class="perfil__ayuda">El correo es tu usuario de acceso y no se puede modificar.</p>
 
         <div class="perfil__botones">
           <button type="submit" class="boton boton--primario" [disabled]="perfilForm.invalid">Guardar</button>
