@@ -12,7 +12,10 @@ import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
 import { PerfilComponent } from './components/perfil/perfil.component';
 import { PortalPagosComponent } from './components/portal-pagos/portal-pagos.component';
-
+import { publicoGuard } from './guards/publico.guard';
+import { authGuard } from './guards/auth.guard';
+import { adminGuard } from './guards/admin.guard';
+import { ciudadanoGuard } from './guards/ciudadano.guard';
 
 const routes: Routes = [
   { path: 'admin',
@@ -22,15 +25,16 @@ const routes: Routes = [
     { path: 'convenios', component: ConveniosComponent },
     { path: 'estado-cuenta', component: EstadoCuentaComponent },
     { path: 'reportes', component: ReportesComponent }
-    ]
+    ],
+  canActivate: [authGuard, adminGuard]
   },
-  { path: '', component: LoginComponent },
-  { path: 'register', component: RegisterComponent },
-  { path: 'portal', component: PortalPagosComponent },
-  { path: 'usuario', component: UsuarioViewComponent },
-  { path:'deudas', component: DeudasComponent},
-  { path:'carrito', component: CarritoComponent},
-  { path:'perfil', component: PerfilComponent},
+  { path: '', component: LoginComponent, canActivate: [publicoGuard] },
+  { path: 'register', component: RegisterComponent, canActivate: [publicoGuard] },
+  { path: 'portal', component: PortalPagosComponent, canActivate: [authGuard] },
+  { path: 'usuario', component: UsuarioViewComponent, canActivate: [authGuard, ciudadanoGuard] },
+  { path:'deudas', component: DeudasComponent, canActivate: [authGuard, ciudadanoGuard] },
+  { path:'carrito', component: CarritoComponent, canActivate: [authGuard] },
+  { path:'perfil', component: PerfilComponent, canActivate: [authGuard] },
   { path: '**', redirectTo: '', pathMatch: 'full' }
   ];
 
