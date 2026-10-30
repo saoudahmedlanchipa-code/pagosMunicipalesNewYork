@@ -1,0 +1,217 @@
+/* Vista Admin: asignar deudas. Usa los tokens del Design System (styles.css) */
+
+.asignar {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 32px 16px;
+  font-family: var(--font-body);
+  color: var(--text-dark);
+}
+
+.asignar__titulo {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--primary-blue);
+  padding-bottom: 12px;
+  border-bottom: 5px solid var(--nyc-red);
+  margin-bottom: 24px;
+}
+
+.asignar__columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.tarjeta {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+}
+
+.tarjeta h2 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--primary-blue);
+  margin-bottom: 16px;
+}
+
+/* ---------- Formulario ---------- */
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.campo select,
+.campo input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--card-bg);
+}
+
+.campo select.ng-invalid.ng-touched,
+.campo input.ng-invalid.ng-touched {
+  border-color: var(--nyc-red);
+}
+
+.error {
+  display: block;
+  margin-top: 4px;
+  color: var(--error-color);
+  font-size: 12px;
+}
+
+.ayuda {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-gray);
+  font-size: 13px;
+}
+
+.detalle-concepto {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.detalle-concepto p {
+  color: var(--text-gray);
+  margin-bottom: 8px;
+}
+
+.detalle-concepto dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+}
+
+.detalle-concepto dt {
+  color: var(--text-gray);
+}
+
+.detalle-concepto dd {
+  text-align: right;
+}
+
+/* ---------- Alertas y botón ---------- */
+.alerta {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.alerta-error {
+  background: var(--error-bg);
+  color: var(--error-color);
+  border: 1px solid var(--error-border);
+}
+
+.alerta-exito {
+  background: var(--success-bg);
+  color: var(--success-color);
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-primario {
+  background: var(--primary-blue);
+  color: var(--card-bg);
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primario:hover {
+  background: var(--primary-blue-hover);
+}
+
+/* ---------- Tabla de deudas ---------- */
+.vacio {
+  color: var(--text-gray);
+  text-align: center;
+  padding: 24px 0;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla th {
+  background: var(--surface-muted);
+  color: var(--primary-blue);
+}
+
+.tabla tfoot td {
+  font-weight: 700;
+  border-bottom: none;
+}
+
+.derecha {
+  text-align: right !important;
+}
+
+.tipo {
+  display: block;
+  font-size: 12px;
+  color: var(--text-gray);
+}
+
+.estado {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-neutral);
+}
+
+.estado--VIGENTE {
+  background: var(--bg-item);
+  color: var(--primary-blue);
+}
+
+.estado--VENCIDO {
+  background: var(--error-bg);
+  color: var(--error-color);
+}
+
+.estado--PAGADO {
+  background: var(--success-bg);
+  color: var(--success-color);
+}
+
+@media (max-width: 800px) {
+  .asignar__columnas {
+    grid-template-columns: 1fr;
+  }
+}

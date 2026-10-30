@@ -16,11 +16,13 @@ import { publicoGuard } from './guards/publico.guard';
 import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
 import { ciudadanoGuard } from './guards/ciudadano.guard';
+import { AsignarDeudasComponent } from './components/asignar-deudas/asignar-deudas.component';
 
 const routes: Routes = [
   { path: 'admin',
   component: AdminPanelComponent,
   children: [
+    { path: 'asignar-deudas', component: AsignarDeudasComponent },
     { path: 'tarifas', component: TarifasComponent },
     { path: 'convenios', component: ConveniosComponent },
     { path: 'estado-cuenta', component: EstadoCuentaComponent },

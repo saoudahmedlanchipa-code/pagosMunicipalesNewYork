@@ -55,7 +55,8 @@
  
     <h3>{{ p.nombre }}</h3>
     <p>Precio: ${{ p.precio }}</p>
-    <p>Estado: {{ p.estado }}</p>
+    <p>Estado: {{ etiquetaEstado[p.estado] }}</p>
+    <p>Vence: {{ p.fechaVencimiento | date:'dd/MM/yyyy' }}</p>
  
     <div class="hu06-acciones">
       <button type="button"
@@ -78,7 +79,7 @@
 
       <div class="hu06-detalle-header">
         <h4>Detalle de la deuda</h4>
-        <span class="hu06-estado">{{ p.estado }}</span>
+        <span class="hu06-estado">{{ etiquetaEstado[p.estado] }}</span>
       </div>
 
       <div class="hu06-detalle-grid">
@@ -104,7 +105,12 @@
 
         <div class="hu06-campo">
           <span>Estado</span>
-          <strong>{{ p.estado }}</strong>
+          <strong>{{ etiquetaEstado[p.estado] }}</strong>
+        </div>
+
+        <div class="hu06-campo">
+          <span>Vencimiento</span>
+          <strong>{{ p.fechaVencimiento | date:'dd/MM/yyyy' }}</strong>
         </div>
       </div>
 

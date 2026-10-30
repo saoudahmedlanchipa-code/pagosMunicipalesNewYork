@@ -7,6 +7,8 @@ export * from './interfaces/usuario.interface';
 export * from './interfaces/concepto.interface';
 export * from './interfaces/item-carrito.interface';
 export * from './interfaces/pago.interface';
+export * from './interfaces/deuda.interface';
 
 export * from './dtos/crear-concepto.dto';
 export * from './dtos/registrar-pago.dto';
+export * from './dtos/asignar-deuda.dto';

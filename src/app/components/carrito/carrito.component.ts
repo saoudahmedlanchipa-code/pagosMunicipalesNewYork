@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { SconceptosService } from 'src/app/services/sconceptos.service';
-import { NOMBRE_METODO_PAGO, Pago } from 'src/app/shared/models';
+import { DeudasService } from 'src/app/services/deudas.service';
+import { ETIQUETAS_ESTADO_PAGO, NOMBRE_METODO_PAGO, Pago } from 'src/app/shared/models';
 
 export interface Comprobante {
   nroTransaccion: string;
@@ -26,9 +27,13 @@ export class CarritoComponent implements OnInit {
 
   comprobanteActual: Comprobante | null = null;
 
+  // Nombre legible del estado de cada deuda
+  etiquetaEstado: Record<string, string> = ETIQUETAS_ESTADO_PAGO;
+
   constructor(
     private carritoservi: SconceptosService, 
-    private router: Router
+    private router: Router,
+    private deudasService: DeudasService
   ) {}
 
   ngOnInit(): void {
@@ -65,6 +70,9 @@ export class CarritoComponent implements OnInit {
       total: pago.total,
       estado: 'Aprobado'
     };
+
+    // Las deudas pagadas dejan de aparecer en la sección de Deudas
+    this.deudasService.marcarPagadas(pago.items.map(item => item.id));
 
     // El pago ya se hizo: se vacía el carrito en el servicio y en la vista
     this.carritoservi.vaciarCarro();
