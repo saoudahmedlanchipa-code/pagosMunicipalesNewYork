@@ -11,6 +11,7 @@ export class AuthService {
   /** Usuarios simulados: en esta etapa del curso no hay backend */
   private readonly usuariosBase: Usuario2[] = [
     { id: 'u1', nombre: 'Juan Vecino', correo: 'ciudadano@nyc.gov', clave: '1234', rol: 'Ciudadano' },
+    { id: 'u2', nombre: 'María González', correo: 'maria@nyc.gov', clave: '1234', rol: 'Ciudadano' },
     { id: 'a1', nombre: 'Ana Municipal', correo: 'admin@nyc.gov', clave: 'admin1234', rol: 'Administrador' }
   ];
  
@@ -50,6 +51,11 @@ export class AuthService {
     this.registrados.push(nuevo);
     this.guardarRegistrados();
     return true;
+  }
+ 
+  /** Ciudadanos a los que el Administrador les puede asignar deudas. */
+  listarCiudadanos(): Usuario2[] {
+    return this.usuarios.filter(u => u.rol === 'Ciudadano');
   }
  
   logout(): void {

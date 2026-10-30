@@ -12,3 +12,17 @@ export enum EstadoPago {
   RECHAZADO = 'RECHAZADO',
   ANULADO = 'ANULADO',
 }
+
+/**
+ * Nombre legible de cada estado (el que ve el usuario).
+ */
+export const ETIQUETAS_ESTADO_PAGO: Record<EstadoPago, string> = {
+  [EstadoPago.PENDIENTE]: 'Pendiente',
+  [EstadoPago.VIGENTE]: 'Vigente',
+  [EstadoPago.VENCIDO]: 'Vencida',
+  [EstadoPago.EN_CONVENIO]: 'En convenio',
+  [EstadoPago.PROCESANDO]: 'Procesando',
+  [EstadoPago.PAGADO]: 'Pagada',
+  [EstadoPago.RECHAZADO]: 'Rechazada',
+  [EstadoPago.ANULADO]: 'Anulada',
+};

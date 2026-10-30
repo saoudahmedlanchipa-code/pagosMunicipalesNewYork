@@ -4,12 +4,19 @@ import { FormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
  
 import { DeudasComponent } from './deudas.component';
+import { EstadoPago } from '../../shared/models';
  
 describe('DeudasComponent', () => {
   let component: DeudasComponent;
   let fixture: ComponentFixture<DeudasComponent>;
  
   beforeEach(async () => {
+    // Sesión de Juan Vecino (u1) con las deudas de ejemplo del DeudasService
+    localStorage.removeItem('deudasAsignadas');
+    localStorage.setItem('usuarioActual', JSON.stringify(
+      { id: 'u1', nombre: 'Juan Vecino', correo: 'ciudadano@nyc.gov', clave: '1234', rol: 'Ciudadano' }
+    ));
+
     await TestBed.configureTestingModule({
       declarations: [DeudasComponent],
       imports: [FormsModule, RouterTestingModule],
@@ -43,7 +50,7 @@ describe('DeudasComponent', () => {
   });
  
   it('should filter by estado', () => {
-    component.estadoSeleccionado = 'vigente';
+    component.estadoSeleccionado = EstadoPago.VIGENTE;
     expect(component.totalResultados).toBe(2);
   });
  

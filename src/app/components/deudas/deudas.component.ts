@@ -1,18 +1,16 @@
 
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { SconceptosService } from '../../services/sconceptos.service';
+import { AuthService } from '../../services/auth.service';
+import { DeudasService } from '../../services/deudas.service';
 import { TipoConcepto, ETIQUETAS_TIPO_CONCEPTO } from '../../shared/models/enums/tipo-concepto.enum';
+import { EstadoPago, ETIQUETAS_ESTADO_PAGO } from '../../shared/models/enums/estado-pago.enum';
+import { Deuda } from '../../shared/models/interfaces/deuda.interface';
  
-// Atributos de las deudas actuales
-interface DeudaListado {
-  id: number;
-  nombre: string;
-  precio: number;
-  estado: string;
-  tipo: TipoConcepto;   // tipo de concepto (se usa para filtrar)
-  nameC: string;        // nombre legible del concepto (lo usa también el carrito)
-}
+// Las deudas ahora vienen del DeudasService (las asigna el Administrador)
+type DeudaListado = Deuda;
  
 // Opción de un <select> de la barra de búsqueda
 interface OpcionFiltro {
@@ -32,16 +30,15 @@ interface GrupoConcepto {
   templateUrl: './deudas.component.html',
   styleUrls: ['./deudas.component.css']
 })
-export class DeudasComponent {
+export class DeudasComponent implements OnInit, OnDestroy {
  
-  deudas: DeudaListado[] = [
-    { id: 1, nombre: 'Multa por exceso de velocidad', precio: 1200, estado: 'vigente', tipo: TipoConcepto.MULTA_TRANSITO, nameC: ETIQUETAS_TIPO_CONCEPTO[TipoConcepto.MULTA_TRANSITO] },
-    { id: 2, nombre: 'Multa por estacionamiento indebido', precio: 25, estado: 'vencida', tipo: TipoConcepto.MULTA_TRANSITO, nameC: ETIQUETAS_TIPO_CONCEPTO[TipoConcepto.MULTA_TRANSITO] },
-    { id: 3, nombre: 'Contribución de bienes raíces', precio: 800, estado: 'convenio', tipo: TipoConcepto.CONTRIBUCION, nameC: ETIQUETAS_TIPO_CONCEPTO[TipoConcepto.CONTRIBUCION] },
-    { id: 4, nombre: 'Derecho de aseo domiciliario', precio: 45, estado: 'vigente', tipo: TipoConcepto.ASEO, nameC: ETIQUETAS_TIPO_CONCEPTO[TipoConcepto.ASEO] },
-    { id: 5, nombre: 'Patente comercial', precio: 300, estado: 'vencida', tipo: TipoConcepto.PATENTE, nameC: ETIQUETAS_TIPO_CONCEPTO[TipoConcepto.PATENTE] },
-    { id: 6, nombre: 'Permiso de edificación', precio: 150, estado: 'convenio', tipo: TipoConcepto.PERMISO, nameC: ETIQUETAS_TIPO_CONCEPTO[TipoConcepto.PERMISO] }
-  ];
+  // Deudas del ciudadano que inició sesión (las carga ngOnInit)
+  deudas: DeudaListado[] = [];
+ 
+  // Para mostrar el estado con su nombre legible ("Vencida", "En convenio"...)
+  etiquetaEstado = ETIQUETAS_ESTADO_PAGO;
+ 
+  private suscripcion?: Subscription;
  
   // ----- Barra de búsqueda -----
   // Tipos de concepto: salen directamente del enum TipoConcepto
@@ -50,11 +47,8 @@ export class DeudasComponent {
     .map(tipo => ({ valor: tipo, etiqueta: ETIQUETAS_TIPO_CONCEPTO[tipo] }));
  
   // Solo los estados en que la deuda todavía se puede pagar
-  readonly estados: OpcionFiltro[] = [
-    { valor: 'vigente', etiqueta: 'Vigente' },
-    { valor: 'vencida', etiqueta: 'Vencida' },
-    { valor: 'convenio', etiqueta: 'En convenio' }
-  ];
+  readonly estados: OpcionFiltro[] = [EstadoPago.VIGENTE, EstadoPago.VENCIDO, EstadoPago.EN_CONVENIO]
+    .map(estado => ({ valor: estado, etiqueta: ETIQUETAS_ESTADO_PAGO[estado] }));
  
   textoBusqueda: string = '';
   conceptoSeleccionado: string = '';
@@ -65,8 +59,22 @@ export class DeudasComponent {
  
   constructor(
     private carritoservi: SconceptosService,
-    private router: Router
+    private router: Router,
+    private auth: AuthService,
+    private deudasService: DeudasService
   ) {}
+ 
+  ngOnInit(): void {
+    const usuarioId = this.auth.getUsuarioActual()?.id ?? '';
+    // Solo se muestran las deudas que todavía se pueden pagar
+    this.suscripcion = this.deudasService.deudasDeUsuario$(usuarioId).subscribe(deudas => {
+      this.deudas = deudas.filter(d => d.estado !== EstadoPago.PAGADO && d.estado !== EstadoPago.ANULADO);
+    });
+  }
+ 
+  ngOnDestroy(): void {
+    this.suscripcion?.unsubscribe();
+  }
  
   // Funcionalidad existente del carrito
   agregar(producto: any): void {
