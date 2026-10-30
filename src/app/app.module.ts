@@ -1,10 +1,11 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms'; // <-- Módulo imprescindible para [(ngModel)]
-
+ 
 import { AppRoutingModule } from './app-routing.module'; // <-- Módulo imprescindible para rutas
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
+import { FooterComponent } from './components/footer/footer.component';
 import { DeudasComponent } from './components/deudas/deudas.component';
 import { CarritoComponent } from './components/carrito/carrito.component';
 import { AdminPanelComponent } from './components/admin-panel/admin-panel.component';
@@ -16,18 +17,15 @@ import { PerfilComponent } from './components/perfil/perfil.component';
 import { UsuarioViewComponent } from './components/usuario-view/usuario-view.component';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
-
+ 
 // 1. Importación actualizada de tu nuevo componente
 import { PortalPagosComponent } from './components/portal-pagos/portal-pagos.component';
-import { FooterComponent } from './components/footer/footer.component';
-import { NavbarisComponent } from './components/navbaris/navbaris.component';
-import { PagoComponent } from './components/pago/pago.component';
-import { CarruselNoticiasComponent } from './components/carrusel-noticias/carrusel-noticias.component';
-
+ 
 @NgModule({
   declarations: [
     AppComponent,
     NavbarComponent,
+    FooterComponent,
     DeudasComponent,
     CarritoComponent,
     AdminPanelComponent,
@@ -40,11 +38,7 @@ import { CarruselNoticiasComponent } from './components/carrusel-noticias/carrus
     LoginComponent,
     RegisterComponent,
     // 2. Declaración actualizada de tu nuevo componente
-    PortalPagosComponent,
-    FooterComponent,
-    NavbarisComponent,
-    PagoComponent,
-    CarruselNoticiasComponent
+    PortalPagosComponent
   ],
   imports: [
     BrowserModule,
@@ -54,4 +48,4 @@ import { CarruselNoticiasComponent } from './components/carrusel-noticias/carrus
   providers: [],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule { }

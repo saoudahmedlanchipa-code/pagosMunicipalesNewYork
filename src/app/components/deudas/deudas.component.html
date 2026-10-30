@@ -1,7 +1,6 @@
 
 <app-navbar></app-navbar>
-<app-navbaris></app-navbaris>
-
+ 
 <!-- Encabezado existente -->
 <div class="header-container">
   <nav class="breadcrumb">
@@ -10,15 +9,15 @@
     <span class="separator">›</span>
     <span class="current-page">Sección de Deudas</span>
   </nav>
-
+ 
   <h1 class="page-title">Sección de Deudas</h1>
 </div>
-
+ 
 <div class="red-bar"></div>
-
+ 
 <div class="hero-banner"></div>
 <div class="blue-bar"></div>
-
+ 
 <div class="texto-justificado">
   <p>
     Lorem ipsum dolor sit amet consectetur adipisicing elit.
@@ -27,18 +26,37 @@
     eos autem odio! Nemo, quia.
   </p>
 </div>
-
-<!-- CONCEPTOS 1 -->
-<div class="productos-container">
-  <h3>Conceptos 1</h3>
-
-  <div *ngFor="let p of Concepto1"
+ 
+<!-- BARRA DE BÚSQUEDA Y FILTROS -->
+<div class="filters">
+  <input class="search" type="search" name="buscar" [(ngModel)]="textoBusqueda"
+         placeholder="Buscar por nombre o concepto..." aria-label="Buscar deudas" />
+ 
+  <select name="concepto" [(ngModel)]="conceptoSeleccionado" aria-label="Tipo de concepto">
+    <option value="">Todos los conceptos</option>
+    <option *ngFor="let c of conceptos" [value]="c.valor">{{ c.etiqueta }}</option>
+  </select>
+ 
+  <select name="estado" [(ngModel)]="estadoSeleccionado" aria-label="Estado">
+    <option value="">Todos los estados</option>
+    <option *ngFor="let e of estados" [value]="e.valor">{{ e.etiqueta }}</option>
+  </select>
+ 
+  <span class="count">{{ totalResultados }} resultados</span>
+  <button type="button" class="limpiar" (click)="limpiarFiltros()">Limpiar filtros</button>
+</div>
+ 
+<!-- DEUDAS AGRUPADAS POR TIPO DE CONCEPTO -->
+<div class="productos-container" *ngFor="let g of grupos; trackBy: trackByGrupo">
+  <h3>{{ g.etiqueta }}</h3>
+ 
+  <div *ngFor="let p of g.deudas"
        style="border: 1px solid #ccc; padding: 10px; margin: 10px;">
-
+ 
     <h3>{{ p.nombre }}</h3>
     <p>Precio: ${{ p.precio }}</p>
     <p>Estado: {{ p.estado }}</p>
-
+ 
     <div class="hu06-acciones">
       <button type="button"
               class="hu06-boton hu06-boton-carrito"
@@ -100,79 +118,7 @@
     </section>
   </div>
 </div>
-
-<!-- CONCEPTOS 2 -->
-<div class="productos-container">
-  <h3>Conceptos 2</h3>
-
-  <div *ngFor="let p of Concepto2"
-       style="border: 1px solid #ccc; padding: 10px; margin: 10px;">
-
-    <h3>{{ p.nombre }}</h3>
-    <p>Precio: ${{ p.precio }}</p>
-    <p>Estado: {{ p.estado }}</p>
-
-    <div class="hu06-acciones">
-      <button type="button"
-              class="hu06-boton hu06-boton-carrito"
-              (click)="agregar(p)">
-        Agregar al carrito
-      </button>
-
-      <button type="button"
-              class="hu06-boton hu06-boton-detalle"
-              (click)="alternarDetalle(p)"
-              [attr.aria-expanded]="deudaSeleccionada === p">
-        {{ deudaSeleccionada === p ? 'Ocultar detalle' : 'Ver detalle' }}
-      </button>
-    </div>
-
-    <!-- HU-06: Detalle de la deuda -->
-    <section *ngIf="deudaSeleccionada === p"
-             class="hu06-detalle">
-
-      <div class="hu06-detalle-header">
-        <h4>Detalle de la deuda</h4>
-        <span class="hu06-estado">{{ p.estado }}</span>
-      </div>
-
-      <div class="hu06-detalle-grid">
-        <div class="hu06-campo">
-          <span>Identificador</span>
-          <strong>{{ p.id }}</strong>
-        </div>
-
-        <div class="hu06-campo">
-          <span>Nombre</span>
-          <strong>{{ p.nombre }}</strong>
-        </div>
-
-        <div class="hu06-campo">
-          <span>Concepto</span>
-          <strong>{{ p.nameC }}</strong>
-        </div>
-
-        <div class="hu06-campo">
-          <span>Monto</span>
-          <strong>${{ p.precio }}</strong>
-        </div>
-
-        <div class="hu06-campo">
-          <span>Estado</span>
-          <strong>{{ p.estado }}</strong>
-        </div>
-      </div>
-
-      <div class="hu06-detalle-footer">
-        <button type="button"
-                class="hu06-boton hu06-boton-cerrar"
-                (click)="cerrarDetalle()">
-          Volver al listado
-        </button>
-      </div>
-    </section>
-  </div>
-</div>
-
+ 
+<p class="sin-resultados" *ngIf="totalResultados === 0">No hay deudas con esos filtros.</p>
+ 
 <app-footer></app-footer>
-

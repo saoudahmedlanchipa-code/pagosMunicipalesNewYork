@@ -266,3 +266,36 @@
     align-items: flex-start;
   }
 }
+
+/* ===== Barra de búsqueda y filtros ===== */
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0 40px 12px;
+}
+
+.search { min-width: 280px; flex: 1; max-width: 420px; }
+.filters select { min-width: 180px; }
+
+.filters input, .filters select {
+  padding: 8px 10px;
+  border: 1px solid #b5bec7;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.filters input:focus, .filters select:focus { outline: 2px solid #00BDE3; }
+
+.limpiar {
+  background: none;
+  border: none;
+  color: #005ea2;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sin-resultados { padding: 0 40px; }
+
+@media (max-width: 700px) { .search { min-width: 100%; } }
