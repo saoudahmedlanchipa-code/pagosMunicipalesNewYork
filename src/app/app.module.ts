@@ -22,6 +22,7 @@ import { PortalPagosComponent } from './components/portal-pagos/portal-pagos.com
 import { FooterComponent } from './components/footer/footer.component';
 import { NavbarisComponent } from './components/navbaris/navbaris.component';
 import { PagoComponent } from './components/pago/pago.component';
+import { CarruselNoticiasComponent } from './components/carrusel-noticias/carrusel-noticias.component';
 
 @NgModule({
   declarations: [
@@ -42,7 +43,8 @@ import { PagoComponent } from './components/pago/pago.component';
     PortalPagosComponent,
     FooterComponent,
     NavbarisComponent,
-    PagoComponent
+    PagoComponent,
+    CarruselNoticiasComponent
   ],
   imports: [
     BrowserModule,

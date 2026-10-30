@@ -1,14 +1,94 @@
 <app-navbar></app-navbar>
 
-<div class="container mt-5 text-center">
-  <h1 class="mb-5">Municipalidad de nueva York</h1>
+<main class="inicio">
 
-  <div class="d-flex justify-content-center gap-4 mb-5">
-    <button class="btn btn-danger btn-lg px-5 py-3" (click)="irADeudas()">
-      Deudas
-    </button>
+  <app-carrusel-noticias [noticias]="noticias" [intervaloMs]="6000"></app-carrusel-noticias>
 
+  <div class="contenedor tareas">
+    <div class="tarjeta-tareas">
+      <h2>¿Cómo hago para…?</h2>
+      <div class="lista-tareas">
+        <a routerLink="/deudas">Revisar y pagar mis deudas</a>
+        <a routerLink="/carrito">Ver mi carrito de pagos</a>
+        <a routerLink="/perfil">Actualizar mis datos de contacto</a>
+        <a href="#" (click)="$event.preventDefault()">Solicitar un convenio de pago</a>
+      </div>
+    </div>
   </div>
 
-</div>
+  <div class="contenedor aviso">
+    <div class="caja-aviso">
+      <b>Aviso</b>
+      <span>El miércoles 11 de noviembre las oficinas de atención presencial permanecerán cerradas por feriado.
+      Los pagos en línea funcionan con normalidad.</span>
+    </div>
+  </div>
+
+  <!-- Pago rápido: conceptos más pagados, directo al carrito -->
+  <section class="seccion">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Pago rápido</h2>
+
+      <div class="nav-rapida">
+        <p>Estos son los pagos más frecuentes: pulsa <b>Agregar</b> y los encontrarás en tu
+          carrito listos para pagar. ¿Buscas otra deuda? Revisa la
+          <a routerLink="/deudas">sección de deudas</a>.</p>
+        <button type="button" class="btn-carrito" (click)="irAlCarrito()">
+          <i class="bi bi-cart3"></i> Ver carrito ({{ cantidadCarrito }})
+        </button>
+      </div>
+
+      <div class="conceptos-envoltura">
+
+        <button type="button" class="conceptos-flecha anterior" (click)="desplazarConceptos(-1)"
+                aria-label="Ver conceptos anteriores">‹</button>
+
+        <div class="conceptos" #pistaConceptos>
+          <article class="tarjeta-concepto" *ngFor="let concepto of conceptos"
+                   [class.tarjeta-concepto--agregada]="agregados.has(concepto.id)">
+            <div class="cuerpo">
+              <div class="fila-chips">
+                <span class="chip-tipo">{{ etiquetaTipo(concepto) }}</span>
+                <span class="chip-recargo" *ngIf="concepto.recargoPorcentaje > 0">
+                  +{{ concepto.recargoPorcentaje }}% recargo
+                </span>
+              </div>
+              <h3>{{ concepto.nombre }}</h3>
+              <p class="meta">{{ concepto.descripcion }}</p>
+              <div class="pie">
+                <b class="precio">${{ montoTotal(concepto) }}</b>
+                <button type="button" class="btn-agregar" (click)="agregarAlCarrito(concepto)"
+                        [disabled]="agregados.has(concepto.id)">
+                  {{ agregados.has(concepto.id) ? 'Agregado ✓' : 'Agregar' }}
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button type="button" class="conceptos-flecha siguiente" (click)="desplazarConceptos(1)"
+                aria-label="Ver más conceptos">›</button>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" *ngIf="eventos.length > 0">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Próximos eventos y vencimientos</h2>
+      <div class="eventos">
+        <div class="evento" *ngFor="let evento of eventos">
+          <div class="caja-fecha"><b>{{ evento.dia }}</b><span>{{ evento.mes }}</span></div>
+          <div>
+            <h3>{{ evento.titulo }}</h3>
+            <p>{{ evento.fechaTexto }}</p>
+            <a href="#" (click)="$event.preventDefault(); mostrarLamina(evento)">Ver en el carrusel</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
 <app-footer></app-footer>
