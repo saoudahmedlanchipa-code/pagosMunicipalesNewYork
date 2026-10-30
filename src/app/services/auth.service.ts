@@ -12,7 +12,7 @@ export class AuthService {
   private readonly usuariosBase: Usuario2[] = [
     { id: 'u1', nombre: 'Juan Vecino', correo: 'ciudadano@nyc.gov', clave: '1234', rol: 'Ciudadano' },
     { id: 'u2', nombre: 'María González', correo: 'maria@nyc.gov', clave: '1234', rol: 'Ciudadano' },
-    { id: 'a1', nombre: 'Ana Municipal', correo: 'admin@nyc.gov', clave: 'admin1234', rol: 'Administrador' }
+    { id: 'a1', nombre: 'Lisset Municipal', correo: 'admin@nyc.gov', clave: 'admin1234', rol: 'Administrador' }
   ];
  
   /** Usuarios creados desde "Crear cuenta" (se guardan para sobrevivir a un F5) */
