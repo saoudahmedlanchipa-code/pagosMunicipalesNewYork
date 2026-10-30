@@ -21,6 +21,7 @@ import { RegisterComponent } from './components/register/register.component';
 import { PortalPagosComponent } from './components/portal-pagos/portal-pagos.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { NavbarisComponent } from './components/navbaris/navbaris.component';
+import { PagoComponent } from './components/pago/pago.component';
 import { CarruselNoticiasComponent } from './components/carrusel-noticias/carrusel-noticias.component';
 
 @NgModule({
@@ -42,6 +43,7 @@ import { CarruselNoticiasComponent } from './components/carrusel-noticias/carrus
     PortalPagosComponent,
     FooterComponent,
     NavbarisComponent,
+    PagoComponent,
     CarruselNoticiasComponent
   ],
   imports: [
@@ -52,4 +54,4 @@ import { CarruselNoticiasComponent } from './components/carrusel-noticias/carrus
   providers: [],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule { }

@@ -2,7 +2,7 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/co
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 
-import { Concepto, TipoConcepto } from '../../shared/models';
+import { Concepto, ItemCarrito, TipoConcepto } from '../../shared/models';
 import { Noticia } from '../../shared/models/interfaces/noticia.interface';
 import { NoticiasService } from '../../services/noticias.service';
 import { SconceptosService } from '../../services/sconceptos.service';
@@ -17,6 +17,9 @@ const ETIQUETA_TIPO: Record<TipoConcepto, string> = {
   [TipoConcepto.PERMISO]: 'Permiso',
   [TipoConcepto.OTRO]: 'Otro'
 };
+
+/** Los ítems del pago rápido usan ids desde aquí para no chocar con los de Deudas. */
+const ID_BASE_PAGO_RAPIDO = 1000;
 
 /** Conceptos más pagados, que aparecen en el pago rápido del inicio. */
 const CONCEPTOS_POPULARES: Concepto[] = [
@@ -105,14 +108,14 @@ export class UsuarioViewComponent implements OnInit, OnDestroy {
     if (this.agregados.has(concepto.id)) {
       return;
     }
-    // El carrito lee nombre, precio, estado y nameC
-    this.carritoservi.agregarCarro({
-      id: concepto.id,
+    const item: ItemCarrito = {
+      id: ID_BASE_PAGO_RAPIDO + this.conceptos.indexOf(concepto),
       nombre: concepto.nombre,
       precio: this.montoTotal(concepto),
       estado: concepto.recargoPorcentaje > 0 ? 'vencida' : 'vigente',
       nameC: this.etiquetaTipo(concepto)
-    });
+    };
+    this.carritoservi.agregarCarro(item);
     this.agregados.add(concepto.id);
   }
 
