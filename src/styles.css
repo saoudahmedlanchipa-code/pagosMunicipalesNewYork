@@ -1404,3 +1404,95 @@ app-historial > :where(.page-layout) .tabla-vacia {
   text-align: center;
   padding: 20px;
 }
+
+/* Inicio ciudadano: próximos eventos y vencimientos */
+
+app-usuario-view .eventos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+app-usuario-view .evento {
+  border: 1px solid var(--border-color);
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  align-items: flex-start;
+}
+
+app-usuario-view .caja-fecha {
+  background: var(--primary-blue);
+  color: white;
+  text-align: center;
+  padding: 7px 11px;
+  flex: none;
+}
+
+app-usuario-view .caja-fecha b {
+  display: block;
+  font-size: 21px;
+  font-family: var(--font-heading);
+}
+
+app-usuario-view .caja-fecha span {
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--bg-item);
+}
+
+app-usuario-view .evento h3 {
+  font-family: var(--font-heading);
+  font-size: 15.5px;
+  color: var(--primary-blue);
+  margin: 0 0 4px;
+}
+
+app-usuario-view .evento p { font-size: 13.5px; color: var(--text-gray); line-height: 1.4; margin: 0 0 4px; }
+app-usuario-view .evento a { font-size: 13.5px; font-weight: 700; color: var(--primary-blue); }
+
+@media (max-width: 900px) {
+  app-usuario-view .eventos { grid-template-columns: 1fr; }
+}
+
+/* Inicio ciudadano: tarjeta "¿Cómo hago para…?" */
+
+app-usuario-view .tarjeta-tareas {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 20px 26px 22px;
+}
+
+app-usuario-view .tarjeta-tareas h2 {
+  font-family: var(--font-heading);
+  font-size: 21px;
+  color: var(--primary-blue);
+  margin: 0 0 14px;
+}
+
+app-usuario-view .lista-tareas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+app-usuario-view .lista-tareas a {
+  display: block;
+  padding: 4px 16px;
+  border-left: 4px solid var(--accent-blue);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--primary-blue);
+}
+
+app-usuario-view .lista-tareas a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  app-usuario-view .lista-tareas { grid-template-columns: 1fr 1fr; row-gap: 10px; }
+}
+
+@media (max-width: 576px) {
+  app-usuario-view .lista-tareas { grid-template-columns: 1fr; }
+}
