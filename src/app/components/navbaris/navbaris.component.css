@@ -1,0 +1,41 @@
+/* Contenedor principal de la barra */
+.usa-nav-container {
+  /* Asegura que el contenedor ocupe todo el ancho disponible */
+  width: 100%;
+}
+
+.usa-links-list {
+  display: flex;
+  justify-content: flex-start; /* Alinea los elementos a la izquierda */
+  align-items: center;         /* Centra verticalmente los botones */
+  gap: 1rem;                   /* Espacio opcional entre cada botón */
+}
+
+/* Tamaño del logotipo */
+.usa-logo-img {
+  height: 80px;
+  width: auto;
+  display: block;
+}
+
+/* Contenedor de los botones */
+
+
+/* Estilo para transformar tus botones en opciones limpias de menú */
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: #002855;       /* Azul oscuro institucional */
+  font-weight: 700;     /* Negrita */
+  font-size: 1.2rem;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  border-bottom: 4px solid transparent; /* Espacio para el efecto */
+}
+
+/* Efecto al pasar el mouse por encima (hover) */
+.nav-btn:hover {
+  color: #0056a3;
+  border-bottom: 4px solid #00a6d2; /* Línea cian característica */
+}

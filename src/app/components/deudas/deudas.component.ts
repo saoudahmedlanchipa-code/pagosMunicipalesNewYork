@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { SconceptosService } from '../../services/sconceptos.service';
@@ -112,6 +113,7 @@ export class DeudasComponent {
     this.cerrarDetalle();
   }
  
+
   // Funcionalidad HU-06
   alternarDetalle(deuda: DeudaListado): void {
     if (this.deudaSeleccionada === deuda) {

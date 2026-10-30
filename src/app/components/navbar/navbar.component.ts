@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 
+import { AuthService } from '../../services/auth.service';
+
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
@@ -8,24 +10,32 @@ import { Router } from '@angular/router';
 })
 export class NavbarComponent {
 
-  constructor(private router: Router){}
-  irAlCarrito() {
-    this.router.navigateByUrl('/carrito');
+  menuAbierto = false;
+
+  constructor(public auth: AuthService, private router: Router) { }
+
+  /** Iniciales del usuario para el avatar (máximo dos letras). */
+  get iniciales(): string {
+    const nombre = this.auth.getUsuarioActual()?.nombre ?? '';
+    return nombre
+      .split(' ')
+      .filter(parte => parte.length > 0)
+      .slice(0, 2)
+      .map(parte => parte[0].toUpperCase())
+      .join('');
   }
 
-  irAComprar() {
-    this.router.navigateByUrl('/deudas');
+  alternarMenu(): void {
+    this.menuAbierto = !this.menuAbierto;
   }
 
-  irAPerfil() {
-    this.router.navigateByUrl('/perfil');
+  cerrarMenu(): void {
+    this.menuAbierto = false;
   }
 
-  irAMenu() {
-    this.router.navigateByUrl('/usuario');
+  cerrarSesion(): void {
+    this.cerrarMenu();
+    this.auth.logout();
+    this.router.navigate(['/']);
   }
-
-
-
-
 }

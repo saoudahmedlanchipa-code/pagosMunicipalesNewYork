@@ -5,6 +5,8 @@ export * from './enums/rol-usuario.enum';
 
 export * from './interfaces/usuario.interface';
 export * from './interfaces/concepto.interface';
+export * from './interfaces/item-carrito.interface';
+export * from './interfaces/pago.interface';
 
 export * from './dtos/crear-concepto.dto';
 export * from './dtos/registrar-pago.dto';

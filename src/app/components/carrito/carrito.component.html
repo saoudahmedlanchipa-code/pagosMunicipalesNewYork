@@ -67,51 +67,13 @@
     </div>
   </div>
 
-  <!-- PASO 2: SIMULACIÓN DE PAGO -->
-  <div *ngIf="pasoActual === 'pago'" class="seccion-pago">
-    <h2>Pasarela de Pago</h2>
-    <p>Monto total a cancelar: <strong>${{ totalPagar }}</strong></p>
-
-    <form (ngSubmit)="procesarPago()">
-      <div class="campo">
-        <label>Método de Pago:</label>
-        <select [(ngModel)]="datosPago.metodo" name="metodo">
-          <option value="tarjeta">Tarjeta de Crédito / Débito</option>
-          <option value="transferencia">Transferencia Bancaria</option>
-        </select>
-      </div>
-
-      <div *ngIf="datosPago.metodo === 'tarjeta'">
-        <div class="campo">
-          <label>Nombre del Titular:</label>
-          <input type="text" placeholder="Ej: Juan Pérez" [(ngModel)]="datosPago.nombreTitular" name="nombreTitular" required>
-        </div>
-
-        <div class="campo">
-          <label>Número de Tarjeta:</label>
-          <input type="text" placeholder="1234 5678 9101 1121" maxlength="16" [(ngModel)]="datosPago.numeroTarjeta" name="numeroTarjeta" required>
-        </div>
-
-        <div class="fila-doble">
-          <div class="campo">
-            <label>Vencimiento:</label>
-            <input type="text" placeholder="MM/AA" [(ngModel)]="datosPago.vencimiento" name="vencimiento" required>
-          </div>
-          <div class="campo">
-            <label>CVV:</label>
-            <input type="password" placeholder="123" maxlength="4" [(ngModel)]="datosPago.cvv" name="cvv" required>
-          </div>
-        </div>
-      </div>
-
-      <div class="acciones-formulario">
-        <button type="button" class="btn-secundario" (click)="volverAlCarrito()" [disabled]="cargandoPago">Volver</button>
-        <button type="submit" class="btn-accion" [disabled]="cargandoPago">
-          {{ cargandoPago ? 'Procesando Pago...' : 'Confirmar y Pagar $' + totalPagar }}
-        </button>
-      </div>
-    </form>
-  </div>
+  <!-- PASO 2: REALIZAR PAGO (HU-13) -->
+  <app-pago *ngIf="pasoActual === 'pago'"
+            [items]="productosCarrito"
+            [total]="totalPagar"
+            (volver)="volverAlCarrito()"
+            (pagoExitoso)="mostrarComprobante($event)">
+  </app-pago>
 
   <!-- PASO 3: COMPROBANTE DE PAGO -->
   <div *ngIf="pasoActual === 'comprobante' && comprobanteActual" class="seccion-comprobante">
@@ -181,3 +143,5 @@
   <div class="hero-banner"></div>
   <div class="red-bar"></div>
 </div>
+
+<app-footer></app-footer>

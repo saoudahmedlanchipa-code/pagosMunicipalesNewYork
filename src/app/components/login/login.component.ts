@@ -35,9 +35,7 @@ export class LoginComponent {
       this.mensajeError = 'Correo o contraseña incorrectos';
       return;
     }
- 
-    // '/catalogo' no existe en las rutas, por eso el ciudadano volvía al login.
-    // El menú del ciudadano es '/usuario'.
+
     this.router.navigate([usuario.rol === 'Administrador' ? '/admin' : '/usuario']);
   }
 }

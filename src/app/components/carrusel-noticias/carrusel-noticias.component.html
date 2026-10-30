@@ -1,0 +1,34 @@
+<section class="carrusel" (mouseenter)="pausar()" (mouseleave)="reanudar()"
+         aria-label="Noticias y eventos municipales">
+
+  <div class="pista" #pista>
+    <article class="lamina" *ngFor="let noticia of noticias" [ngClass]="'fondo-' + noticia.tema">
+      <div class="caja">
+        <span class="chip" [class.chip--evento]="noticia.tipo === 'evento'"
+                           [class.chip--noticia]="noticia.tipo === 'noticia'">
+          {{ noticia.tipo === 'evento' ? 'Evento' : 'Noticia' }}
+        </span>
+        <h2>{{ noticia.titulo }}</h2>
+        <p>{{ noticia.resumen }}</p>
+        <span class="fecha">{{ noticia.fechaTexto }}</span><br>
+        <a class="mas" *ngIf="noticia.ruta; else sinRuta" [routerLink]="noticia.ruta">
+          {{ noticia.textoEnlace }} →
+        </a>
+        <ng-template #sinRuta>
+          <a class="mas" href="#" (click)="$event.preventDefault()">{{ noticia.textoEnlace }} →</a>
+        </ng-template>
+      </div>
+    </article>
+  </div>
+
+  <button class="flecha anterior" type="button" (click)="anterior()" aria-label="Anterior">‹</button>
+  <button class="flecha siguiente" type="button" (click)="siguiente()" aria-label="Siguiente">›</button>
+
+  <div class="puntos">
+    <button *ngFor="let noticia of noticias; let i = index" type="button"
+            class="punto" [class.activo]="i === indiceActual"
+            (click)="seleccionar(i)" [attr.aria-label]="'Ir a la lámina ' + (i + 1)">
+    </button>
+  </div>
+
+</section>
