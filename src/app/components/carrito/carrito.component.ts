@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { SconceptosService } from 'src/app/services/sconceptos.service';
+import { NOMBRE_METODO_PAGO, Pago } from 'src/app/shared/models';
 
 export interface Comprobante {
   nroTransaccion: string;
@@ -23,16 +24,6 @@ export class CarritoComponent implements OnInit {
   // Control de vista: 'carrito' | 'pago' | 'comprobante'
   pasoActual: 'carrito' | 'pago' | 'comprobante' = 'carrito';
 
-  // Datos para el formulario de pago simulado
-  datosPago = {
-    metodo: 'tarjeta',
-    nombreTitular: '',
-    numeroTarjeta: '',
-    vencimiento: '',
-    cvv: ''
-  };
-
-  cargandoPago: boolean = false;
   comprobanteActual: Comprobante | null = null;
 
   constructor(
@@ -64,31 +55,22 @@ export class CarritoComponent implements OnInit {
     this.pasoActual = 'carrito';
   }
 
-  // Procesa la simulación de pago y genera el comprobante
-  procesarPago(): void {
-    this.cargandoPago = true;
+  // HU-13: el componente <app-pago> avisa que el pago fue aprobado
+  mostrarComprobante(pago: Pago): void {
+    this.comprobanteActual = {
+      nroTransaccion: pago.nroTransaccion,
+      fechaHora: pago.fecha,
+      metodoPago: NOMBRE_METODO_PAGO[pago.metodoPago],
+      items: pago.items,
+      total: pago.total,
+      estado: 'Aprobado'
+    };
 
-    // Simulación de respuesta bancaria (2 segundos)
-    setTimeout(() => {
-      this.cargandoPago = false;
+    // El pago ya se hizo: se vacía el carrito en el servicio y en la vista
+    this.carritoservi.vaciarCarro();
+    this.productosCarrito = [];
 
-      // Se genera la información del voucher / comprobante
-      this.comprobanteActual = {
-        nroTransaccion: 'TRX-' + Math.floor(100000 + Math.random() * 900000),
-        fechaHora: new Date(),
-        metodoPago: this.datosPago.metodo === 'tarjeta' ? 'Tarjeta Crédito/Débito' : 'Transferencia Electrónica',
-        items: [...this.productosCarrito],
-        total: this.totalPagar,
-        estado: 'Aprobado'
-      };
-
-      // Si tu SconceptosService tiene un método para limpiar el carrito, ejecútalo aquí
-      // ej: this.carritoservi.limpiarCarro();
-      this.productosCarrito = [];
-
-      // Cambia la pantalla al comprobante
-      this.pasoActual = 'comprobante';
-    }, 2000);
+    this.pasoActual = 'comprobante';
   }
 
   // Dispara la ventana nativa de impresión / guardar PDF
@@ -100,4 +82,4 @@ export class CarritoComponent implements OnInit {
   irAMenu(): void {
     this.router.navigateByUrl('/usuario');
   }
-}
+}

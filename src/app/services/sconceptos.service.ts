@@ -9,16 +9,18 @@ export class SconceptosService {
 
   constructor() { }
 
-  agregarCarro(producto: any){ 
+  agregarCarro(producto: any){
     this.productosCarrito.push(producto);
     console.log('se agrgo', producto);
   }
 
-  obtenerCarro(){ 
+  obtenerCarro(){
     return this.productosCarrito;
   }
 
-
-
+  // HU-13: después de un pago aprobado el carrito queda vacío
+  vaciarCarro(): void {
+    this.productosCarrito = [];
+  }
 
 }
