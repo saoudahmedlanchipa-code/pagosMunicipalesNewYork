@@ -19,6 +19,8 @@ import { RegisterComponent } from './components/register/register.component';
 
 // 1. Importación actualizada de tu nuevo componente
 import { PortalPagosComponent } from './components/portal-pagos/portal-pagos.component';
+import { FooterComponent } from './components/footer/footer.component';
+import { NavbarisComponent } from './components/navbaris/navbaris.component';
 
 @NgModule({
   declarations: [
@@ -36,7 +38,9 @@ import { PortalPagosComponent } from './components/portal-pagos/portal-pagos.com
     LoginComponent,
     RegisterComponent,
     // 2. Declaración actualizada de tu nuevo componente
-    PortalPagosComponent
+    PortalPagosComponent,
+    FooterComponent,
+    NavbarisComponent
   ],
   imports: [
     BrowserModule,
