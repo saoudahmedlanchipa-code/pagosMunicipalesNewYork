@@ -100,12 +100,21 @@
   color: #ffffff;                  /* Se vuelve blanco al pasar el cursor */
 }
 
+
 .texto-justificado {
-  text-align: center;       /* Justifica el texto (alineado a ambos lados) */
-  font-family: sans-serif;     /* Hereda exactamente la misma letra de toda la app */
-  font-weight: 500;
-  line-height: 2;         /* Mejora la separación entre líneas para que la lectura sea limpia */
+  text-align: center;
+  font-family: var(--fuente-texto, Arial, sans-serif);
+  font-size: 16px;
+  color: #1b1b1b;
+  background-color: var(--fondo-suave, #F4F7FA);
+  padding: 20px 30px;
+  line-height: 1.6;
 }
+
+.texto-justificado p {
+  margin: 0;
+}
+
 
 .blue-bar {
   height: 10px;
