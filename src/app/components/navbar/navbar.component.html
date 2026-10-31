@@ -1,15 +1,27 @@
 <nav class="navbar" *ngIf="auth.estaLogueado()">
 
-  <span class="marca">NYC · Espacios Públicos</span>
+  <span class="marca">NYC · Sistema de Pagos Municipales</span>
 
   <div class="enlaces">
-    <a routerLink="/usuario" routerLinkActive="activo">Inicio</a>
-    <span class="pronto" title="Próximamente">Catálogo</span>
-    <span class="pronto" title="Próximamente">Permisos y patentes</span>
-    <a routerLink="/deudas" routerLinkActive="activo">Pagos municipales</a>
-    <span class="pronto" title="Próximamente">Reclamos</span>
-    <span class="pronto" title="Próximamente">Biblioteca y cultura</span>
-    <a *ngIf="auth.esAdmin()" routerLink="/admin" routerLinkActive="activo">Administración</a>
+    <!-- Enlaces del ADMINISTRADOR -->
+    <ng-container *ngIf="auth.esAdmin(); else enlacesCiudadano">
+      <a routerLink="/admin" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/admin/asignar-deudas" routerLinkActive="activo">Asignar Deudas</a>
+      <span class="pronto" title="Próximamente">Tarifas y Conceptos</span>
+      <span class="pronto" title="Próximamente">Convenios y Condonaciones</span>
+      <span class="pronto" title="Próximamente">Estado de Cuenta</span>
+      <span class="pronto" title="Próximamente">Reportes de Recaudación</span>
+    </ng-container>
+
+    <!-- Enlaces del CIUDADANO -->
+    <ng-template #enlacesCiudadano>
+      <a routerLink="/usuario" routerLinkActive="activo">Inicio</a>
+      <span class="pronto" title="Próximamente">Catálogo</span>
+      <span class="pronto" title="Próximamente">Permisos y patentes</span>
+      <a routerLink="/deudas" routerLinkActive="activo">Mis deudas</a>
+      <span class="pronto" title="Próximamente">Reclamos</span>
+      <span class="pronto" title="Próximamente">Biblioteca y cultura</span>
+    </ng-template>
   </div>
 
   <div class="sesion">
