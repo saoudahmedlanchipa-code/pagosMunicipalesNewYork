@@ -1,6 +1,5 @@
-
 <app-navbar></app-navbar>
- 
+
 <!-- Encabezado existente -->
 <div class="header-container">
   <nav class="breadcrumb">
@@ -9,13 +8,12 @@
     <span class="separator">›</span>
     <span class="current-page">Sección de Deudas</span>
   </nav>
- 
-  <h1 class="page-title">Sección de Deudas</h1>
-</div>
- 
-<div class="red-bar"></div>
 
- 
+  <h2 class="titulo-seccion">Sección de Deudas</h2>
+</div>
+
+
+
 <div class="texto-justificado">
   <p>
     Consulta tus deudas municipales, revisa sus montos y estados,
@@ -23,38 +21,37 @@
     el detalle de cada deuda antes de agregarla al carrito.
   </p>
 </div>
- 
+
 <!-- BARRA DE BÚSQUEDA Y FILTROS -->
 <div class="filters">
   <input class="search" type="search" name="buscar" [(ngModel)]="textoBusqueda"
          placeholder="Buscar por nombre o concepto..." aria-label="Buscar deudas" />
- 
+
   <select name="concepto" [(ngModel)]="conceptoSeleccionado" aria-label="Tipo de concepto">
     <option value="">Todos los conceptos</option>
     <option *ngFor="let c of conceptos" [value]="c.valor">{{ c.etiqueta }}</option>
   </select>
- 
+
   <select name="estado" [(ngModel)]="estadoSeleccionado" aria-label="Estado">
     <option value="">Todos los estados</option>
     <option *ngFor="let e of estados" [value]="e.valor">{{ e.etiqueta }}</option>
   </select>
- 
+
   <span class="count">{{ totalResultados }} resultados</span>
   <button type="button" class="limpiar" (click)="limpiarFiltros()">Limpiar filtros</button>
 </div>
- 
+
 <!-- DEUDAS AGRUPADAS POR TIPO DE CONCEPTO -->
 <div class="productos-container" *ngFor="let g of grupos; trackBy: trackByGrupo">
-  <h3>{{ g.etiqueta }}</h3>
- 
-  <div *ngFor="let p of g.deudas"
-       style="border: 1px solid #ccc; padding: 10px; margin: 10px;">
- 
-    <h3>{{ p.nombre }}</h3>
-    <p>Precio: ${{ p.precio }}</p>
-    <p>Estado: {{ etiquetaEstado[p.estado] }}</p>
-    <p>Vence: {{ p.fechaVencimiento | date:'dd/MM/yyyy' }}</p>
- 
+  <h3 class="grupo-titulo">{{ g.etiqueta }}</h3>
+
+  <div class="deuda-card" *ngFor="let p of g.deudas">
+
+    <h3 class="deuda-titulo">{{ p.nombre }}</h3>
+    <p class="deuda-texto">Precio: ${{ p.precio }}</p>
+    <p class="deuda-texto">Estado: {{ etiquetaEstado[p.estado] }}</p>
+    <p class="deuda-texto">Vence: {{ p.fechaVencimiento | date:'dd/MM/yyyy' }}</p>
+
     <div class="hu06-acciones">
       <button type="button"
               class="hu06-boton hu06-boton-carrito"
@@ -121,7 +118,7 @@
     </section>
   </div>
 </div>
- 
+
 <p class="sin-resultados" *ngIf="totalResultados === 0">No hay deudas con esos filtros.</p>
- 
+
 <app-footer></app-footer>
