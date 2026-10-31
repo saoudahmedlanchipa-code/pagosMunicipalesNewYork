@@ -1,55 +1,131 @@
-<div class="register-wrapper">
-  <div class="register-card">
-    <h2 class="text-center mb-4">Crear Cuenta</h2>
-    
-    <form>
-      <div class="row">
-        <div class="col-md-6 form-group mb-3">
-          <label class="mb-1 text-muted">Nombre</label>
-          <input type="text" class="form-control" name="nombre" placeholder="Ej: Juan" [(ngModel)]="nombreInput">
+<div class="login-container">
+  <!-- Icono y títulos fuera de la tarjeta -->
+  <div class="header">
+    <div class="icon-box">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <line x1="19" y1="8" x2="19" y2="14"></line>
+        <line x1="16" y1="11" x2="22" y2="11"></line>
+      </svg>
+    </div>
+    <h2>Crear cuenta</h2>
+    <p>Regístrate con tus datos para acceder al portal</p>
+  </div>
+
+  <!-- Tarjeta blanca principal -->
+  <div class="card">
+    <form (ngSubmit)="registrarUsuario()" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input
+            type="text"
+            name="nombre"
+            id="nombre"
+            [(ngModel)]="nombreInput"
+            (blur)="tocar('nombre')"
+            [class.invalido]="error('nombre')"
+            placeholder="Ej: Juan"
+            maxlength="30"
+            autocomplete="given-name"
+            required
+          />
+          <small class="campo-error" *ngIf="error('nombre')">{{ error('nombre') }}</small>
         </div>
-        <div class="col-md-6 form-group mb-3">
-          <label class="mb-1 text-muted">Apellido</label>
-          <input type="text" class="form-control" name="apellido" placeholder="Ej: Pérez" [(ngModel)]="apellidoInput">
+        <div class="form-group">
+          <label for="apellido">Apellido</label>
+          <input
+            type="text"
+            name="apellido"
+            id="apellido"
+            [(ngModel)]="apellidoInput"
+            (blur)="tocar('apellido')"
+            [class.invalido]="error('apellido')"
+            placeholder="Ej: Pérez"
+            maxlength="30"
+            autocomplete="family-name"
+            required
+          />
+          <small class="campo-error" *ngIf="error('apellido')">{{ error('apellido') }}</small>
         </div>
-      </div>
-      
-      <div class="form-group mb-3">
-        <label class="mb-1 text-muted">Usuario</label>
-        <input type="text" class="form-control" name="usuario" placeholder="Ej: admin123" [(ngModel)]="usuarioInput">
       </div>
 
-      <div class="form-group mb-3">
-        <label class="mb-1 text-muted">Correo Electrónico</label>
-        <input type="email" class="form-control" name="correo" placeholder="correo@ejemplo.com" [(ngModel)]="correoInput">
+      <div class="form-group">
+        <label for="usuario">Usuario</label>
+        <input
+          type="text"
+          name="usuario"
+          id="usuario"
+          [(ngModel)]="usuarioInput"
+          (blur)="tocar('usuario')"
+          [class.invalido]="error('usuario')"
+          placeholder="Ej: juanperez"
+          maxlength="20"
+          autocomplete="username"
+          required
+        />
+        <small class="campo-error" *ngIf="error('usuario')">{{ error('usuario') }}</small>
       </div>
-      
-      <div class="form-group mb-3">
-        <label class="mb-1 text-muted">Contraseña</label>
-        <input type="password" class="form-control" name="password" placeholder="Crea una contraseña" [(ngModel)]="passwordInput">
+
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input
+          type="email"
+          name="correo"
+          id="correo"
+          [(ngModel)]="correoInput"
+          (blur)="tocar('correo')"
+          [class.invalido]="error('correo')"
+          placeholder="tucorreo@ejemplo.com"
+          maxlength="100"
+          autocomplete="email"
+          required
+        />
+        <small class="campo-error" *ngIf="error('correo')">{{ error('correo') }}</small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input
+          type="password"
+          name="password"
+          id="password"
+          [(ngModel)]="passwordInput"
+          (blur)="tocar('password')"
+          [class.invalido]="error('password')"
+          placeholder="Mínimo 8 caracteres, con letras y números"
+          maxlength="64"
+          autocomplete="new-password"
+          required
+        />
+        <small class="campo-error" *ngIf="error('password')">{{ error('password') }}</small>
       </div>
 
       <!-- Campo de archivo para la foto (Opcional) -->
-      <div class="form-group mb-4">
-        <label class="mb-1 text-muted">Foto de perfil <span style="font-size: 0.85em;">(Opcional)</span></label>
-        <input type="file" class="form-control" name="fotoPerfil" accept="image/*">
+      <div class="form-group">
+        <label for="fotoPerfil">Foto de perfil <span class="optional">(Opcional)</span></label>
+        <input
+          type="file"
+          name="fotoPerfil"
+          id="fotoPerfil"
+          accept="image/jpeg,image/png,image/webp"
+          (change)="onFotoSeleccionada($event)"
+          [class.invalido]="error('foto')"
+        />
+        <small class="campo-error" *ngIf="error('foto')">{{ error('foto') }}</small>
       </div>
-      
-      <button type="button" class="btn btn-primary w-100" (click)="registrarUsuario()">
-        Registrarse
-      </button>
+
+      <button type="submit" class="btn-submit">Registrarse</button>
+
+      <p *ngIf="mostrarMensaje" role="alert" class="mensaje" [class.exito]="esExito" [class.error]="!esExito">
+        {{ mensaje }}
+      </p>
     </form>
-    
-    <div *ngIf="mostrarMensaje" class="alert alert-info mt-3 text-center">
-      <b>{{ mensaje }}</b>
-    </div>
+  </div>
 
-    <div class="text-center mt-4 pt-4 border-top">
-      <p class="text-muted mb-2">¿Ya tienes una cuenta?</p>
-      <button class="btn btn-outline-secondary w-100" routerLink="/">
-        Volver a Iniciar Sesión
-      </button>
-    </div>
-
+  <!-- Enlace inferior fuera de la tarjeta -->
+  <div class="footer-link">
+    ¿Ya tienes una cuenta? <a routerLink="/">Iniciar sesión</a>
   </div>
 </div>
