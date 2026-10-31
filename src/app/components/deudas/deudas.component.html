@@ -24,8 +24,11 @@
 
 <!-- BARRA DE BÚSQUEDA Y FILTROS -->
 <div class="filters">
-  <input class="search" type="search" name="buscar" [(ngModel)]="textoBusqueda"
-         placeholder="Buscar por nombre o concepto..." aria-label="Buscar deudas" />
+  <div class="search-box">
+    <i class="bi bi-search search-icon" aria-hidden="true"></i>
+    <input class="search" type="search" name="buscar" [(ngModel)]="textoBusqueda"
+           placeholder="Buscar por nombre o concepto..." aria-label="Buscar deudas" />
+  </div>
 
   <select name="concepto" [(ngModel)]="conceptoSeleccionado" aria-label="Tipo de concepto">
     <option value="">Todos los conceptos</option>
@@ -37,8 +40,14 @@
     <option *ngFor="let e of estados" [value]="e.valor">{{ e.etiqueta }}</option>
   </select>
 
-  <span class="count">{{ totalResultados }} resultados</span>
-  <button type="button" class="limpiar" (click)="limpiarFiltros()">Limpiar filtros</button>
+  <div class="filters-end">
+    <span class="count" aria-live="polite">
+      {{ totalResultados }} {{ totalResultados === 1 ? 'resultado' : 'resultados' }}
+    </span>
+    <button type="button" class="limpiar" (click)="limpiarFiltros()">
+      <i class="bi bi-x-circle" aria-hidden="true"></i> Limpiar filtros
+    </button>
+  </div>
 </div>
 
 <!-- DEUDAS AGRUPADAS POR TIPO DE CONCEPTO -->
