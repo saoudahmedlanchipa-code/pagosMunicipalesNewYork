@@ -1,0 +1,80 @@
+import { Component } from '@angular/core';
+
+
+
+interface SeccionAdmin {
+
+  titulo: string;
+
+  descripcion: string;
+
+  /** Si no tiene ruta, la sección aparece bloqueada ("Próximamente"). */
+
+  ruta?: string;
+
+}
+
+
+
+@Component({
+
+  selector: 'app-admin-inicio',
+
+  templateUrl: './admin-inicio.component.html',
+
+  styleUrls: ['./admin-inicio.component.css']
+
+})
+
+export class AdminInicioComponent {
+
+
+
+  readonly secciones: SeccionAdmin[] = [
+
+    {
+
+      titulo: 'Asignar Deudas',
+
+      descripcion: 'Registra una deuda a un ciudadano indicando el concepto, el monto y la fecha de vencimiento.',
+
+      ruta: '/admin/asignar-deudas'
+
+    },
+
+    {
+
+      titulo: 'Tarifas y Conceptos',
+
+      descripcion: 'Crea y administra los conceptos de cobro, sus tarifas, recargos y descuentos.'
+
+    },
+
+    {
+
+      titulo: 'Convenios y Condonaciones',
+
+      descripcion: 'Registra convenios de pago en cuotas y aplica condonaciones a deudas vencidas.'
+
+    },
+
+    {
+
+      titulo: 'Estado de Cuenta',
+
+      descripcion: 'Consulta el detalle de deudas, pagos e historial de un ciudadano.'
+
+    },
+
+    {
+
+      titulo: 'Reportes de Recaudación',
+
+      descripcion: 'Revisa la recaudación municipal por período y por tipo de concepto.'
+
+    }
+
+  ];
+
+}
+
