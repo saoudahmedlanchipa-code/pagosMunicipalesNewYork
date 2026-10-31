@@ -24,21 +24,22 @@
     </div>
   </div>
 
-  <section class="seccion" *ngIf="eventos.length > 0">
-    <div class="contenedor">
-      <h2 class="titulo-seccion">Próximos eventos y vencimientos</h2>
-      <div class="eventos">
-        <div class="evento" *ngFor="let evento of eventos">
-          <div class="caja-fecha"><b>{{ evento.dia }}</b><span>{{ evento.mes }}</span></div>
-          <div>
-            <h3>{{ evento.titulo }}</h3>
-            <p>{{ evento.fechaTexto }}</p>
-            <a href="#" (click)="$event.preventDefault(); mostrarLamina(evento)">Ver en el carrusel</a>
-          </div>
-        </div>
-      </div>
+  <section class="section">
+  <div class="contenedor">
+    <h2 class="titulo-seccion">Servicios del portal</h2>
+
+    <div class="services">
+      <article class="service-card" *ngFor="let service of portalServices"
+               [class.service-card--pronto]="!service.ruta">
+        <h3>{{ service.nombre }}</h3>
+        <p>{{ service.descripcion }}</p>
+        <a *ngIf="service.ruta" class="service-link" [routerLink]="service.ruta">
+          Entrar →
+        </a>
+        <span *ngIf="!service.ruta" class="service-soon">Próximamente</span>
+      </article>
     </div>
-  </section>
+  </div></section>
 
 </main>
 

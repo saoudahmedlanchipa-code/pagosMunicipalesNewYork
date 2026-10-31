@@ -106,7 +106,7 @@
   font-family: var(--fuente-texto, Arial, sans-serif);
   font-size: 16px;
   color: #1b1b1b;
-  background-color: var(--fondo-suave, #F4F7FA);
+  background-color: var(--fondo-suave, #fdfdfd);
   padding: 20px 30px;
   line-height: 1.6;
 }
@@ -120,6 +120,46 @@
   height: 10px;
   background-color: #5393fa;
   width: 100%;
+}
+
+/* ======================================
+   LISTADO DE DEUDAS (cajones)
+   ====================================== */
+
+/* Margen a los lados, alineado con encabezado y filtros (40px) */
+.productos-container {
+  padding: 0 40px;
+  margin-bottom: 24px;
+  font-family: var(--fuente-texto, "Source Sans 3", Arial, sans-serif);
+}
+
+/* Título del grupo (tipo de concepto): mismo color que el botón */
+.grupo-titulo {
+  font-family: var(--fuente-titulo, Merriweather, Georgia, serif);
+  font-size: 1.3rem;
+  color: var(--navy, #112F4E);
+  margin: 20px 0 12px;
+}
+
+/* Cada cajón de deuda */
+.deuda-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 0 0 16px;
+  background: #ffffff;
+}
+
+/* Título y texto de la deuda: mismo color que el botón */
+.deuda-titulo {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: var(--navy, #112F4E);
+}
+
+.deuda-texto {
+  margin: 4px 0;
+  color: var(--navy, #112F4E);
 }
 
 /* ======================================
@@ -274,6 +314,10 @@
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .productos-container {
+    padding: 0 16px;
+  }
 }
 
 /* ===== Barra de búsqueda y filtros ===== */
@@ -282,8 +326,9 @@
   gap: 12px;
   flex-wrap: wrap;
   align-items: center;
-  padding: 0 40px 12px;
+  padding: 24px 40px 12px;   /* antes: 0 40px 12px */
 }
+
 
 .search { min-width: 280px; flex: 1; max-width: 420px; }
 .filters select { min-width: 180px; }
@@ -308,3 +353,12 @@
 .sin-resultados { padding: 0 40px; }
 
 @media (max-width: 700px) { .search { min-width: 100%; } }
+
+.titulo-seccion {
+  font-family: var(--font-heading);
+  color: var(--nyc-red);
+  font-size: 26px;
+  padding-bottom: 8px;
+  border-bottom: 5px solid var(--nyc-red);
+  margin: 0 0 18px;
+}
