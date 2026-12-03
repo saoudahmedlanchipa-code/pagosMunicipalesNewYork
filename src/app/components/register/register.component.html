@@ -103,18 +103,7 @@
       </div>
 
       <!-- Campo de archivo para la foto (Opcional) -->
-      <div class="form-group">
-        <label for="fotoPerfil">Foto de perfil <span class="optional">(Opcional)</span></label>
-        <input
-          type="file"
-          name="fotoPerfil"
-          id="fotoPerfil"
-          accept="image/jpeg,image/png,image/webp"
-          (change)="onFotoSeleccionada($event)"
-          [class.invalido]="error('foto')"
-        />
-        <small class="campo-error" *ngIf="error('foto')">{{ error('foto') }}</small>
-      </div>
+      
 
       <button type="submit" class="btn-submit">Registrarse</button>
 
