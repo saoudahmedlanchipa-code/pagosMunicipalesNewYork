@@ -11,6 +11,7 @@ export enum EstadoPago {
   PAGADO = 'PAGADO',
   RECHAZADO = 'RECHAZADO',
   ANULADO = 'ANULADO',
+  CONDONADO = 'CONDONADO',
 }
 
 /**
@@ -25,4 +26,5 @@ export const ETIQUETAS_ESTADO_PAGO: Record<EstadoPago, string> = {
   [EstadoPago.PAGADO]: 'Pagada',
   [EstadoPago.RECHAZADO]: 'Rechazada',
   [EstadoPago.ANULADO]: 'Anulada',
+  [EstadoPago.CONDONADO]: 'Condonada',
 };

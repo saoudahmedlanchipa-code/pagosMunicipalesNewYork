@@ -40,6 +40,8 @@ import { AdminInicioComponent } from './components/admin-inicio/admin-inicio.com
 
 import { HistorialDeudasComponent } from './components/historial-deudas/historial-deudas.component';
 
+import { CobranzaComponent } from './components/cobranza/cobranza.component';
+
 const routes: Routes = [
 
   { path: 'admin',
@@ -55,6 +57,8 @@ const routes: Routes = [
     { path: 'tarifas', component: TarifasComponent },
 
     { path: 'convenios', component: ConveniosComponent },
+
+    { path: 'cobranza', component: CobranzaComponent },
 
     { path: 'estado-cuenta', component: EstadoCuentaComponent },
 

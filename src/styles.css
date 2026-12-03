@@ -1,4 +1,7 @@
 
+/* Estilos comunes de las vistas del Administrador (todo bajo .admin) */
+@import './app/shared/styles/admin.css';
+
 :root {
   --bg-color: #e8f4f8;
   --primary-blue: #0f2c4b;
@@ -21,6 +24,8 @@
   --error-color: #991b1b;
   --error-bg: #fef2f2;
   --error-border: #fecaca;
+  --warning-color: #92400e;
+  --warning-bg: #fef3c7;
 }
 
 * {
