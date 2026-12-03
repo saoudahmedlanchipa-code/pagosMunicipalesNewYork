@@ -64,8 +64,10 @@
     <div class="hu06-acciones">
       <button type="button"
               class="hu06-boton hu06-boton-carrito"
+              [disabled]="p.estado === enConvenio"
+              [title]="p.estado === enConvenio ? 'Esta deuda se paga a través de las cuotas de su convenio' : ''"
               (click)="agregar(p)">
-        Agregar al carrito
+        {{ p.estado === enConvenio ? 'Se paga en cuotas' : 'Agregar al carrito' }}
       </button>
 
       <button type="button"

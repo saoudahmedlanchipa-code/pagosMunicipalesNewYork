@@ -46,7 +46,9 @@ export class AdminInicioComponent {
 
       titulo: 'Tarifas y Conceptos',
 
-      descripcion: 'Crea y administra los conceptos de cobro, sus tarifas, recargos y descuentos.'
+      descripcion: 'Crea y administra los conceptos de cobro, sus tarifas, recargos y descuentos.',
+
+      ruta: '/admin/tarifas'
 
     },
 
@@ -54,7 +56,19 @@ export class AdminInicioComponent {
 
       titulo: 'Convenios y Condonaciones',
 
-      descripcion: 'Registra convenios de pago en cuotas y aplica condonaciones a deudas vencidas.'
+      descripcion: 'Registra convenios de pago en cuotas y aplica condonaciones a deudas vencidas.',
+
+      ruta: '/admin/convenios'
+
+    },
+
+    {
+
+      titulo: 'Cobranza',
+
+      descripcion: 'Revisa las deudas vencidas de todos los ciudadanos y ofrece convenios o condonaciones.',
+
+      ruta: '/admin/cobranza'
 
     },
 

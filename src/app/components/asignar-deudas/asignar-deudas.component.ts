@@ -10,7 +10,8 @@ import {
   Concepto,
   Deuda,
   ETIQUETAS_ESTADO_PAGO,
-  ETIQUETAS_TIPO_CONCEPTO
+  ETIQUETAS_TIPO_CONCEPTO,
+  EstadoPago
 } from '../../shared/models';
 import { Usuario2 } from '../../shared/models/interfaces/usuario2';
 
@@ -64,9 +65,16 @@ export class AsignarDeudasComponent implements OnInit, OnDestroy {
     return this.conceptosService.buscarPorId(this.formulario.conceptoId);
   }
 
+  /** Si la fecha ya pasó, la deuda nace vencida y se cobra con recargo (si no, con descuento). */
   get montoCalculado(): number {
     const concepto = this.conceptoSeleccionado;
-    return concepto ? this.conceptosService.calcularMonto(concepto) : 0;
+    if (!concepto) {
+      return 0;
+    }
+    const estado = this.formulario.fechaVencimiento
+      ? this.deudasService.estadoSegunFecha(this.formulario.fechaVencimiento)
+      : EstadoPago.VIGENTE;
+    return this.conceptosService.calcularMonto(concepto, estado);
   }
 
   get estadoInicial(): string {

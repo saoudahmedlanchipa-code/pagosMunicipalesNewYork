@@ -1,0 +1,138 @@
+<section class="admin">
+  <h1 class="admin__titulo">Cobranza</h1>
+  <p class="admin__bajada">
+    Deudas vencidas de todos los ciudadanos, de la más atrasada a la más reciente.
+    Desde aquí puedes ofrecer un convenio de pago o condonar una deuda.
+  </p>
+
+  <!-- INDICADORES -->
+  <div class="kpis">
+    <div class="kpi kpi--alerta">
+      <span class="kpi__valor">{{ totalVencido | monto }}</span>
+      <span class="kpi__etiqueta">Total vencido</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi__valor">{{ vencidas.length }}</span>
+      <span class="kpi__etiqueta">Deudas vencidas</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi__valor">{{ cantidadMorosos }}</span>
+      <span class="kpi__etiqueta">Ciudadanos morosos</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi__valor">{{ recargosAcumulados | monto }}</span>
+      <span class="kpi__etiqueta">Recargos por mora incluidos</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi__valor">{{ totalEnConvenio | monto }}</span>
+      <span class="kpi__etiqueta">Por cobrar en convenios</span>
+    </div>
+  </div>
+
+  <div class="columnas columnas--cobranza">
+
+    <!-- DEUDAS VENCIDAS -->
+    <div class="tarjeta">
+      <div class="tarjeta__cabecera">
+        <h2>Deudas vencidas</h2>
+        <span class="secundario">Mostrando {{ filas.length }} de {{ vencidas.length }}</span>
+      </div>
+
+      <div class="filtros filtros--bloque">
+        <input type="search" [(ngModel)]="textoBusqueda" placeholder="Buscar ciudadano o deuda..."
+               aria-label="Buscar ciudadano o deuda">
+        <select [(ngModel)]="tipoFiltro" aria-label="Filtrar por tipo de concepto">
+          <option value="">Todos los tipos</option>
+          <option *ngFor="let t of tipos" [value]="t">{{ etiquetaTipo[t] }}</option>
+        </select>
+        <select [(ngModel)]="tramoFiltro" aria-label="Filtrar por días de atraso">
+          <option value="">Cualquier atraso</option>
+          <option *ngFor="let t of tramos" [value]="t">{{ etiquetaTramo[t] }}</option>
+        </select>
+        <button type="button" class="btn-enlace" *ngIf="hayFiltros" (click)="limpiarFiltros()">Limpiar filtros</button>
+      </div>
+
+      <p class="vacio" *ngIf="vencidas.length === 0">No hay deudas vencidas: todos los ciudadanos están al día.</p>
+      <p class="vacio" *ngIf="vencidas.length > 0 && filas.length === 0">No hay deudas que coincidan con los filtros.</p>
+
+      <div class="tabla-scroll" *ngIf="filas.length > 0">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Ciudadano</th>
+              <th>Deuda</th>
+              <th>Atraso</th>
+              <th class="derecha">Monto</th>
+              <th class="derecha">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let f of filas; trackBy: porId">
+              <td>
+                {{ f.ciudadano }}
+                <span class="secundario">{{ f.correo }}</span>
+              </td>
+              <td>
+                {{ f.deuda.nombre }}
+                <span class="secundario">{{ f.deuda.nameC }}</span>
+              </td>
+              <td>
+                <span class="atraso" [ngClass]="'atraso--' + f.tramo" [title]="etiquetaTramo[f.tramo]">
+                  {{ f.diasAtraso }} {{ f.diasAtraso === 1 ? 'día' : 'días' }}
+                </span>
+                <span class="secundario numero">venció {{ f.deuda.fechaVencimiento | date:'dd/MM/yyyy' }}</span>
+              </td>
+              <td class="derecha numero">
+                {{ f.deuda.precio | monto }}
+                <span class="secundario" *ngIf="f.deuda.precio > f.deuda.montoBase">
+                  incluye {{ f.deuda.precio - f.deuda.montoBase | monto }} de recargo
+                </span>
+              </td>
+              <td class="derecha acciones-fila">
+                <ng-container *ngIf="!f.deuda.esCuota; else esCuota">
+                  <a class="btn-enlace" routerLink="/admin/convenios"
+                     [queryParams]="{ usuario: f.deuda.usuarioId, deuda: f.deuda.id, accion: 'convenio' }">Convenio</a>
+                  <a class="btn-enlace btn-enlace--peligro" routerLink="/admin/convenios"
+                     [queryParams]="{ usuario: f.deuda.usuarioId, deuda: f.deuda.id, accion: 'condonar' }">Condonar</a>
+                </ng-container>
+                <ng-template #esCuota>
+                  <span class="secundario">Cuota del convenio #{{ f.deuda.convenioId }}</span>
+                </ng-template>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total {{ hayFiltros ? 'filtrado' : 'vencido' }}</td>
+              <td class="derecha numero">{{ totalFiltrado | monto }}</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- MAYORES DEUDORES -->
+    <aside class="tarjeta">
+      <h2>Mayores deudores</h2>
+
+      <p class="vacio" *ngIf="morosos.length === 0">Sin ciudadanos morosos.</p>
+
+      <ol class="morosos" *ngIf="morosos.length > 0">
+        <li *ngFor="let m of morosos" class="moroso">
+          <div class="moroso__fila">
+            <strong>{{ m.nombre }}</strong>
+            <span class="moroso__monto numero">{{ m.total | monto }}</span>
+          </div>
+          <span class="secundario">
+            {{ m.cantidad }} {{ m.cantidad === 1 ? 'deuda vencida' : 'deudas vencidas' }} ·
+            hasta {{ m.mayorAtraso }} días de atraso
+          </span>
+          <a class="btn-enlace" routerLink="/admin/convenios" [queryParams]="{ usuario: m.usuarioId }">
+            Gestionar en Convenios →
+          </a>
+        </li>
+      </ol>
+    </aside>
+  </div>
+</section>

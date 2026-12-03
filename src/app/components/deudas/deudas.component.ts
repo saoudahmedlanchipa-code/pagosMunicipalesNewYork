@@ -37,7 +37,10 @@ export class DeudasComponent implements OnInit, OnDestroy {
  
   // Para mostrar el estado con su nombre legible ("Vencida", "En convenio"...)
   etiquetaEstado = ETIQUETAS_ESTADO_PAGO;
- 
+
+  // Una deuda en convenio se paga a través de sus cuotas, no directamente
+  readonly enConvenio = EstadoPago.EN_CONVENIO;
+
   private suscripcion?: Subscription;
  
   // ----- Barra de búsqueda -----
@@ -68,7 +71,9 @@ export class DeudasComponent implements OnInit, OnDestroy {
     const usuarioId = this.auth.getUsuarioActual()?.id ?? '';
     // Solo se muestran las deudas que todavía se pueden pagar
     this.suscripcion = this.deudasService.deudasDeUsuario$(usuarioId).subscribe(deudas => {
-      this.deudas = deudas.filter(d => d.estado !== EstadoPago.PAGADO && d.estado !== EstadoPago.ANULADO);
+      this.deudas = deudas.filter(d =>
+        d.estado !== EstadoPago.PAGADO && d.estado !== EstadoPago.ANULADO && d.estado !== EstadoPago.CONDONADO
+      );
     });
   }
  

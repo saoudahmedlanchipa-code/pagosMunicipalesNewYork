@@ -17,4 +17,17 @@ export interface Deuda {
   precio: number;
   estado: EstadoPago;
   fechaVencimiento: string; // formato AAAA-MM-DD
+
+  /**
+   * Tarifa con la que se emitió la deuda. Se copia del concepto para que
+   * editar una tarifa no cambie las deudas ya emitidas.
+   */
+  montoBase: number;
+  recargoPorcentaje: number;
+  descuentoPorcentaje: number;
+
+  /** Convenio al que pertenece (como deuda original o como cuota). */
+  convenioId?: number;
+  /** true si la deuda es el pie o una cuota generada por un convenio. */
+  esCuota?: boolean;
 }
