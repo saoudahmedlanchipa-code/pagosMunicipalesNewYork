@@ -79,7 +79,7 @@ export class DeudasComponent implements OnInit, OnDestroy {
   // Funcionalidad existente del carrito
   agregar(producto: any): void {
     this.carritoservi.agregarCarro(producto);
-    alert('recibido');
+    
   }
  
   // Funcionalidad barra de búsqueda
