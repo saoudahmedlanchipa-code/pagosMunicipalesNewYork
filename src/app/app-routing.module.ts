@@ -38,7 +38,7 @@ import { AsignarDeudasComponent } from './components/asignar-deudas/asignar-deud
 
 import { AdminInicioComponent } from './components/admin-inicio/admin-inicio.component';
 
-
+import { HistorialDeudasComponent } from './components/historial-deudas/historial-deudas.component';
 
 const routes: Routes = [
 
@@ -75,6 +75,8 @@ const routes: Routes = [
   { path: 'usuario', component: UsuarioViewComponent, canActivate: [authGuard, ciudadanoGuard] },
 
   { path:'deudas', component: DeudasComponent, canActivate: [authGuard, ciudadanoGuard] },
+
+  { path:'historial', component: HistorialDeudasComponent, canActivate: [authGuard, ciudadanoGuard] },
 
   { path:'carrito', component: CarritoComponent, canActivate: [authGuard] },
 

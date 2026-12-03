@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable, map } from 'rxjs';
 
 import { EstadoPago, ItemCarrito, Pago, RegistrarPagoDto } from '../shared/models';
 
@@ -13,8 +13,11 @@ import { EstadoPago, ItemCarrito, Pago, RegistrarPagoDto } from '../shared/model
 })
 export class PagoService {
 
-  /** Pagos aprobados durante la sesión (sirve después para el historial). */
-  private pagosRealizados: Pago[] = [];
+  private readonly LLAVE = 'pagosRealizados';
+
+  /** Pagos aprobados. Se guardan en localStorage para que el historial sobreviva a F5. */
+  private pagosRealizados: Pago[] = this.cargar();
+  private pagos$: BehaviorSubject<Pago[]> = new BehaviorSubject<Pago[]>(this.pagosRealizados);
 
   /**
    * Procesa un pago simulado.
@@ -40,7 +43,7 @@ export class PagoService {
           estado: EstadoPago.PAGADO
         };
 
-        this.pagosRealizados.push(pago);
+        this.guardarPago(pago);
         observador.next(pago);
         observador.complete();
       }, 2000);
@@ -52,5 +55,36 @@ export class PagoService {
 
   obtenerPagos(): Pago[] {
     return this.pagosRealizados;
+  }
+
+  /** Historial: pagos aprobados de un ciudadano. Se actualiza solo cuando paga algo nuevo. */
+  pagosDeUsuario$(usuarioId: string): Observable<Pago[]> {
+    return this.pagos$.pipe(
+      map(lista => lista.filter(pago => pago.usuarioId === usuarioId))
+    );
+  }
+
+  private guardarPago(pago: Pago): void {
+    this.pagosRealizados = [...this.pagosRealizados, pago];
+    try {
+      localStorage.setItem(this.LLAVE, JSON.stringify(this.pagosRealizados));
+    } catch {
+      // sin espacio o modo privado: el historial sigue funcionando en memoria
+    }
+    this.pagos$.next(this.pagosRealizados);
+  }
+
+  private cargar(): Pago[] {
+    try {
+      const texto = localStorage.getItem(this.LLAVE);
+      if (texto !== null) {
+        const guardados: Pago[] = JSON.parse(texto);
+        // JSON guarda las fechas como texto: se vuelven a convertir en Date
+        return guardados.map(pago => ({ ...pago, fecha: new Date(pago.fecha) }));
+      }
+    } catch {
+      // si el dato guardado está dañado, se parte con el historial vacío
+    }
+    return [];
   }
 }

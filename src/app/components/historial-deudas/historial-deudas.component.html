@@ -1,0 +1,75 @@
+<app-navbar></app-navbar>
+
+<main class="pagina">
+
+  <nav class="breadcrumb">
+    <a (click)="irAMenu()" class="breadcrumb-link" style="cursor: pointer;">Menú</a>
+    <span class="separator">›</span>
+    <span class="current-page">Historial de deudas pagadas</span>
+  </nav>
+
+  <!-- TARJETA DE CABECERA: título + filtro -->
+  <section class="cabecera-card">
+    <div class="cabecera-fila">
+      <div class="cabecera-titulo">
+        <h2 class="titulo-seccion">Historial de Deudas Pagadas</h2>
+        <p class="subtitulo">
+          Consulta las deudas municipales que ya pagaste, con su fecha, método de pago y número de transacción.
+        </p>
+      </div>
+
+      <div class="filters" *ngIf="historial.length > 0">
+        <label class="filtro-concepto">
+          <span>Filtrar por concepto:</span>
+          <select name="concepto" [(ngModel)]="conceptoSeleccionado" aria-label="Concepto">
+            <option value="">Todos</option>
+            <option *ngFor="let c of conceptos" [value]="c">{{ c }}</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aún no hay pagos -->
+  <div class="vacio" *ngIf="historial.length === 0">
+    <p>Todavía no has pagado ninguna deuda.</p>
+    <button type="button" class="btn-ir" (click)="irADeudas()">Ir a mis deudas</button>
+  </div>
+
+  <!-- TABLA DEL HISTORIAL -->
+  <div class="tabla-contenedor" *ngIf="historial.length > 0 && resultados.length > 0">
+    <table class="tabla-historial" aria-label="Historial de deudas pagadas">
+      <thead>
+        <tr>
+          <th>N.º de transacción</th>
+          <th>Concepto</th>
+          <th>Método de pago</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th class="monto">Monto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of resultados">
+          <td class="folio">{{ d.nroTransaccion }}</td>
+          <td>
+            <span class="principal">{{ d.nameC }}</span>
+            <span class="secundario">{{ d.nombre }}</span>
+          </td>
+          <td>{{ d.metodoPago }}</td>
+          <td>
+            {{ d.fecha | date:'dd/MM/yyyy' }}
+            <span class="secundario">{{ d.fecha | date:'HH:mm' }}</span>
+          </td>
+          <td><span class="estado pagado">Pagado</span></td>
+          <td class="monto">${{ d.monto | number:'1.0-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sin-resultados" *ngIf="historial.length > 0 && resultados.length === 0">No hay pagos con esos filtros.</p>
+
+</main>
+
+<app-footer></app-footer>
