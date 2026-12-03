@@ -52,6 +52,7 @@ import { AsignarDeudasComponent } from './components/asignar-deudas/asignar-deud
 
 import { AdminInicioComponent } from './components/admin-inicio/admin-inicio.component';
 
+import { HistorialDeudasComponent } from './components/historial-deudas/historial-deudas.component';
  
 
 @NgModule({
@@ -98,7 +99,9 @@ import { AdminInicioComponent } from './components/admin-inicio/admin-inicio.com
 
     AsignarDeudasComponent,
 
-    AdminInicioComponent
+    AdminInicioComponent,
+
+    HistorialDeudasComponent
 
   ],
 
