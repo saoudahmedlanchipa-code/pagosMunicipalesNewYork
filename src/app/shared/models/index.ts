@@ -18,3 +18,4 @@ export * from './dtos/registrar-pago.dto';
 export * from './dtos/asignar-deuda.dto';
 export * from './dtos/crear-convenio.dto';
 export * from './dtos/condonar-deuda.dto';
+export * from './dtos/guardar-cuenta.dto';

@@ -43,6 +43,8 @@ import { HistorialDeudasComponent } from './components/historial-deudas/historia
 import { CodigoDescuentoComponent } from './components/codigo-descuento/codigo-descuento.component';
 import { CobranzaComponent } from './components/cobranza/cobranza.component';
 
+import { CuentasComponent } from './components/cuentas/cuentas.component';
+
 const routes: Routes = [
 
   { path: 'admin',
@@ -52,6 +54,8 @@ const routes: Routes = [
   children: [
 
     { path: '', component: AdminInicioComponent },
+
+    { path: 'cuentas', component: CuentasComponent },
 
     { path: 'asignar-deudas', component: AsignarDeudasComponent },
 

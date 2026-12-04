@@ -6,12 +6,13 @@
     <!-- Enlaces del ADMINISTRADOR -->
     <ng-container *ngIf="auth.esAdmin(); else enlacesCiudadano">
       <a routerLink="/admin" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/admin/cuentas" routerLinkActive="activo">Cuentas</a>
       <a routerLink="/admin/asignar-deudas" routerLinkActive="activo">Asignar Deudas</a>
       <a routerLink="/admin/codigo-descuento" routerLinkActive="activo">Códigos de Descuento</a>
       <a routerLink="/admin/tarifas" routerLinkActive="activo">Tarifas</a>
       <a routerLink="/admin/convenios" routerLinkActive="activo">Convenios</a>
       <a routerLink="/admin/cobranza" routerLinkActive="activo">Cobranza</a>
-      <span class="pronto" title="Próximamente">Estado de Cuenta</span>
+      <a routerLink="/admin/estado-cuenta" routerLinkActive="activo">Estado de Cuenta</a>
       <span class="pronto" title="Próximamente">Reportes de Recaudación</span>
     </ng-container>
 
