@@ -1,0 +1,57 @@
+<nav class="navbar" *ngIf="auth.estaLogueado()">
+
+  <span class="marca">NYC · Sistema de Pagos Municipales</span>
+
+  <div class="enlaces">
+    <!-- Enlaces del ADMINISTRADOR -->
+    <ng-container *ngIf="auth.esAdmin(); else enlacesCiudadano">
+      <a routerLink="/admin" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/admin/cuentas" routerLinkActive="activo">Cuentas</a>
+      <a routerLink="/admin/asignar-deudas" routerLinkActive="activo">Asignar Deudas</a>
+      <a routerLink="/admin/codigo-descuento" routerLinkActive="activo">Códigos de Descuento</a>
+      <a routerLink="/admin/tarifas" routerLinkActive="activo">Tarifas</a>
+      <a routerLink="/admin/convenios" routerLinkActive="activo">Convenios</a>
+      <a routerLink="/admin/cobranza" routerLinkActive="activo">Cobranza</a>
+      <a routerLink="/admin/estado-cuenta" routerLinkActive="activo">Estado de Cuenta</a>
+      <a routerLink="/admin/reportes" routerLinkActive="activo">Reportes de Recaudación</a>
+    </ng-container>
+
+    <!-- Enlaces del CIUDADANO -->
+    <ng-template #enlacesCiudadano>
+      <a routerLink="/usuario" routerLinkActive="activo">Inicio</a>
+
+      <a routerLink="/deudas" routerLinkActive="activo">Mis deudas</a>
+      <a routerLink="/historial" routerLinkActive="activo">Mi historial</a>
+
+    </ng-template>
+  </div>
+
+  <div class="sesion">
+    <a *ngIf="!auth.esAdmin()" routerLink="/carrito" class="carrito" aria-label="Ver carrito" title="Carrito">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-cart3" viewBox="0 0 16 16">
+    <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+    </svg>
+    </a>
+    <button type="button" class="perfil-boton" (click)="alternarMenu()"
+            aria-label="Menú de usuario" [attr.aria-expanded]="menuAbierto">
+      <!-- Foto de perfil si existe; si no, las iniciales -->
+      <img *ngIf="(datosPerfil$ | async)?.imagen as foto; else avatarIniciales"
+           class="avatar avatar--foto" [src]="foto" alt="Foto de perfil">
+      <ng-template #avatarIniciales>
+        <span class="avatar">{{ iniciales }}</span>
+      </ng-template>
+    </button>
+
+    <!-- Fondo invisible: cierra el menú al hacer clic fuera -->
+    <div class="menu-fondo" *ngIf="menuAbierto" (click)="cerrarMenu()"></div>
+
+    <div class="menu-usuario" *ngIf="menuAbierto">
+      <p class="menu-nombre">{{ auth.getUsuarioActual()?.nombre }}</p>
+      <p class="menu-correo">{{ auth.getUsuarioActual()?.correo }}</p>
+      <a routerLink="/perfil" (click)="cerrarMenu()">Modificar perfil</a>
+      <button type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+
+  </div>
+
+</nav>

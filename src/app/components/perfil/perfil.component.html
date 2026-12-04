@@ -1,0 +1,107 @@
+<app-navbar></app-navbar>
+
+<section class="perfil">
+  <!-- HU-06: aviso después de guardar los cambios -->
+  <app-notificacion *ngIf="mensajeExito && !editando" tipo="exito" [mensaje]="mensajeExito"
+                    [cerrable]="true" (cerrar)="mensajeExito = ''"></app-notificacion>
+
+  <!-- MODO VER -->
+  <div *ngIf="!editando; else modoEditar" class="perfil__tarjeta">
+    <header class="perfil__cabecera">
+      <div class="perfil__avatar">
+        <img *ngIf="imagen; else avatarIniciales" [src]="imagen" alt="Imagen de perfil">
+      </div>
+      <div>
+        <h1 class="perfil__nombre">{{ usuario.nombre }} {{ usuario.apellido }}</h1>
+        <span class="perfil__rol">{{ nombreRol }}</span>
+      </div>
+    </header>
+
+    <dl class="perfil__lista">
+      <div class="perfil__fila">
+        <dt>Correo electrónico</dt>
+        <dd>{{ usuario.email || 'Sin indicar' }}</dd>
+      </div>
+      <div class="perfil__fila">
+        <dt>Teléfono</dt>
+        <dd>{{ telefono || 'Sin indicar' }}</dd>
+      </div>
+      <div class="perfil__fila">
+        <dt>Dirección</dt>
+        <dd>{{ direccion || 'Sin indicar' }}</dd>
+      </div>
+    </dl>
+
+    <div class="perfil__acciones">
+      <button type="button" class="boton boton--primario" (click)="editar()">Editar perfil</button>
+    </div>
+  </div>
+
+  <!-- MODO EDITAR -->
+  <ng-template #modoEditar>
+    <form class="perfil__tarjeta" #perfilForm="ngForm" (ngSubmit)="guardar()">
+      <header class="perfil__cabecera">
+        <div class="perfil__avatar">
+          <img *ngIf="imagenEditada; else avatarIniciales" [src]="imagenEditada" alt="Imagen de perfil">
+        </div>
+        <div>
+          <h1 class="perfil__nombre">Editar perfil</h1>
+          <button type="button" class="boton boton--terciario boton--chico" (click)="elegirImagen()">Cambiar imagen</button>
+          <input #inputImagen type="file" accept="image/*" hidden (change)="cambiarImagen($event)">
+        </div>
+      </header>
+
+      <div class="perfil__lista">
+        <div class="perfil__fila">
+          <label for="nombre">Nombre</label>
+          <div>
+            <input id="nombre" name="nombre" type="text" class="campo" required minlength="2"
+                   [(ngModel)]="usuarioEditado.nombre" #nombre="ngModel"
+                   [class.campo--error]="nombre.invalid && nombre.touched">
+            <p *ngIf="nombre.invalid && nombre.touched" class="error">✕ Ingresa un nombre de al menos 2 letras</p>
+          </div>
+        </div>
+
+        <div class="perfil__fila">
+          <label for="apellido">Apellido</label>
+          <div>
+            <input id="apellido" name="apellido" type="text" class="campo" required minlength="2"
+                   [(ngModel)]="usuarioEditado.apellido" #apellido="ngModel"
+                   [class.campo--error]="apellido.invalid && apellido.touched">
+            <p *ngIf="apellido.invalid && apellido.touched" class="error">✕ Ingresa un apellido de al menos 2 letras</p>
+          </div>
+        </div>
+
+        <div class="perfil__fila">
+          <label for="email">Correo electrónico</label>
+          <div>
+            <!-- El correo es el usuario del login, por eso no se puede cambiar aquí -->
+            <input id="email" name="email" type="email" class="campo" readonly
+                   [(ngModel)]="usuarioEditado.email">
+            <p class="perfil__ayuda">El correo es tu usuario de acceso y no se puede modificar.</p>
+          </div>
+        </div>
+
+        <div class="perfil__fila">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" class="campo" [(ngModel)]="telefonoEditado">
+        </div>
+
+        <div class="perfil__fila">
+          <label for="direccion">Dirección</label>
+          <input id="direccion" name="direccion" type="text" class="campo" [(ngModel)]="direccionEditada">
+        </div>
+      </div>
+
+      <div class="perfil__acciones">
+        <button type="button" class="boton boton--terciario" (click)="cancelar()">Cancelar</button>
+        <button type="submit" class="boton boton--primario" [disabled]="perfilForm.invalid">Guardar</button>
+      </div>
+    </form>
+  </ng-template>
+
+  <!-- Iniciales cuando no hay imagen -->
+  <ng-template #avatarIniciales>
+    <span class="perfil__iniciales">{{ iniciales }}</span>
+  </ng-template>
+</section>

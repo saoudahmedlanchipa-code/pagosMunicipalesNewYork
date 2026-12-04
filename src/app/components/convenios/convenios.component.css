@@ -1,0 +1,157 @@
+/* Vista Admin: Convenios. Los estilos comunes están en shared/styles/admin.css */
+
+/* ---------- Selector de ciudadano y resumen ---------- */
+.selector-ciudadano {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.selector-ciudadano__campo {
+  flex: 1 1 320px;
+  margin-bottom: 0;
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.resumen dt {
+  font-size: 12px;
+  color: var(--text-gray);
+}
+
+.resumen dd {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--primary-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.texto-error {
+  color: var(--error-color) !important;
+}
+
+.texto-exito {
+  color: var(--success-color) !important;
+}
+
+/* ---------- Selección de deudas ---------- */
+.col-check {
+  width: 32px;
+}
+
+.col-check input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.fila-seleccionable {
+  cursor: pointer;
+}
+
+.tabla tbody tr.fila--seleccionada {
+  background: var(--bg-item);
+}
+
+/* ---------- Plan de pago ---------- */
+.resumen-plan {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+}
+
+.resumen-plan dt {
+  color: var(--text-gray);
+}
+
+.resumen-plan dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-scroll {
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.tabla--compacta th,
+.tabla--compacta td {
+  padding: 6px 10px;
+}
+
+.tabla--compacta th {
+  position: sticky;
+  top: 0;
+}
+
+/* ---------- Condonación ---------- */
+fieldset.campo {
+  border: none;
+}
+
+.opcion {
+  display: block;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.opcion:hover {
+  background: var(--surface-muted);
+}
+
+.opcion input {
+  margin-right: 6px;
+}
+
+.opcion--deshabilitada {
+  color: var(--text-gray);
+  background: var(--surface-neutral);
+  cursor: not-allowed;
+}
+
+.opcion--deshabilitada:hover {
+  background: var(--surface-neutral);
+}
+
+/* ---------- Registro ---------- */
+.deuda-incluida {
+  display: block;
+  font-size: 13px;
+}
+
+.avance {
+  width: 110px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-neutral);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.avance__barra {
+  height: 100%;
+  background: var(--success-color);
+}
+
+.motivo {
+  max-width: 280px;
+  font-size: 13px;
+  color: var(--text-gray);
+}

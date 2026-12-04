@@ -1,0 +1,45 @@
+<section class="tarjeta">
+    <h2>Generar código de descuento</h2>
+
+    <div class="campo">
+        <label>Ciudadano</label>
+        <select [(ngModel)]="usuarioId">
+        <option value="">Seleccione un ciudadano</option>
+
+        <option *ngFor="let c of ciudadanos" [value]="c.id">
+            {{ c.nombre }} ({{ c.correo }})
+        </option>
+        </select>
+    </div>
+
+    <div class="campo">
+        <label>Porcentaje de descuento</label>
+        <input type = "number"
+        min = "1"
+        max = "100"
+        placeholder = "ej: 10"
+        [(ngModel)]="porcentaje" 
+        >
+    </div>
+
+    <div class="campo">
+        <label>Fecha de vencimiento</label>
+        <input type="date" [(ngModel)]="fechaVencimiento">
+    </div>
+
+    <div class="acciones">
+        <button class="btn-primario"
+                (click)="generarCodigo()">
+            Generar código
+        </button>
+        <button type="button"
+                class="btn-primario"
+                style="margin-left: 10px"
+                (click)="generarParaTodos()">
+            Generar para todos
+        </button>
+        <app-notificacion *ngIf="mensajeError !== ''" tipo="error" [mensaje]="mensajeError"></app-notificacion>
+    </div>
+
+    <app-notificacion *ngIf="codigoGenerado !== ''" tipo="exito" [mensaje]="codigoGenerado"></app-notificacion>
+</section>

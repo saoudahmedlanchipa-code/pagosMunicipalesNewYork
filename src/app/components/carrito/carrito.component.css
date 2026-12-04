@@ -1,0 +1,537 @@
+/* ===== Página: mismo sistema de diseño que Historial de Deudas Pagadas ===== */
+.pagina {
+  padding: 24px 40px 40px;
+  background-color: var(--fondo-pagina, #e9f3f8);
+  font-family: var(--fuente-texto, "Source Sans 3", Arial, sans-serif);
+  min-height: 60vh;
+}
+
+.breadcrumb {
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  color: #333333;
+  margin-bottom: 14px;
+}
+
+.breadcrumb-link {
+  color: #005ea2;
+  text-decoration: underline;
+}
+
+.breadcrumb-link:hover {
+  color: #112f4e;
+}
+
+.separator {
+  margin: 0 8px;
+  color: #5b616b;
+}
+
+.current-page {
+  color: #1b1b1b;
+}
+
+/* ===== Tarjeta de cabecera (borde rojo superior) ===== */
+.cabecera-card {
+  background: #ffffff;
+  border-top: 6px solid var(--nyc-red, #d9381e);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(17, 47, 78, 0.08);
+  padding: 22px 26px;
+  margin-bottom: 28px;
+}
+
+.cabecera-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.cabecera-titulo {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.titulo-seccion {
+  font-family: var(--font-heading);
+  color: var(--navy, #112f4e);
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.subtitulo {
+  margin: 0;
+  color: #4a5a6a;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Volver a la lista de deudas */
+.btn-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  background-color: #ffffff;
+  color: var(--navy, #112f4e);
+  border: 2px solid var(--navy, #112f4e);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-volver:hover {
+  background-color: var(--navy, #112f4e);
+  color: #ffffff;
+}
+
+/* ===== Tabla del carrito (igual que el historial) ===== */
+.tabla-contenedor {
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(17, 47, 78, 0.08);
+}
+
+.tabla-historial {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  color: #1b1b1b;
+}
+
+.tabla-historial th,
+.tabla-historial td {
+  padding: 18px 20px;
+  text-align: left;
+  vertical-align: middle;
+  border: 1px solid #e1e8ee;
+}
+
+.tabla-historial thead th {
+  background: var(--navy, #112f4e);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 18px;
+  border-color: #28496b;
+  white-space: nowrap;
+}
+
+.tabla-historial tr > *:first-child { border-left: none; }
+.tabla-historial tr > *:last-child { border-right: none; }
+.tabla-historial tbody tr:last-child td { border-bottom: none; }
+
+.tabla-historial tbody tr:nth-child(even) {
+  background: #f3f8fb;
+}
+
+.tabla-historial tbody tr:hover {
+  background: #e8f2f8;
+}
+
+.folio {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.principal {
+  display: block;
+  font-weight: 600;
+}
+
+.secundario {
+  display: block;
+  margin-top: 2px;
+  color: #5b6773;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.tabla-historial .monto {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Badge de estado */
+.estado {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #eef2f5;
+  color: #333333;
+}
+
+.estado.vigente {
+  background: #d2ebf1;
+  color: #0f2c4b;
+}
+
+.estado.vencido {
+  background: #fde2e1;
+  color: #a1251c;
+}
+
+.estado.en-convenio {
+  background: #fdf1d2;
+  color: #7a5200;
+}
+
+/* ===== Resumen: total + Ir a pagar ===== */
+.resumen-pago {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px 28px;
+  background: #ffffff;
+  padding: 18px 22px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(17, 47, 78, 0.08);
+}
+
+.resumen-total {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 17px;
+  color: #4a5a6a;
+}
+
+.resumen-total strong {
+  font-size: 26px;
+  color: var(--navy, #112f4e);
+}
+
+/* ===== Vacío ===== */
+.vacio {
+  padding: 32px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #b5bec7;
+  border-radius: 6px;
+  color: var(--navy, #112f4e);
+}
+
+.btn-ir {
+  margin-top: 12px;
+  height: 42px;
+  padding: 0 22px;
+  background: var(--navy, #112f4e);
+  border: 2px solid var(--navy, #112f4e);
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-ir:hover {
+  background: #ffffff;
+  color: var(--navy, #112f4e);
+}
+
+/* ===== Tabla del comprobante ===== */
+.tabla-carrito {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.tabla-carrito th,
+.tabla-carrito td {
+  border: 1px solid #e1e8ee;
+  padding: 12px;
+  text-align: left;
+}
+
+.tabla-carrito th {
+  background-color: var(--navy, #112f4e);
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.text-end {
+  text-align: right !important;
+}
+
+/* ===== Botones de acción ===== */
+.btn-accion {
+  height: 46px;
+  background-color: var(--navy, #112f4e);
+  color: #ffffff;
+  border: 2px solid var(--navy, #112f4e);
+  padding: 0 28px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-accion:hover {
+  background-color: #1a4480;
+  border-color: #1a4480;
+}
+
+.btn-secundario {
+  height: 46px;
+  background-color: #ffffff;
+  color: var(--navy, #112f4e);
+  border: 2px solid var(--navy, #112f4e);
+  padding: 0 20px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-secundario:hover {
+  background-color: #f4f7fa;
+}
+
+/* Botón para quitar una deuda del carrito (solo tokens del Design System) */
+.tabla-historial .acciones {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn-quitar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: var(--card-bg);
+  color: var(--error-color);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-quitar:hover {
+  background-color: var(--error-bg);
+}
+
+.btn-quitar:focus-visible {
+  outline: 3px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.btn-quitar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-accion:focus-visible,
+.btn-secundario:focus-visible,
+.btn-volver:focus-visible,
+.btn-ir:focus-visible {
+  outline: 4px solid var(--cian, #00bde3);
+  outline-offset: 2px;
+}
+
+/* ===== Móviles ===== */
+@media (max-width: 700px) {
+  .pagina {
+    padding: 16px;
+  }
+
+  .cabecera-card {
+    padding: 18px 16px;
+  }
+
+  .titulo-seccion {
+    font-size: 24px;
+  }
+
+  .tabla-historial {
+    font-size: 15px;
+  }
+
+  .tabla-historial th,
+  .tabla-historial td {
+    padding: 12px;
+  }
+
+  .resumen-pago {
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================
+   PASO 2: FORMULARIO DE PAGO
+   ========================================== */
+.seccion-pago {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 25px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.campo {
+  margin-bottom: 15px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.campo input, 
+.campo select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.fila-doble {
+  display: flex;
+  gap: 15px;
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+/* ==========================================
+   PASO 3: COMPROBANTE DE PAGO
+   ========================================== */
+.seccion-comprobante {
+  max-width: 650px;
+  margin: 20px auto;
+}
+
+.comprobante-card {
+  border: 2px solid #28a745;
+  padding: 30px;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+}
+
+.comprobante-header {
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.badge-aprobado {
+  background-color: #28a745;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.comprobante-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.comprobante-medio {
+  margin-bottom: 20px;
+}
+
+.comprobante-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  border-top: 2px solid #ddd;
+  padding-top: 15px;
+  margin-top: 20px;
+}
+
+.monto-exito {
+  color: #28a745;
+}
+
+.comprobante-footer {
+  text-align: center;
+  color: #777;
+  font-size: 0.85rem;
+  margin-top: 25px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+.acciones-comprobante {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+/* ==========================================
+   BANNER CON IMAGEN (AL FINAL)
+   ========================================== */
+.banner-inferior {
+  margin-top: 40px;
+}
+
+.hero-banner {
+  background-image: url('/assets/img/carrirto.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  padding: 40px 60px;
+}
+
+/* ==========================================
+   REGLAS DE IMPRESIÓN (PDF)
+   ========================================== */
+@media print {
+  app-navbar,
+  .breadcrumb,
+  .cabecera-card,
+  .blue-bar,
+  .banner-inferior,
+  .no-print {
+    display: none !important;
+  }
+
+  .pagina {
+    padding: 0 !important;
+  }
+
+  .seccion-comprobante {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .comprobante-card {
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+  }
+}

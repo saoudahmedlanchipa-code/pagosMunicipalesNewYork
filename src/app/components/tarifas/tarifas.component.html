@@ -1,0 +1,210 @@
+<section class="admin">
+  <h1 class="admin__titulo">Tarifas y conceptos de cobro</h1>
+  <p class="admin__bajada">
+    Define cuánto cobra la Municipalidad por cada concepto. El <b>descuento</b> se aplica mientras
+    la deuda está vigente (pronto pago) y el <b>recargo</b> cuando vence (mora).
+  </p>
+
+  <!-- INDICADORES -->
+  <div class="kpis">
+    <div class="kpi">
+      <span class="kpi__valor">{{ totalActivos }}</span>
+      <span class="kpi__etiqueta">Conceptos activos</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi__valor">{{ totalInactivos }}</span>
+      <span class="kpi__etiqueta">Conceptos inactivos</span>
+    </div>
+    <div class="kpi kpi--alerta">
+      <span class="kpi__valor">{{ totalConRecargo }}</span>
+      <span class="kpi__etiqueta">Con recargo por mora</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi__valor">{{ totalConDescuento }}</span>
+      <span class="kpi__etiqueta">Con descuento por pronto pago</span>
+    </div>
+  </div>
+
+  <!-- FORMULARIO: CREAR O EDITAR -->
+  <form class="tarjeta" [class.tarjeta--editando]="idEditando !== null"
+        #formConcepto="ngForm" (ngSubmit)="guardar(formConcepto)" novalidate>
+
+    <div class="tarjeta__cabecera">
+      <h2>{{ idEditando ? 'Editar concepto' : 'Nuevo concepto de cobro' }}</h2>
+      <span class="estado estado--EN_CONVENIO" *ngIf="idEditando">Editando: {{ nombreEditando }}</span>
+    </div>
+
+    <div class="form-concepto">
+      <div>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" [(ngModel)]="formulario.nombre" #nombre="ngModel"
+                 required minlength="3" maxlength="80" placeholder="Ej: Multa por pasar con luz roja">
+          <small class="error" *ngIf="nombre.invalid && nombre.touched">Escribe un nombre de al menos 3 caracteres.</small>
+        </div>
+
+        <div class="campo">
+          <label for="tipo">Tipo de concepto</label>
+          <select id="tipo" name="tipo" [(ngModel)]="formulario.tipo" #tipo="ngModel" required>
+            <option value="">Selecciona un tipo</option>
+            <option *ngFor="let t of tipos" [value]="t">{{ etiquetaTipo[t] }}</option>
+          </select>
+          <small class="error" *ngIf="tipo.invalid && tipo.touched">Elige el tipo de concepto.</small>
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción <span class="opcional">(opcional)</span></label>
+          <textarea id="descripcion" name="descripcion" rows="2" maxlength="200"
+                    [(ngModel)]="formulario.descripcion"
+                    placeholder="Qué cobra este concepto y cuándo se aplica."></textarea>
+        </div>
+
+        <div class="campos-fila">
+          <div class="campo">
+            <label for="montoBase">Monto base ($)</label>
+            <input id="montoBase" name="montoBase" type="number" step="1"
+                   [(ngModel)]="formulario.montoBase" #montoBase="ngModel" required min="1">
+            <small class="error" *ngIf="montoBase.invalid && montoBase.touched">Debe ser mayor que $0.</small>
+          </div>
+
+          <div class="campo">
+            <label for="descuento">Descuento (%)</label>
+            <input id="descuento" name="descuentoPorcentaje" type="number" step="1"
+                   [(ngModel)]="formulario.descuentoPorcentaje" #descuento="ngModel" required min="0" max="99">
+            <small class="error" *ngIf="descuento.invalid && descuento.touched">Entre 0 y 99.</small>
+          </div>
+
+          <div class="campo">
+            <label for="recargo">Recargo (%)</label>
+            <input id="recargo" name="recargoPorcentaje" type="number" step="1"
+                   [(ngModel)]="formulario.recargoPorcentaje" #recargo="ngModel" required min="0" max="100">
+            <small class="error" *ngIf="recargo.invalid && recargo.touched">Entre 0 y 100.</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA PREVIA DEL CÁLCULO -->
+      <aside class="vista-previa" aria-live="polite">
+        <h3>Así se le cobrará al ciudadano</h3>
+
+        <ng-container *ngIf="vistaPrevia as vp; else sinMonto">
+          <div class="precio">
+            <span class="precio__etiqueta">Si paga antes del vencimiento</span>
+            <span class="precio__valor">{{ vp.vigente | monto }}</span>
+            <span class="precio__detalle" *ngIf="vp.descuento > 0">
+              {{ vp.base | monto }} − {{ vp.descuento }}% de descuento
+            </span>
+            <span class="precio__detalle" *ngIf="vp.descuento === 0">Sin descuento</span>
+          </div>
+
+          <div class="precio precio--vencido">
+            <span class="precio__etiqueta">Si la deuda vence</span>
+            <span class="precio__valor">{{ vp.vencido | monto }}</span>
+            <span class="precio__detalle" *ngIf="vp.recargo > 0">
+              {{ vp.base | monto }} + {{ vp.recargo }}% de recargo por mora
+            </span>
+            <span class="precio__detalle" *ngIf="vp.recargo === 0">Sin recargo</span>
+          </div>
+        </ng-container>
+
+        <ng-template #sinMonto>
+          <p class="ayuda">Escribe el monto base para ver cuánto pagará el ciudadano.</p>
+        </ng-template>
+
+        <p class="nota" *ngIf="idEditando">
+          Los cambios solo se aplican a las deudas que se asignen desde ahora. Las
+          {{ cantidadDeudas(idEditando) }} deuda(s) ya emitidas con este concepto mantienen su monto.
+        </p>
+      </aside>
+    </div>
+
+    <app-notificacion *ngIf="mensajeError" tipo="error" [mensaje]="mensajeError"></app-notificacion>
+    <app-notificacion *ngIf="mensajeExito" tipo="exito" [mensaje]="mensajeExito"></app-notificacion>
+
+    <div class="acciones">
+      <button type="button" class="btn-secundario" *ngIf="idEditando" (click)="descartar()">Cancelar edición</button>
+      <button type="submit" class="btn-primario">{{ idEditando ? 'Guardar cambios' : 'Crear concepto' }}</button>
+    </div>
+  </form>
+
+  <!-- CATÁLOGO -->
+  <div class="tarjeta">
+    <div class="tarjeta__cabecera">
+      <h2>Catálogo de conceptos</h2>
+
+      <div class="filtros">
+        <input type="search" [(ngModel)]="textoBusqueda" placeholder="Buscar concepto..." aria-label="Buscar concepto">
+        <select [(ngModel)]="tipoFiltro" aria-label="Filtrar por tipo">
+          <option value="">Todos los tipos</option>
+          <option *ngFor="let t of tipos" [value]="t">{{ etiquetaTipo[t] }}</option>
+        </select>
+        <label class="filtros__check">
+          <input type="checkbox" [(ngModel)]="mostrarInactivos"> Mostrar inactivos
+        </label>
+      </div>
+    </div>
+
+    <app-notificacion *ngIf="mensajeCatalogo" tipo="exito" [mensaje]="mensajeCatalogo"></app-notificacion>
+
+    <div class="tabla-scroll" *ngIf="conceptosFiltrados.length > 0; else sinResultados">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th class="derecha">Monto base</th>
+            <th class="derecha">Descuento</th>
+            <th class="derecha">Recargo</th>
+            <th class="derecha">Si está vigente</th>
+            <th class="derecha">Si está vencida</th>
+            <th class="derecha">Deudas emitidas</th>
+            <th>Estado</th>
+            <th class="derecha">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of conceptosFiltrados; trackBy: porId"
+              [class.fila--inactiva]="!c.activo" [class.fila--editando]="c.id === idEditando">
+            <td>
+              {{ c.nombre }}
+              <span class="secundario">{{ etiquetaTipo[c.tipo] }}</span>
+            </td>
+            <td class="derecha numero">{{ c.montoBase | monto }}</td>
+            <td class="derecha numero">{{ c.descuentoPorcentaje > 0 ? '−' + c.descuentoPorcentaje + '%' : '—' }}</td>
+            <td class="derecha numero">{{ c.recargoPorcentaje > 0 ? '+' + c.recargoPorcentaje + '%' : '—' }}</td>
+            <td class="derecha numero">{{ precioVigente(c) | monto }}</td>
+            <td class="derecha numero">{{ precioVencido(c) | monto }}</td>
+            <td class="derecha numero">{{ cantidadDeudas(c.id) }}</td>
+            <td>
+              <span class="estado" [class.estado--activo]="c.activo">{{ c.activo ? 'Activo' : 'Inactivo' }}</span>
+            </td>
+            <td class="derecha">
+              <ng-container *ngIf="idPorDesactivar !== c.id; else confirmarDesactivacion">
+                <button type="button" class="btn-enlace" (click)="editar(c)">Editar</button>
+                <button type="button" class="btn-enlace btn-enlace--peligro" *ngIf="c.activo"
+                        (click)="pedirDesactivar(c)">Desactivar</button>
+                <button type="button" class="btn-enlace" *ngIf="!c.activo" (click)="activar(c)">Activar</button>
+              </ng-container>
+
+              <ng-template #confirmarDesactivacion>
+                <span class="confirmar">
+                  ¿Desactivar?
+                  <button type="button" class="btn-enlace btn-enlace--peligro" (click)="confirmarDesactivar(c)">Sí</button>
+                  <button type="button" class="btn-enlace" (click)="idPorDesactivar = null">No</button>
+                </span>
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #sinResultados>
+      <p class="vacio">No hay conceptos que coincidan con la búsqueda.</p>
+    </ng-template>
+
+    <p class="nota">
+      Desactivar un concepto no borra nada: deja de ofrecerse en Asignar Deudas, pero las deudas ya
+      emitidas se siguen cobrando.
+    </p>
+  </div>
+</section>

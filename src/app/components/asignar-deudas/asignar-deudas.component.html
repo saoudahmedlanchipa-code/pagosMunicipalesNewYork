@@ -1,0 +1,103 @@
+<section class="asignar">
+  <h1 class="asignar__titulo">Asignar deudas a ciudadanos</h1>
+
+  <div class="asignar__columnas">
+
+    <!-- FORMULARIO -->
+    <form class="tarjeta" #formDeuda="ngForm" (ngSubmit)="asignar(formDeuda)" novalidate>
+      <h2>Nueva deuda</h2>
+
+      <div class="campo">
+        <label for="ciudadano">Ciudadano</label>
+        <select id="ciudadano" name="usuarioId" [(ngModel)]="formulario.usuarioId"
+                (ngModelChange)="cambiarCiudadano()" #ciudadano="ngModel" required>
+          <option value="">Selecciona un ciudadano</option>
+          <option *ngFor="let c of ciudadanos" [value]="c.id">{{ c.nombre }} ({{ c.correo }})</option>
+        </select>
+        <small class="error" *ngIf="ciudadano.invalid && ciudadano.touched">Elige un ciudadano.</small>
+      </div>
+
+      <div class="campo">
+        <label for="concepto">Concepto de cobro</label>
+        <select id="concepto" name="conceptoId" [(ngModel)]="formulario.conceptoId"
+                #concepto="ngModel" required>
+          <option value="">Selecciona un concepto</option>
+          <option *ngFor="let c of conceptos" [value]="c.id">
+            {{ etiquetaTipo[c.tipo] }} · {{ c.nombre }}
+          </option>
+        </select>
+        <small class="error" *ngIf="concepto.invalid && concepto.touched">Elige un concepto.</small>
+      </div>
+
+      <!-- Detalle del concepto elegido -->
+      <div class="detalle-concepto" *ngIf="conceptoSeleccionado as c">
+        <p>{{ c.descripcion }}</p>
+        <dl>
+          <dt>Monto base</dt><dd>${{ c.montoBase }}</dd>
+          <dt>Recargo</dt><dd>{{ c.recargoPorcentaje }}%</dd>
+          <dt>Descuento</dt><dd>{{ c.descuentoPorcentaje }}%</dd>
+          <dt>Monto a cobrar</dt><dd><strong>${{ montoCalculado }}</strong></dd>
+        </dl>
+      </div>
+
+      <div class="campo">
+        <label for="vencimiento">Fecha de vencimiento</label>
+        <input id="vencimiento" name="fechaVencimiento" type="date"
+               [(ngModel)]="formulario.fechaVencimiento" #vencimiento="ngModel" required>
+        <small class="error" *ngIf="vencimiento.invalid && vencimiento.touched">Indica la fecha de vencimiento.</small>
+        <small class="ayuda" *ngIf="estadoInicial">La deuda quedará como: <b>{{ estadoInicial }}</b></small>
+      </div>
+
+      <app-notificacion *ngIf="mensajeError" tipo="error" [mensaje]="mensajeError"></app-notificacion>
+      <app-notificacion *ngIf="mensajeExito" tipo="exito" [mensaje]="mensajeExito"></app-notificacion>
+
+      <div class="acciones">
+        <button type="submit" class="btn-primario">Asignar deuda</button>
+      </div>
+    </form>
+
+    <!-- DEUDAS DEL CIUDADANO ELEGIDO -->
+    <div class="tarjeta">
+      <h2>Deudas del ciudadano</h2>
+
+      <p class="vacio" *ngIf="!formulario.usuarioId; else listaDeudas">
+        Elige un ciudadano para ver sus deudas.
+      </p>
+
+      <ng-template #listaDeudas>
+        <p class="vacio" *ngIf="deudasCiudadano.length === 0">
+          {{ nombreCiudadano(formulario.usuarioId) }} no tiene deudas.
+        </p>
+
+        <table class="tabla" *ngIf="deudasCiudadano.length > 0">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Vence</th>
+              <th>Estado</th>
+              <th class="derecha">Monto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of deudasCiudadano">
+              <td>
+                {{ d.nombre }}
+                <span class="tipo">{{ d.nameC }}</span>
+              </td>
+              <td>{{ d.fechaVencimiento | date:'dd/MM/yyyy' }}</td>
+              <td><span class="estado" [ngClass]="'estado--' + d.estado">{{ etiquetaEstado[d.estado] }}</span></td>
+              <td class="derecha">${{ d.precio }}</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total</td>
+              <td class="derecha">${{ totalCiudadano }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </ng-template>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,155 @@
+<section class="seccion-pago">
+  <h2>Pasarela de Pago</h2>
+
+  <!-- Resumen de lo que se va a pagar -->
+  <div class="resumen">
+    <p class="resumen-titulo">Detalle ({{ items.length }} deuda(s))</p>
+    <ul>
+      <li *ngFor="let item of items">
+        <span>{{ item.nombre }} · {{ item.nameC }}</span>
+        <span>${{ item.precio }}</span>
+      </li>
+    </ul>
+    <div class="descuentos-disponibles" *ngIf="codigosDisponibles.length > 0">
+      <strong>Descuentos disponibles</strong>
+
+      <p *ngFor="let c of codigosDisponibles">
+        {{ c.codigo }} -> {{ c.porcentaje }}% de descuento
+        (Válido hasta: {{ c.fechaVencimiento }})
+      </p>
+    </div>
+    <div class="campo">
+  <label>Código de descuento</label>
+
+  <input type="text"
+    placeholder="Ingrese su código"
+    [(ngModel)]="codigoIngresado"
+    [class.codigo-invalido]="errorCodigo"
+    (ngModelChange)="errorCodigo = false; codigoAplicado = undefined"
+    [disabled]="estado === EstadoPago.PROCESANDO">
+
+  <small class="error" *ngIf="errorCodigo">
+    El código de descuento no es válido.
+  </small>
+
+  <button type="button"
+    class="btn-secundario btn-aplicar"
+    (click)="aplicarCodigo()"
+    [disabled]="estado === EstadoPago.PROCESANDO">
+    Aplicar
+  </button>
+</div>
+
+<p *ngIf="codigoAplicado !== undefined">
+  Descuento ({{ codigoAplicado.porcentaje }}%):
+  -${{ montoDescuento }}
+</p>
+
+<p class="resumen-total">
+  <span>Total a pagar</span>
+  <strong>${{ totalConDescuento }}</strong>
+</p>
+  </div>
+
+  <form #formPago="ngForm" (ngSubmit)="pagar(formPago)" novalidate>
+    <fieldset [disabled]="estado === EstadoPago.PROCESANDO">
+
+      <!-- Método de pago -->
+      <div class="campo">
+        <label>Método de pago</label>
+        <div class="opciones-metodo">
+          <label class="opcion" *ngFor="let metodo of metodos"
+                 [class.seleccionada]="datosPago.metodo === metodo">
+            <input type="radio" name="metodo" [value]="metodo"
+                   [(ngModel)]="datosPago.metodo" (ngModelChange)="cambiarMetodo()">
+            {{ nombreMetodo[metodo] }}
+          </label>
+        </div>
+      </div>
+
+      <!-- Datos de tarjeta (crédito o débito) -->
+      <div *ngIf="esTarjeta(); else bloqueTransferencia">
+        <div class="campo">
+          <label for="titular">Nombre del titular</label>
+          <input id="titular" name="titular" type="text" placeholder="Ej: Juan Pérez"
+                 [(ngModel)]="datosPago.titular" #titular="ngModel" required minlength="3">
+          <small class="error" *ngIf="titular.invalid && titular.touched">
+            Ingresa el nombre del titular (mínimo 3 letras).
+          </small>
+        </div>
+
+        <div class="campo">
+          <label for="numeroTarjeta">Número de tarjeta</label>
+          <input id="numeroTarjeta" name="numeroTarjeta" type="text" inputmode="numeric"
+                 placeholder="16 dígitos, sin espacios" maxlength="16"
+                 [(ngModel)]="datosPago.numeroTarjeta" #numero="ngModel" required pattern="[0-9]{16}">
+          <small class="error" *ngIf="numero.invalid && numero.touched">
+            El número debe tener 16 dígitos.
+          </small>
+        </div>
+
+        <div class="fila-doble">
+          <div class="campo">
+            <label for="vencimiento">Vencimiento</label>
+            <input id="vencimiento" name="vencimiento" type="text" placeholder="MM/AA" maxlength="5"
+                   [(ngModel)]="datosPago.vencimiento" #vencimiento="ngModel" required
+                   pattern="(0[1-9]|1[0-2])/[0-9]{2}">
+            <small class="error" *ngIf="vencimiento.invalid && vencimiento.touched">
+              Usa el formato MM/AA.
+            </small>
+          </div>
+
+          <div class="campo">
+            <label for="cvv">CVV</label>
+            <input id="cvv" name="cvv" type="password" inputmode="numeric" placeholder="123" maxlength="4"
+                   [(ngModel)]="datosPago.cvv" #cvv="ngModel" required pattern="[0-9]{3,4}">
+            <small class="error" *ngIf="cvv.invalid && cvv.touched">
+              3 o 4 dígitos.
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Datos de transferencia -->
+      <ng-template #bloqueTransferencia>
+        <div class="datos-transferencia">
+          <p>Transfiere el total a la cuenta de la Municipalidad:</p>
+          <dl>
+            <dt>Banco</dt><dd>NYC Municipal Bank</dd>
+            <dt>Cuenta corriente</dt><dd>0001-2345-6789</dd>
+            <dt>Titular</dt><dd>Municipalidad de New York</dd>
+            <dt>Monto</dt><dd>${{ totalConDescuento }}</dd>
+          </dl>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="transferenciaConfirmada"
+                 [(ngModel)]="datosPago.transferenciaConfirmada" #confirmacion="ngModel" required>
+          Confirmo que realicé la transferencia
+        </label>
+        <small class="error" *ngIf="confirmacion.invalid && confirmacion.touched">
+          Debes confirmar la transferencia para continuar.
+        </small>
+      </ng-template>
+
+    </fieldset>
+
+    <!-- Mensajes de estado -->
+    <div class="alerta alerta-info" *ngIf="estado === EstadoPago.PROCESANDO">
+      <span class="spinner"></span> Procesando el pago, no cierres esta ventana...
+    </div>
+
+    <app-notificacion *ngIf="mensajeError" tipo="error" [mensaje]="mensajeError"></app-notificacion>
+
+    <div class="acciones-formulario">
+      <button type="button" class="btn-secundario" (click)="cancelar()"
+              [disabled]="estado === EstadoPago.PROCESANDO">
+        Volver al carrito
+      </button>
+      <button type="submit" class="btn-accion"
+              [disabled]="estado === EstadoPago.PROCESANDO || items.length === 0">
+        {{ textoBoton }}
+      </button>
+    </div>
+  </form>
+</section>

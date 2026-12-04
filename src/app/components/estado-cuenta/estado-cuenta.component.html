@@ -1,0 +1,410 @@
+<section class="admin">
+  <h1 class="admin__titulo">Estado de cuenta</h1>
+
+  <!-- ================= LISTA DE CUENTAS ================= -->
+  <ng-container *ngIf="!cuenta">
+    <p class="admin__bajada">
+      Situación de pago de cada ciudadano: cuánto tiene por pagar, cuánto está vencido y cuándo vence lo próximo.
+      Elige un ciudadano para ver el detalle de sus deudas, pagos, convenios y condonaciones.
+    </p>
+
+    <app-notificacion *ngIf="usuarioNoEncontrado" tipo="error">
+      No existe un ciudadano con el identificador "{{ usuarioNoEncontrado }}". Elige uno de la lista.
+    </app-notificacion>
+
+    <div class="tarjeta">
+      <div class="tarjeta__cabecera">
+        <h2>Cuentas de ciudadanos</h2>
+        <span class="secundario">Mostrando {{ cuentasFiltradas.length }} de {{ cuentas.length }}</span>
+      </div>
+
+      <div class="filtros filtros--bloque">
+        <input type="search" [(ngModel)]="textoBusqueda" placeholder="Buscar por nombre o correo..."
+               aria-label="Buscar ciudadano por nombre o correo">
+        <select [(ngModel)]="situacionFiltro" aria-label="Filtrar por situación de pago">
+          <option value="">Todas las situaciones</option>
+          <option *ngFor="let s of situaciones" [value]="s">{{ etiquetaSituacion[s] }} ({{ cantidadConSituacion(s) }})</option>
+        </select>
+        <button type="button" class="btn-enlace" *ngIf="hayFiltros" (click)="limpiarFiltros()">Limpiar filtros</button>
+      </div>
+
+      <p class="vacio" *ngIf="cuentas.length === 0">Todavía no hay ciudadanos registrados.</p>
+      <p class="vacio" *ngIf="cuentas.length > 0 && cuentasFiltradas.length === 0">Ningún ciudadano coincide con la búsqueda.</p>
+
+      <div class="tabla-scroll" *ngIf="cuentasFiltradas.length > 0">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Ciudadano</th>
+              <th>Situación</th>
+              <th class="derecha">Por pagar</th>
+              <th class="derecha">Vencido</th>
+              <th>Próximo vencimiento</th>
+              <th class="derecha">Detalle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of cuentasFiltradas; trackBy: porCiudadano">
+              <td>
+                <a class="enlace-nombre" routerLink="/admin/estado-cuenta" [queryParams]="{ usuario: c.ciudadano.id }">
+                  {{ c.ciudadano.nombre }}
+                </a>
+                <span class="secundario">{{ c.ciudadano.correo }}</span>
+              </td>
+              <td>
+                <span class="estado" [ngClass]="'estado--' + colorSituacion[c.situacion]">{{ etiquetaSituacion[c.situacion] }}</span>
+              </td>
+              <td class="derecha numero">
+                {{ c.porPagar | monto }}
+                <span class="secundario">{{ plural(c.cantidadPorPagar, 'deuda', 'deudas') }}</span>
+              </td>
+              <td class="derecha numero" [class.texto-error]="c.vencido > 0">
+                {{ c.vencido | monto }}
+                <span class="secundario" *ngIf="c.cantidadVencidas > 0">hasta {{ plural(c.mayorAtraso, 'día', 'días') }} de atraso</span>
+              </td>
+              <td class="numero">{{ c.proximoVencimiento ? (c.proximoVencimiento | date:'dd/MM/yyyy') : '—' }}</td>
+              <td class="derecha">
+                <a class="btn-enlace" routerLink="/admin/estado-cuenta" [queryParams]="{ usuario: c.ciudadano.id }">
+                  Ver estado de cuenta →
+                </a>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">Total {{ hayFiltros ? 'filtrado' : 'de todas las cuentas' }}</td>
+              <td class="derecha numero">{{ totalPorPagarFiltrado | monto }}</td>
+              <td class="derecha numero">{{ totalVencidoFiltrado | monto }}</td>
+              <td colspan="2"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ================= DETALLE DE UN CIUDADANO ================= -->
+  <ng-container *ngIf="cuenta as c">
+    <a class="btn-enlace volver" routerLink="/admin/estado-cuenta">← Todas las cuentas</a>
+
+    <!-- FICHA -->
+    <div class="tarjeta ficha">
+      <div>
+        <h2>{{ c.ciudadano.nombre }}</h2>
+        <span class="secundario">{{ c.ciudadano.correo }} · ID {{ c.ciudadano.id }}</span>
+      </div>
+      <div class="ficha__estado">
+        <span class="estado" [ngClass]="'estado--' + colorSituacion[c.situacion]">{{ etiquetaSituacion[c.situacion] }}</span>
+        <span class="secundario" *ngIf="c.cantidadVencidas > 0">
+          {{ plural(c.cantidadVencidas, 'deuda vencida', 'deudas vencidas') }}, hasta {{ plural(c.mayorAtraso, 'día', 'días') }} de atraso
+        </span>
+        <span class="secundario" *ngIf="c.proximoVencimiento">
+          Próximo vencimiento: {{ c.proximoVencimiento | date:'dd/MM/yyyy' }}
+        </span>
+        <span class="secundario" *ngIf="conveniosVigentes > 0">
+          {{ plural(conveniosVigentes, 'convenio vigente', 'convenios vigentes') }}
+        </span>
+      </div>
+    </div>
+
+    <!-- INDICADORES -->
+    <div class="kpis">
+      <div class="kpi">
+        <span class="kpi__valor">{{ c.porPagar | monto }}</span>
+        <span class="kpi__etiqueta">Saldo por pagar</span>
+        <span class="secundario" *ngIf="c.enCuotas > 0">Incluye {{ c.enCuotas | monto }} en cuotas de convenio</span>
+      </div>
+      <div class="kpi kpi--alerta">
+        <span class="kpi__valor">{{ c.vencido | monto }}</span>
+        <span class="kpi__etiqueta">Vencido</span>
+        <span class="secundario" *ngIf="c.recargos > 0">Incluye {{ c.recargos | monto }} de recargo por mora</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi__valor">{{ totalPagado | monto }}</span>
+        <span class="kpi__etiqueta">Total pagado</span>
+        <span class="secundario">{{ plural(pagos.length, 'pago', 'pagos') }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi__valor">{{ totalCondonado | monto }}</span>
+        <span class="kpi__etiqueta">Condonado</span>
+        <span class="secundario">{{ plural(condonaciones.length, 'condonación', 'condonaciones') }}</span>
+      </div>
+    </div>
+
+    <!-- PESTAÑAS -->
+    <nav class="pestanas" role="tablist">
+      <button type="button" role="tab" [class.activa]="pestana === 'deudas'"
+              [attr.aria-selected]="pestana === 'deudas'" (click)="cambiarPestana('deudas')">
+        Deudas <span class="contador">{{ deudas.length }}</span>
+      </button>
+      <button type="button" role="tab" [class.activa]="pestana === 'pagos'"
+              [attr.aria-selected]="pestana === 'pagos'" (click)="cambiarPestana('pagos')">
+        Pagos <span class="contador">{{ pagos.length }}</span>
+      </button>
+      <button type="button" role="tab" [class.activa]="pestana === 'convenios'"
+              [attr.aria-selected]="pestana === 'convenios'" (click)="cambiarPestana('convenios')">
+        Convenios y condonaciones <span class="contador">{{ convenios.length + condonaciones.length }}</span>
+      </button>
+    </nav>
+
+    <!-- ============ DEUDAS ============ -->
+    <div class="tarjeta" *ngIf="pestana === 'deudas'" role="tabpanel">
+      <div class="tarjeta__cabecera">
+        <h2>Deudas</h2>
+        <div class="chips" role="group" aria-label="Filtrar deudas por estado">
+          <button type="button" class="chip" *ngFor="let f of filtrosDeudas"
+                  [class.chip--activo]="filtroDeudas === f.valor" [attr.aria-pressed]="filtroDeudas === f.valor"
+                  (click)="filtroDeudas = f.valor">
+            {{ f.etiqueta }} ({{ cantidadEn(f.valor) }})
+          </button>
+        </div>
+      </div>
+
+      <p class="vacio" *ngIf="deudasFiltradas.length === 0">
+        {{ filtroDeudas === 'POR_PAGAR' ? c.ciudadano.nombre + ' no tiene deudas por pagar.' : 'No hay deudas en este estado.' }}
+      </p>
+
+      <div class="tabla-scroll" *ngIf="deudasFiltradas.length > 0">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Deuda</th>
+              <th>Vence</th>
+              <th>Estado</th>
+              <th class="derecha">Monto base</th>
+              <th class="derecha">Ajuste</th>
+              <th class="derecha">Monto</th>
+              <th>Detalle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let f of deudasFiltradas; trackBy: porDeuda">
+              <td>
+                {{ f.deuda.nombre }}
+                <span class="secundario">{{ f.deuda.nameC }}</span>
+              </td>
+              <td class="numero">
+                {{ f.deuda.fechaVencimiento | date:'dd/MM/yyyy' }}
+                <span class="secundario texto-error" *ngIf="f.deuda.estado === EstadoPago.VENCIDO">
+                  hace {{ plural(f.dias, 'día', 'días') }}
+                </span>
+                <span class="secundario" *ngIf="f.deuda.estado === EstadoPago.VIGENTE">
+                  {{ f.dias === 0 ? 'vence hoy' : 'en ' + plural(-f.dias, 'día', 'días') }}
+                </span>
+              </td>
+              <td><span class="estado" [ngClass]="'estado--' + f.deuda.estado">{{ etiquetaEstado[f.deuda.estado] }}</span></td>
+              <td class="derecha numero">{{ f.deuda.montoBase | monto }}</td>
+              <td class="derecha numero">
+                <ng-container *ngIf="f.ajuste !== 0; else sinAjuste">
+                  {{ f.ajuste > 0 ? '+' : '' }}{{ f.ajuste | monto }}
+                  <span class="secundario">{{ f.ajuste > 0 ? 'recargo por mora' : 'pronto pago' }}</span>
+                </ng-container>
+                <ng-template #sinAjuste>—</ng-template>
+              </td>
+              <td class="derecha numero">
+                <strong>{{ f.deuda.precio | monto }}</strong>
+                <span class="secundario" *ngIf="f.condonacion && f.deuda.estado !== EstadoPago.CONDONADO">
+                  recargo condonado ({{ f.condonacion.montoCondonado | monto }})
+                </span>
+              </td>
+              <td class="detalle" [ngSwitch]="f.deuda.estado">
+                <ng-container *ngSwitchCase="EstadoPago.PAGADO">
+                  <ng-container *ngIf="f.pago as p; else pagadaSinComprobante">
+                    Pagada el {{ p.fecha | date:'dd/MM/yyyy' }}
+                    <span class="secundario">{{ p.nroTransaccion }}</span>
+                  </ng-container>
+                  <ng-template #pagadaSinComprobante>Pagada</ng-template>
+                  <span class="secundario" *ngIf="f.deuda.convenioId">
+                    {{ f.deuda.esCuota ? 'Cuota del' : 'Cerrada por el' }} convenio #{{ f.deuda.convenioId }}
+                  </span>
+                </ng-container>
+
+                <ng-container *ngSwitchCase="EstadoPago.EN_CONVENIO">
+                  Se paga en el convenio #{{ f.deuda.convenioId }}
+                </ng-container>
+
+                <ng-container *ngSwitchCase="EstadoPago.CONDONADO">
+                  Condonada
+                  <ng-container *ngIf="f.condonacion as cond">
+                    el {{ cond.fecha | date:'dd/MM/yyyy' }}
+                    <span class="secundario motivo">{{ cond.motivo }}</span>
+                  </ng-container>
+                </ng-container>
+
+                <ng-container *ngSwitchCase="EstadoPago.ANULADO">
+                  Convenio #{{ f.deuda.convenioId }} anulado
+                </ng-container>
+
+                <!-- Vigente o vencida -->
+                <ng-container *ngSwitchDefault>
+                  <ng-container *ngIf="f.deuda.esCuota; else accionesDeuda">
+                    Cuota del convenio #{{ f.deuda.convenioId }}
+                  </ng-container>
+                  <ng-template #accionesDeuda>
+                    <a class="btn-enlace" routerLink="/admin/convenios"
+                       [queryParams]="{ usuario: c.ciudadano.id, deuda: f.deuda.id, accion: 'convenio' }">Convenio</a>
+                    <a class="btn-enlace btn-enlace--peligro" routerLink="/admin/convenios"
+                       [queryParams]="{ usuario: c.ciudadano.id, deuda: f.deuda.id, accion: 'condonar' }">Condonar</a>
+                  </ng-template>
+                </ng-container>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot *ngIf="filtroActual.total">
+            <tr>
+              <td colspan="5">{{ filtroActual.total }}</td>
+              <td class="derecha numero">{{ totalDeudasFiltradas | monto }}</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <p class="nota">
+        Una deuda vigente se cobra con el descuento por pronto pago y una vencida con el recargo por mora.
+        Las deudas en convenio no suman al saldo: se cobran a través de las cuotas del convenio.
+      </p>
+    </div>
+
+    <!-- ============ PAGOS ============ -->
+    <div class="tarjeta" *ngIf="pestana === 'pagos'" role="tabpanel">
+      <h2>Pagos realizados</h2>
+
+      <p class="vacio" *ngIf="pagos.length === 0">{{ c.ciudadano.nombre }} todavía no registra pagos.</p>
+
+      <div class="tabla-scroll" *ngIf="pagos.length > 0">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>N.º transacción</th>
+              <th>Método</th>
+              <th>Deudas pagadas</th>
+              <th class="derecha">Total pagado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of pagos">
+              <td class="numero">
+                {{ p.pago.fecha | date:'dd/MM/yyyy' }}
+                <span class="secundario">{{ p.pago.fecha | date:'HH:mm' }}</span>
+              </td>
+              <td class="numero">{{ p.pago.nroTransaccion }}</td>
+              <td>{{ nombreMetodo[p.pago.metodoPago] }}</td>
+              <td>
+                <span class="item-pagado" *ngFor="let item of p.pago.items">
+                  {{ item.nombre }} <span class="numero">· {{ item.precio | monto }}</span>
+                </span>
+              </td>
+              <td class="derecha numero">
+                <strong>{{ p.pago.total | monto }}</strong>
+                <span class="secundario" *ngIf="p.descuento > 0">
+                  {{ p.subtotal | monto }} con {{ p.descuento | monto }} de descuento
+                </span>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">Total pagado</td>
+              <td class="derecha numero">{{ totalPagado | monto }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <p class="nota">Solo se registran los pagos aprobados por el banco.</p>
+    </div>
+
+    <!-- ============ CONVENIOS Y CONDONACIONES ============ -->
+    <ng-container *ngIf="pestana === 'convenios'">
+      <div class="tarjeta" role="tabpanel">
+        <div class="tarjeta__cabecera">
+          <h2>Convenios</h2>
+          <a class="btn-enlace" routerLink="/admin/convenios" [queryParams]="{ usuario: c.ciudadano.id }">
+            Gestionar en Convenios →
+          </a>
+        </div>
+
+        <p class="vacio" *ngIf="convenios.length === 0">{{ c.ciudadano.nombre }} no tiene convenios de pago.</p>
+
+        <div class="tabla-scroll" *ngIf="convenios.length > 0">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>N.º</th>
+                <th>Deudas repactadas</th>
+                <th class="derecha">Total</th>
+                <th>Avance</th>
+                <th class="derecha">Saldo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let fc of convenios">
+                <td>
+                  #{{ fc.convenio.id }}
+                  <span class="secundario">{{ fc.convenio.fechaCreacion | date:'dd/MM/yyyy' }}</span>
+                </td>
+                <td>
+                  <span class="item-pagado" *ngFor="let nombre of fc.deudasRepactadas">{{ nombre }}</span>
+                </td>
+                <td class="derecha numero">
+                  {{ fc.convenio.montoTotal | monto }}
+                  <span class="secundario">
+                    {{ fc.convenio.pie > 0 ? 'Pie ' + (fc.convenio.pie | monto) + ' + ' : '' }}{{ fc.convenio.numeroCuotas }} cuotas
+                  </span>
+                </td>
+                <td>
+                  <div class="avance" role="progressbar" [attr.aria-valuenow]="fc.progreso"
+                       aria-valuemin="0" aria-valuemax="100">
+                    <div class="avance__barra" [style.width.%]="fc.progreso"></div>
+                  </div>
+                  <span class="secundario">{{ fc.cuotasPagadas }} de {{ fc.convenio.cuotaIds.length }} pagadas</span>
+                </td>
+                <td class="derecha numero">{{ fc.saldo | monto }}</td>
+                <td><span class="estado" [ngClass]="'estado--' + fc.convenio.estado">{{ etiquetaConvenio[fc.convenio.estado] }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Condonaciones</h2>
+
+        <p class="vacio" *ngIf="condonaciones.length === 0">A {{ c.ciudadano.nombre }} no se le ha condonado ninguna deuda.</p>
+
+        <div class="tabla-scroll" *ngIf="condonaciones.length > 0">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Deuda</th>
+                <th>Qué se condonó</th>
+                <th class="derecha">Monto</th>
+                <th>Motivo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let cond of condonaciones">
+                <td class="numero">{{ cond.fecha | date:'dd/MM/yyyy' }}</td>
+                <td>{{ cond.nombreDeuda }}</td>
+                <td>{{ etiquetaCondonacion[cond.tipo] }}</td>
+                <td class="derecha numero">{{ cond.montoCondonado | monto }}</td>
+                <td class="motivo">{{ cond.motivo }}</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Total condonado</td>
+                <td class="derecha numero">{{ totalCondonado | monto }}</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</section>

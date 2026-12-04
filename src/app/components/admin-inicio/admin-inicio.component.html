@@ -1,0 +1,80 @@
+<section class="inicio">
+
+
+
+  <div class="banner">
+
+    <div class="caja">
+
+      <span class="chip">Administración</span>
+
+      <h2>Gestiona los cobros de la Municipalidad</h2>
+
+      <p>
+
+        Desde este panel el personal municipal asigna deudas a los ciudadanos, administra los
+
+        conceptos y tarifas de cobro, registra convenios y condonaciones, y revisa la
+
+        recaudación por período.
+
+      </p>
+
+      <span class="fecha">Municipalidad de New York · Lunes a viernes, 08:30 a 17:00</span>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="contenedor">
+
+    <h2 class="titulo-seccion">¿Qué puedes hacer en este panel?</h2>
+
+
+
+    <div class="secciones">
+
+      <ng-container *ngFor="let seccion of secciones">
+
+
+
+        <a *ngIf="seccion.ruta; else bloqueada" class="tarjeta" [routerLink]="seccion.ruta">
+
+          <h3>{{ seccion.titulo }}</h3>
+
+          <p>{{ seccion.descripcion }}</p>
+
+          <span class="ir">Ir a {{ seccion.titulo }} →</span>
+
+        </a>
+
+
+
+        <ng-template #bloqueada>
+
+          <div class="tarjeta pronto" title="Próximamente" aria-disabled="true">
+
+            <h3>{{ seccion.titulo }}</h3>
+
+            <p>{{ seccion.descripcion }}</p>
+
+            <span class="etiqueta">Próximamente</span>
+
+          </div>
+
+        </ng-template>
+
+
+
+      </ng-container>
+
+    </div>
+
+  </div>
+
+
+
+</section>
+

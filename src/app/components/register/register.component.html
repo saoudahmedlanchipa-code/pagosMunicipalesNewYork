@@ -1,0 +1,118 @@
+<div class="login-container">
+  <!-- Icono y títulos fuera de la tarjeta -->
+  <div class="header">
+    <div class="icon-box">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <line x1="19" y1="8" x2="19" y2="14"></line>
+        <line x1="16" y1="11" x2="22" y2="11"></line>
+      </svg>
+    </div>
+    <h2>Crear cuenta</h2>
+    <p>Regístrate con tus datos para acceder al portal</p>
+  </div>
+
+  <!-- Tarjeta blanca principal -->
+  <div class="card">
+    <form (ngSubmit)="registrarUsuario()" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input
+            type="text"
+            name="nombre"
+            id="nombre"
+            [(ngModel)]="nombreInput"
+            (blur)="tocar('nombre')"
+            [class.invalido]="error('nombre')"
+            placeholder="Ej: Juan"
+            maxlength="30"
+            autocomplete="given-name"
+            required
+          />
+          <small class="campo-error" *ngIf="error('nombre')">{{ error('nombre') }}</small>
+        </div>
+        <div class="form-group">
+          <label for="apellido">Apellido</label>
+          <input
+            type="text"
+            name="apellido"
+            id="apellido"
+            [(ngModel)]="apellidoInput"
+            (blur)="tocar('apellido')"
+            [class.invalido]="error('apellido')"
+            placeholder="Ej: Pérez"
+            maxlength="30"
+            autocomplete="family-name"
+            required
+          />
+          <small class="campo-error" *ngIf="error('apellido')">{{ error('apellido') }}</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="usuario">Usuario</label>
+        <input
+          type="text"
+          name="usuario"
+          id="usuario"
+          [(ngModel)]="usuarioInput"
+          (blur)="tocar('usuario')"
+          [class.invalido]="error('usuario')"
+          placeholder="Ej: juanperez"
+          maxlength="20"
+          autocomplete="username"
+          required
+        />
+        <small class="campo-error" *ngIf="error('usuario')">{{ error('usuario') }}</small>
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input
+          type="email"
+          name="correo"
+          id="correo"
+          [(ngModel)]="correoInput"
+          (blur)="tocar('correo')"
+          [class.invalido]="error('correo')"
+          placeholder="tucorreo@ejemplo.com"
+          maxlength="100"
+          autocomplete="email"
+          required
+        />
+        <small class="campo-error" *ngIf="error('correo')">{{ error('correo') }}</small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input
+          type="password"
+          name="password"
+          id="password"
+          [(ngModel)]="passwordInput"
+          (blur)="tocar('password')"
+          [class.invalido]="error('password')"
+          placeholder="Mínimo 8 caracteres, con letras y números"
+          maxlength="64"
+          autocomplete="new-password"
+          required
+        />
+        <small class="campo-error" *ngIf="error('password')">{{ error('password') }}</small>
+      </div>
+
+      <!-- Campo de archivo para la foto (Opcional) -->
+      
+
+      <button type="submit" class="btn-submit">Registrarse</button>
+
+      <app-notificacion *ngIf="mostrarMensaje" [tipo]="esExito ? 'exito' : 'error'" [mensaje]="mensaje"></app-notificacion>
+    </form>
+  </div>
+
+  <!-- Enlace inferior fuera de la tarjeta -->
+  <div class="footer-link">
+    ¿Ya tienes una cuenta? <a routerLink="/">Iniciar sesión</a>
+  </div>
+</div>

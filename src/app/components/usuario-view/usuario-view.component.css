@@ -1,0 +1,136 @@
+.inicio {
+  display: block;
+  background: var(--card-bg);
+  padding-bottom: 48px;
+}
+
+.contenedor {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Tarjeta de tareas que cabalga sobre el carrusel */
+.tareas {
+  position: relative;
+  z-index: 2;
+  margin-top: -50px;
+}
+
+/* El contenido de la tarjeta (.tarjeta-tareas, .lista-tareas) está en styles.css */
+
+/* Aviso municipal */
+.aviso { margin-top: 24px; }
+
+.caja-aviso {
+  background: #E7F6F8;
+  border-left: 4px solid var(--accent-blue);
+  padding: 13px 17px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.caja-aviso b { color: var(--primary-blue); }
+.caja-aviso span { color: var(--text-gray); font-size: 15px; }
+
+/* Secciones */
+.seccion { padding: 38px 0 6px; }
+
+.titulo-seccion {
+  font-family: var(--font-heading);
+  color: var(--nyc-red);
+  font-size: 26px;
+  padding-bottom: 8px;
+  border-bottom: 5px solid var(--nyc-red);
+  margin: 0 0 18px;
+}
+
+/* Próximos eventos y vencimientos: en styles.css (app-usuario-view) */
+/* Secciones generales */
+.section { 
+  padding: 38px 0 6px; 
+}
+
+.titulo-seccion {
+  color: var(--rojo, #d32f2f);
+  font-size: 26px;
+  padding-bottom: 8px;
+  border-bottom: 5px solid var(--rojo, #d32f2f);
+  margin: 0 0 18px;
+}
+
+/* Servicios del portal - Ajustado para altura uniforme */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: stretch; /* Fuerza a que todas las tarjetas de la fila midan lo mismo */
+}
+
+.service-card {
+  border: 1px solid var(--navy, #002b49);
+  border-top: 5px solid var(--navy, #002b49);
+  background: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Asegura que ocupe todo el alto de la celda del grid */
+}
+
+.service-card h3 {
+  font-size: 17px;
+  color: var(--navy, #002b49);
+  margin: 0 0 8px;
+}
+
+.service-card p {
+  font-size: 13.5px;
+  color: #565C65;
+  line-height: 1.45;
+  margin: 0 0 20px;
+  flex: 1; /* Empuja el enlace/botón siempre hacia el fondo de la tarjeta */
+}
+
+.service-link {
+  align-self: flex-start;
+  background: var(--navy, #002b49);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.service-link:hover { 
+  background: #1A4480; 
+}
+
+.service-link:focus-visible { 
+  outline: 4px solid var(--cian, #00bde3); 
+}
+
+/* Estado de tarjeta "Próximamente" */
+.service-card--pronto {
+  border-color: var(--borde, #d9d9d9);
+  border-top-color: #98a2ab;
+  background: var(--fondo-suave, #F4F7FA);
+}
+
+.service-card--pronto h3 { 
+  color: #5c6a79; 
+}
+
+.service-soon {
+  align-self: flex-start;
+  background: #eceef1;
+  color: #5c6a79;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+}

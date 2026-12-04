@@ -1,0 +1,507 @@
+/*
+ * Estilos comunes de las vistas del Administrador (Cuentas, Tarifas, Convenios, Cobranza, Estado de cuenta).
+ * Es una hoja global (se importa desde src/styles.css) para no repetir estas reglas
+ * en cada componente. Todo cuelga de .admin, así que no afecta a otras vistas.
+ * Solo usa tokens del Design System definidos en src/styles.css.
+ */
+
+/* ---------- Página ---------- */
+.admin {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+  font-family: var(--font-body);
+  color: var(--text-dark);
+}
+
+.admin .admin__titulo {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--primary-blue);
+  padding-bottom: 12px;
+  border-bottom: 5px solid var(--nyc-red);
+  margin-bottom: 12px;
+}
+
+.admin .admin__bajada {
+  color: var(--text-gray);
+  line-height: 1.5;
+  max-width: 760px;
+  margin-bottom: 24px;
+}
+
+.admin .columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+/* ---------- Tarjetas ---------- */
+.admin .tarjeta {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.admin .columnas > .tarjeta {
+  margin-bottom: 0;
+}
+
+.admin .tarjeta h2 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--primary-blue);
+  margin-bottom: 16px;
+}
+
+.admin .tarjeta h3 {
+  font-size: 1rem;
+  color: var(--primary-blue);
+  margin-bottom: 10px;
+}
+
+.admin .tarjeta__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin .tarjeta__cabecera h2 {
+  margin-bottom: 0;
+}
+
+/* ---------- Indicadores (KPI) ---------- */
+.admin .kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin .kpi {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-blue);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+}
+
+.admin .kpi--alerta {
+  border-left-color: var(--nyc-red);
+}
+
+.admin .kpi__valor {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  color: var(--primary-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.admin .kpi__etiqueta {
+  display: block;
+  font-size: 13px;
+  color: var(--text-gray);
+  margin-top: 2px;
+}
+
+/* ---------- Formularios ---------- */
+.admin .campo {
+  margin-bottom: 16px;
+}
+
+.admin .campo label,
+.admin .campo .campo__etiqueta {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.admin .campo select,
+.admin .campo input[type='text'],
+.admin .campo input[type='number'],
+.admin .campo input[type='date'],
+.admin .campo input[type='search'],
+.admin .campo input[type='email'],
+.admin .campo input[type='password'],
+.admin .campo textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--card-bg);
+  color: var(--text-dark);
+}
+
+.admin .campo textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.admin .campo select:focus,
+.admin .campo input:focus,
+.admin .campo textarea:focus,
+.admin .filtros input:focus,
+.admin .filtros select:focus {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 1px;
+  border-color: var(--accent-blue);
+}
+
+.admin .campo .ng-invalid.ng-touched {
+  border-color: var(--nyc-red);
+}
+
+.admin .campos-fila {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin .error {
+  display: block;
+  margin-top: 4px;
+  color: var(--error-color);
+  font-size: 12px;
+}
+
+.admin .ayuda {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-gray);
+  font-size: 13px;
+}
+
+/* ---------- Alertas ---------- */
+.admin .alerta {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.admin .alerta-error {
+  background: var(--error-bg);
+  color: var(--error-color);
+  border: 1px solid var(--error-border);
+}
+
+.admin .alerta-exito {
+  background: var(--success-bg);
+  color: var(--success-color);
+}
+
+.admin .alerta-aviso {
+  background: var(--warning-bg);
+  color: var(--warning-color);
+  font-weight: 400;
+}
+
+/* ---------- Botones ---------- */
+.admin .acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin .btn-primario,
+.admin .btn-secundario {
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.admin .btn-primario {
+  background: var(--primary-blue);
+  color: var(--card-bg);
+  border: 1px solid var(--primary-blue);
+}
+
+.admin .btn-primario:hover:not(:disabled) {
+  background: var(--primary-blue-hover);
+}
+
+.admin .btn-secundario {
+  background: var(--card-bg);
+  color: var(--primary-blue);
+  border: 1px solid var(--border-color);
+}
+
+.admin .btn-secundario:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.admin .btn-primario:disabled,
+.admin .btn-secundario:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Botón con aspecto de enlace (acciones dentro de tablas) */
+.admin .btn-enlace {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.admin .btn-enlace:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.admin .btn-enlace--peligro {
+  color: var(--nyc-red);
+}
+
+.admin .btn-enlace:disabled {
+  color: var(--text-gray);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin .btn-primario:focus-visible,
+.admin .btn-secundario:focus-visible,
+.admin .btn-enlace:focus-visible,
+.admin .pestanas button:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* Confirmación en línea (en vez de confirm() del navegador) */
+.admin .confirmar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--nyc-red);
+  white-space: nowrap;
+}
+
+/* ---------- Filtros ---------- */
+.admin .filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.admin .filtros input,
+.admin .filtros select {
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: var(--card-bg);
+  color: var(--text-dark);
+}
+
+.admin .filtros input[type='search'] {
+  min-width: 220px;
+}
+
+.admin .filtros--bloque {
+  margin-bottom: 16px;
+}
+
+.admin .filtros__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-gray);
+  cursor: pointer;
+}
+
+/* ---------- Pestañas ---------- */
+.admin .pestanas {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.admin .pestanas button {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-gray);
+  cursor: pointer;
+}
+
+.admin .pestanas button:hover {
+  color: var(--primary-blue);
+}
+
+.admin .pestanas button.activa {
+  color: var(--primary-blue);
+  border-bottom-color: var(--nyc-red);
+}
+
+.admin .contador {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 6px;
+  margin-left: 6px;
+  border-radius: 10px;
+  background: var(--surface-neutral);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ---------- Tablas ---------- */
+.admin .tabla-scroll {
+  overflow-x: auto;
+}
+
+.admin .tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin .tabla th,
+.admin .tabla td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin .tabla th {
+  background: var(--surface-muted);
+  color: var(--primary-blue);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.admin .tabla tbody tr:hover {
+  background: var(--surface-muted);
+}
+
+.admin .tabla tfoot td {
+  font-weight: 700;
+  border-bottom: none;
+}
+
+.admin .derecha {
+  text-align: right !important;
+}
+
+.admin .numero {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.admin .secundario {
+  display: block;
+  font-size: 12px;
+  color: var(--text-gray);
+}
+
+.admin .texto-error {
+  color: var(--error-color);
+}
+
+/* Nombre de un ciudadano que lleva a su estado de cuenta */
+.admin .enlace-nombre {
+  color: var(--primary-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin .enlace-nombre:hover {
+  text-decoration: underline;
+}
+
+.admin .vacio {
+  color: var(--text-gray);
+  text-align: center;
+  padding: 24px 0;
+}
+
+.admin .nota {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-gray);
+}
+
+/* ---------- Etiquetas de estado ---------- */
+.admin .estado {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface-neutral);
+  color: var(--text-gray);
+}
+
+.admin .estado--VIGENTE,
+.admin .estado--activo {
+  background: var(--bg-item);
+  color: var(--primary-blue);
+}
+
+.admin .estado--VENCIDO {
+  background: var(--error-bg);
+  color: var(--error-color);
+}
+
+.admin .estado--EN_CONVENIO {
+  background: var(--warning-bg);
+  color: var(--warning-color);
+}
+
+.admin .estado--PAGADO,
+.admin .estado--CUMPLIDO,
+.admin .estado--CONDONADO {
+  background: var(--success-bg);
+  color: var(--success-color);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .admin .columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .admin .campos-fila {
+    grid-template-columns: 1fr;
+  }
+
+  .admin .filtros input[type='search'] {
+    min-width: 0;
+    width: 100%;
+  }
+}

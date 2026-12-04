@@ -1,0 +1,178 @@
+<section class="admin">
+  <h1 class="admin__titulo">Cuentas</h1>
+  <p class="admin__bajada">
+    Crea, edita y elimina las cuentas de ciudadanos y administradores. Los ciudadanos también
+    pueden crear su propia cuenta desde «Crear cuenta» en el inicio de sesión.
+  </p>
+
+  <!-- INDICADORES -->
+  <div class="kpis">
+    <div class="kpi">
+      <span class="kpi__valor">{{ cuentas.length }}</span>
+      <span class="kpi__etiqueta">Cuentas</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi__valor">{{ totalCiudadanos }}</span>
+      <span class="kpi__etiqueta">Ciudadanos</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi__valor">{{ totalAdministradores }}</span>
+      <span class="kpi__etiqueta">Administradores</span>
+    </div>
+    <div class="kpi kpi--alerta">
+      <span class="kpi__valor">{{ ciudadanosConDeuda }}</span>
+      <span class="kpi__etiqueta">Ciudadanos con deudas por pagar</span>
+    </div>
+  </div>
+
+  <!-- FORMULARIO: CREAR O EDITAR -->
+  <form class="tarjeta" [class.tarjeta--editando]="idEditando !== null"
+        #formCuenta="ngForm" (ngSubmit)="guardar()" novalidate>
+
+    <div class="tarjeta__cabecera">
+      <h2>{{ idEditando ? 'Editar cuenta' : 'Nueva cuenta' }}</h2>
+      <span class="estado estado--EN_CONVENIO" *ngIf="cuentaEditando as c">Editando: {{ c.nombre }} · ID {{ c.id }}</span>
+    </div>
+
+    <div class="campos-2">
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" maxlength="60" autocomplete="off"
+               [(ngModel)]="nombre" #nombreCtrl="ngModel" placeholder="Ej: Ana Torres"
+               [class.invalido]="mostrarError(nombreCtrl.touched, errorNombre)">
+        <small class="error" *ngIf="mostrarError(nombreCtrl.touched, errorNombre)">{{ errorNombre }}</small>
+      </div>
+
+      <div class="campo">
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" maxlength="100" autocomplete="off"
+               [(ngModel)]="correo" #correoCtrl="ngModel" placeholder="nombre@ejemplo.com"
+               [class.invalido]="mostrarError(correoCtrl.touched, errorCorreo)">
+        <small class="error" *ngIf="mostrarError(correoCtrl.touched, errorCorreo)">{{ errorCorreo }}</small>
+        <small class="ayuda" *ngIf="!mostrarError(correoCtrl.touched, errorCorreo)">Es el usuario con el que inicia sesión.</small>
+      </div>
+
+      <div class="campo">
+        <label for="rol">Rol</label>
+        <select id="rol" name="rol" [(ngModel)]="rol" [disabled]="editandoCuentaPropia">
+          <option *ngFor="let r of roles" [ngValue]="r">{{ r }}</option>
+        </select>
+        <small class="ayuda" *ngIf="editandoCuentaPropia">No puedes cambiar el rol de tu propia cuenta.</small>
+        <small class="ayuda" *ngIf="!editandoCuentaPropia && rol === 'Administrador'">
+          Tendrá acceso a todo el panel de administración.
+        </small>
+      </div>
+
+      <div class="campo">
+        <label for="clave">
+          {{ idEditando ? 'Nueva contraseña' : 'Contraseña' }}
+          <span class="opcional" *ngIf="idEditando">(opcional)</span>
+        </label>
+        <div class="clave">
+          <input id="clave" name="clave" [type]="mostrarClave ? 'text' : 'password'" maxlength="64"
+                 autocomplete="new-password" [(ngModel)]="clave" #claveCtrl="ngModel"
+                 [class.invalido]="mostrarError(claveCtrl.touched, errorClave)">
+          <button type="button" class="btn-secundario" (click)="mostrarClave = !mostrarClave"
+                  [attr.aria-pressed]="mostrarClave">{{ mostrarClave ? 'Ocultar' : 'Mostrar' }}</button>
+        </div>
+        <small class="error" *ngIf="mostrarError(claveCtrl.touched, errorClave)">{{ errorClave }}</small>
+        <small class="ayuda" *ngIf="!mostrarError(claveCtrl.touched, errorClave)">
+          {{ idEditando ? 'Déjala en blanco para mantener la actual.' : 'De 8 a 64 caracteres, con al menos una letra y un número.' }}
+        </small>
+      </div>
+    </div>
+
+    <p class="nota" *ngIf="editandoCuentaPropia">Estás editando tu propia cuenta: los cambios también se aplican a tu sesión.</p>
+
+    <app-notificacion *ngIf="mensajeError" tipo="error" [mensaje]="mensajeError"></app-notificacion>
+    <app-notificacion *ngIf="mensajeExito" tipo="exito" [mensaje]="mensajeExito"></app-notificacion>
+
+    <div class="acciones">
+      <button type="button" class="btn-secundario" *ngIf="idEditando" (click)="descartar()">Cancelar edición</button>
+      <button type="submit" class="btn-primario">{{ idEditando ? 'Guardar cambios' : 'Crear cuenta' }}</button>
+    </div>
+  </form>
+
+  <!-- TABLA DE CUENTAS -->
+  <div class="tarjeta">
+    <div class="tarjeta__cabecera">
+      <h2>Cuentas registradas</h2>
+
+      <div class="filtros">
+        <input type="search" [(ngModel)]="textoBusqueda" placeholder="Buscar cuenta..."
+               aria-label="Buscar cuenta">
+        <select [(ngModel)]="rolFiltro" aria-label="Filtrar por rol">
+          <option value="">Todos los roles</option>
+          <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+        </select>
+        <button type="button" class="btn-enlace" *ngIf="hayFiltros" (click)="limpiarFiltros()">Limpiar filtros</button>
+      </div>
+    </div>
+
+    <app-notificacion *ngIf="errorTabla" tipo="error" [mensaje]="errorTabla"></app-notificacion>
+    <app-notificacion *ngIf="mensajeTabla" tipo="exito" [mensaje]="mensajeTabla"></app-notificacion>
+
+    <p class="vacio" *ngIf="cuentasFiltradas.length === 0">Ninguna cuenta coincide con la búsqueda.</p>
+
+    <div class="tabla-scroll" *ngIf="cuentasFiltradas.length > 0">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Cuenta</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th class="derecha">Deudas por pagar</th>
+            <th class="derecha">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of cuentasFiltradas; trackBy: porId" [class.fila--editando]="c.id === idEditando">
+            <td>
+              {{ c.nombre }}
+              <span class="estado estado--EN_CONVENIO" *ngIf="esCuentaPropia(c)">Tú</span>
+              <span class="secundario">ID {{ c.id }}</span>
+            </td>
+            <td>{{ c.correo }}</td>
+            <td>
+              <span class="estado" [class.estado--activo]="c.rol === 'Administrador'">{{ c.rol }}</span>
+            </td>
+            <td class="derecha numero">
+              <ng-container *ngIf="c.rol === 'Ciudadano'; else noAplica">
+                <ng-container *ngIf="deudaDe(c).cantidad > 0; else sinDeudas">
+                  <a class="enlace-nombre" routerLink="/admin/estado-cuenta" [queryParams]="{ usuario: c.id }"
+                     title="Ver estado de cuenta">{{ deudaDe(c).monto | monto }}</a>
+                  <span class="secundario">{{ plural(deudaDe(c).cantidad, 'deuda', 'deudas') }}</span>
+                </ng-container>
+                <ng-template #sinDeudas><span class="secundario">Sin deudas</span></ng-template>
+              </ng-container>
+              <ng-template #noAplica>—</ng-template>
+            </td>
+            <td class="derecha">
+              <ng-container *ngIf="idPorEliminar !== c.id; else confirmarEliminacion">
+                <button type="button" class="btn-enlace" (click)="editar(c)">Editar</button>
+                <button type="button" class="btn-enlace btn-enlace--peligro"
+                        [disabled]="motivoNoEliminar(c) !== null"
+                        [title]="motivoNoEliminar(c) ?? 'Eliminar la cuenta'"
+                        (click)="pedirEliminar(c)">Eliminar</button>
+                <span class="secundario" *ngIf="motivoNoEliminar(c) as motivo">{{ motivo }}</span>
+              </ng-container>
+
+              <ng-template #confirmarEliminacion>
+                <span class="confirmar">
+                  ¿Eliminar la cuenta?
+                  <button type="button" class="btn-enlace btn-enlace--peligro" (click)="confirmarEliminar(c)">Sí</button>
+                  <button type="button" class="btn-enlace" (click)="idPorEliminar = null">No</button>
+                </span>
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="nota">
+      Solo se puede eliminar la cuenta de un ciudadano sin deudas por pagar; los pagos que ya hizo quedan registrados.
+      Siempre debe quedar al menos un Administrador, y nadie puede eliminar su propia cuenta.
+    </p>
+  </div>
+</section>

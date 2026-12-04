@@ -1,0 +1,377 @@
+<section class="admin">
+  <h1 class="admin__titulo">Convenios y condonaciones</h1>
+  <p class="admin__bajada">
+    Repacta las deudas de un ciudadano en cuotas mensuales sin interés, o condona una deuda
+    (o solo su recargo por mora) dejando registro del motivo.
+  </p>
+
+  <!-- CIUDADANO -->
+  <div class="tarjeta selector-ciudadano">
+    <div class="campo selector-ciudadano__campo">
+      <label for="ciudadano">Ciudadano</label>
+      <select id="ciudadano" [ngModel]="usuarioId" (ngModelChange)="cambiarCiudadano($event)">
+        <option value="">Selecciona un ciudadano</option>
+        <option *ngFor="let c of ciudadanos" [value]="c.id">{{ c.nombre }} ({{ c.correo }})</option>
+      </select>
+    </div>
+
+    <dl class="resumen" *ngIf="usuarioId">
+      <div>
+        <dt>Vencido</dt>
+        <dd class="texto-error">{{ resumen.vencido | monto }}</dd>
+      </div>
+      <div>
+        <dt>Vigente</dt>
+        <dd>{{ resumen.vigente | monto }}</dd>
+      </div>
+      <div>
+        <dt>Cuotas de convenio por pagar</dt>
+        <dd>{{ resumen.cuotasPendientes | monto }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- PESTAÑAS -->
+  <nav class="pestanas" role="tablist">
+    <button type="button" role="tab" [class.activa]="pestana === 'convenio'"
+            [attr.aria-selected]="pestana === 'convenio'" (click)="cambiarPestana('convenio')">
+      Nuevo convenio
+    </button>
+    <button type="button" role="tab" [class.activa]="pestana === 'condonacion'"
+            [attr.aria-selected]="pestana === 'condonacion'" (click)="cambiarPestana('condonacion')">
+      Condonar deuda
+    </button>
+    <button type="button" role="tab" [class.activa]="pestana === 'registro'"
+            [attr.aria-selected]="pestana === 'registro'" (click)="cambiarPestana('registro')">
+      Registro
+      <span class="contador">{{ conveniosVisibles.length + condonacionesVisibles.length }}</span>
+    </button>
+  </nav>
+
+  <app-notificacion *ngIf="mensajeError" tipo="error" [mensaje]="mensajeError"></app-notificacion>
+  <app-notificacion *ngIf="mensajeExito" tipo="exito" [mensaje]="mensajeExito"></app-notificacion>
+
+  <!-- ============ NUEVO CONVENIO ============ -->
+  <ng-container *ngIf="pestana === 'convenio'">
+    <div class="tarjeta" *ngIf="!usuarioId">
+      <p class="vacio">Elige un ciudadano para ver qué deudas puede repactar.</p>
+    </div>
+
+    <form *ngIf="usuarioId" class="columnas" #formConvenio="ngForm"
+          (ngSubmit)="crearConvenio(formConvenio)" novalidate>
+
+      <!-- 1. Selección de deudas -->
+      <div class="tarjeta">
+        <h2>1. Deudas a repactar</h2>
+
+        <p class="vacio" *ngIf="deudasRepactables.length === 0">
+          {{ nombreCiudadano(usuarioId) }} no tiene deudas vigentes ni vencidas para repactar.
+        </p>
+
+        <div class="tabla-scroll" *ngIf="deudasRepactables.length > 0">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th class="col-check">
+                  <input type="checkbox" [checked]="todasSeleccionadas" (change)="alternarTodas()"
+                         aria-label="Seleccionar todas las deudas">
+                </th>
+                <th>Deuda</th>
+                <th>Vence</th>
+                <th>Estado</th>
+                <th class="derecha">Monto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let d of deudasRepactables" class="fila-seleccionable"
+                  [class.fila--seleccionada]="seleccionadas.has(d.id)" (click)="alternarSeleccion(d.id)">
+                <td class="col-check">
+                  <input type="checkbox" [checked]="seleccionadas.has(d.id)"
+                         (click)="$event.stopPropagation()" (change)="alternarSeleccion(d.id)"
+                         [attr.aria-label]="'Incluir ' + d.nombre">
+                </td>
+                <td>
+                  {{ d.nombre }}
+                  <span class="secundario">{{ d.nameC }}</span>
+                </td>
+                <td class="numero">{{ d.fechaVencimiento | date:'dd/MM/yyyy' }}</td>
+                <td><span class="estado" [ngClass]="'estado--' + d.estado">{{ etiquetaEstado[d.estado] }}</span></td>
+                <td class="derecha numero">{{ d.precio | monto }}</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4">Total seleccionado ({{ deudasSeleccionadas.length }})</td>
+                <td class="derecha numero">{{ totalSeleccionado | monto }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <p class="nota">Las cuotas de otros convenios no aparecen aquí: no se pueden volver a repactar.</p>
+      </div>
+
+      <!-- 2. Condiciones y simulación -->
+      <div class="tarjeta">
+        <h2>2. Condiciones del convenio</h2>
+
+        <div class="campos-fila">
+          <div class="campo">
+            <label for="pie">Pie ($)</label>
+            <input id="pie" name="pie" type="number" min="0" step="1" [(ngModel)]="plan.pie" #pieCtrl="ngModel">
+            <small class="error" *ngIf="pieCtrl.invalid && pieCtrl.touched">No puede ser negativo.</small>
+            <small class="ayuda" *ngIf="!(pieCtrl.invalid && pieCtrl.touched)">Opcional. Vence hoy.</small>
+          </div>
+
+          <div class="campo">
+            <label for="cuotas">N.º de cuotas</label>
+            <select id="cuotas" name="numeroCuotas" [(ngModel)]="plan.numeroCuotas" required>
+              <option *ngFor="let n of opcionesCuotas" [ngValue]="n">{{ n }} cuotas</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="primeraCuota">Primera cuota</label>
+            <input id="primeraCuota" name="fechaPrimeraCuota" type="date" [min]="hoy"
+                   [(ngModel)]="plan.fechaPrimeraCuota" #primeraCtrl="ngModel" required>
+            <small class="error" *ngIf="primeraCtrl.invalid && primeraCtrl.touched">Indica la fecha.</small>
+          </div>
+        </div>
+
+        <!-- Validación de la selección, en vivo -->
+        <div class="alerta alerta-aviso" *ngIf="problemaConvenio as problema">{{ problema }}</div>
+
+        <ng-container *ngIf="!problemaConvenio">
+          <dl class="resumen-plan">
+            <dt>Total a repactar</dt>
+            <dd>{{ totalSeleccionado | monto }}</dd>
+            <dt>Pie</dt>
+            <dd>{{ -pie | monto }}</dd>
+            <dt>Saldo en cuotas</dt>
+            <dd>{{ totalSeleccionado - pie | monto }}</dd>
+            <dt>Valor de cada cuota</dt>
+            <dd><strong>{{ valorCuota | monto }}</strong></dd>
+          </dl>
+
+          <div class="plan-scroll">
+            <table class="tabla tabla--compacta">
+              <thead>
+                <tr>
+                  <th>Plan de pago</th>
+                  <th>Vence</th>
+                  <th class="derecha">Monto</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let cuota of simulacion">
+                  <td>{{ cuota.etiqueta }}</td>
+                  <td class="numero">{{ cuota.fechaVencimiento | date:'dd/MM/yyyy' }}</td>
+                  <td class="derecha numero">{{ cuota.monto | monto }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="nota">Sin interés. La última cuota ajusta los centavos para que la suma cuadre exacta.</p>
+        </ng-container>
+
+        <div class="acciones">
+          <button type="submit" class="btn-primario" [disabled]="problemaConvenio !== null">Registrar convenio</button>
+        </div>
+      </div>
+    </form>
+  </ng-container>
+
+  <!-- ============ CONDONACIÓN ============ -->
+  <ng-container *ngIf="pestana === 'condonacion'">
+    <div class="tarjeta" *ngIf="!usuarioId">
+      <p class="vacio">Elige un ciudadano para condonar una de sus deudas.</p>
+    </div>
+
+    <form *ngIf="usuarioId" class="columnas" #formCondonacion="ngForm"
+          (ngSubmit)="condonar(formCondonacion)" novalidate>
+
+      <div class="tarjeta">
+        <h2>Condonar deuda</h2>
+
+        <div class="campo">
+          <label for="deudaCondonar">Deuda</label>
+          <select id="deudaCondonar" name="deudaId" [ngModel]="condonacion.deudaId"
+                  (ngModelChange)="elegirDeudaACondonar($event)" #deudaCtrl="ngModel" required>
+            <option [ngValue]="null">Selecciona una deuda</option>
+            <option *ngFor="let d of deudasCondonables" [ngValue]="d.id">
+              {{ d.nombre }} · {{ etiquetaEstado[d.estado] }} · {{ d.precio | monto }}
+            </option>
+          </select>
+          <small class="error" *ngIf="deudaCtrl.invalid && deudaCtrl.touched">Elige la deuda a condonar.</small>
+          <small class="ayuda" *ngIf="deudasCondonables.length === 0">
+            {{ nombreCiudadano(usuarioId) }} no tiene deudas vigentes ni vencidas.
+          </small>
+        </div>
+
+        <fieldset class="campo">
+          <legend class="campo__etiqueta">¿Qué se condona?</legend>
+
+          <label class="opcion">
+            <input type="radio" name="tipo" [value]="TipoCondonacion.TOTAL" [(ngModel)]="condonacion.tipo">
+            {{ etiquetaCondonacion[TipoCondonacion.TOTAL] }}
+          </label>
+
+          <label class="opcion" [class.opcion--deshabilitada]="!puedeCondonarRecargo(deudaACondonar)">
+            <input type="radio" name="tipo" [value]="TipoCondonacion.RECARGO" [(ngModel)]="condonacion.tipo"
+                   [attr.disabled]="puedeCondonarRecargo(deudaACondonar) ? null : ''">
+            {{ etiquetaCondonacion[TipoCondonacion.RECARGO] }}
+            <span class="secundario" *ngIf="!puedeCondonarRecargo(deudaACondonar)">
+              Solo para deudas vencidas que tienen recargo.
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="campo">
+          <label for="motivo">Motivo</label>
+          <textarea id="motivo" name="motivo" rows="3" maxlength="300" [(ngModel)]="condonacion.motivo"
+                    #motivoCtrl="ngModel" required [minlength]="reglas.largoMinimoMotivo"
+                    placeholder="Ej: La multa se emitió por error, acreditado con el parte policial."></textarea>
+          <small class="error" *ngIf="motivoCtrl.invalid && motivoCtrl.touched">
+            Explica el motivo (al menos {{ reglas.largoMinimoMotivo }} caracteres).
+          </small>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn-primario">Condonar</button>
+        </div>
+      </div>
+
+      <!-- Resultado en vivo -->
+      <div class="tarjeta">
+        <h2>Resultado</h2>
+
+        <p class="vacio" *ngIf="!deudaACondonar">Elige una deuda para ver cuánto se condona.</p>
+
+        <ng-container *ngIf="deudaACondonar as d">
+          <h3>{{ d.nombre }}</h3>
+          <dl class="resumen-plan">
+            <dt>Monto base</dt>
+            <dd>{{ d.montoBase | monto }}</dd>
+            <dt>Recargo por mora</dt>
+            <dd>{{ d.estado === EstadoPago.VENCIDO ? d.recargoPorcentaje + '%' : 'No aplica (vigente)' }}</dd>
+            <dt>Monto actual</dt>
+            <dd>{{ d.precio | monto }}</dd>
+            <dt>Se condona</dt>
+            <dd class="texto-exito">{{ -montoACondonar | monto }}</dd>
+            <dt>Queda por pagar</dt>
+            <dd><strong>{{ d.precio - montoACondonar | monto }}</strong></dd>
+          </dl>
+
+          <p class="nota" *ngIf="condonacion.tipo === TipoCondonacion.TOTAL">
+            La deuda quedará <b>Condonada</b> y desaparecerá de "Mis deudas" del ciudadano.
+          </p>
+          <p class="nota" *ngIf="condonacion.tipo === TipoCondonacion.RECARGO">
+            La deuda sigue vencida, pero el ciudadano pagará solo el monto base.
+          </p>
+        </ng-container>
+      </div>
+    </form>
+  </ng-container>
+
+  <!-- ============ REGISTRO ============ -->
+  <ng-container *ngIf="pestana === 'registro'">
+    <div class="tarjeta">
+      <div class="tarjeta__cabecera">
+        <h2>Convenios {{ usuarioId ? 'de ' + nombreCiudadano(usuarioId) : 'registrados' }}</h2>
+        <button *ngIf="usuarioId" type="button" class="btn-enlace" (click)="cambiarCiudadano('')">
+          Ver los de todos los ciudadanos
+        </button>
+      </div>
+
+      <p class="vacio" *ngIf="conveniosVisibles.length === 0">Aún no hay convenios registrados.</p>
+
+      <div class="tabla-scroll" *ngIf="conveniosVisibles.length > 0">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>N.º</th>
+              <th>Ciudadano</th>
+              <th>Deudas repactadas</th>
+              <th class="derecha">Total</th>
+              <th>Avance</th>
+              <th class="derecha">Saldo</th>
+              <th>Estado</th>
+              <th class="derecha">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of conveniosVisibles">
+              <td>
+                #{{ c.id }}
+                <span class="secundario">{{ c.fechaCreacion | date:'dd/MM/yyyy' }}</span>
+              </td>
+              <td>{{ nombreCiudadano(c.usuarioId) }}</td>
+              <td>
+                <span class="deuda-incluida" *ngFor="let nombre of nombresDeudas(c)">{{ nombre }}</span>
+              </td>
+              <td class="derecha numero">
+                {{ c.montoTotal | monto }}
+                <span class="secundario">
+                  {{ c.pie > 0 ? 'Pie ' + (c.pie | monto) + ' + ' : '' }}{{ c.numeroCuotas }} cuotas
+                </span>
+              </td>
+              <td>
+                <div class="avance" role="progressbar" [attr.aria-valuenow]="progreso(c)"
+                     aria-valuemin="0" aria-valuemax="100">
+                  <div class="avance__barra" [style.width.%]="progreso(c)"></div>
+                </div>
+                <span class="secundario">{{ cuotasPagadas(c) }} de {{ c.cuotaIds.length }} pagadas</span>
+              </td>
+              <td class="derecha numero">{{ saldoPendiente(c) | monto }}</td>
+              <td><span class="estado" [ngClass]="'estado--' + c.estado">{{ etiquetaConvenio[c.estado] }}</span></td>
+              <td class="derecha">
+                <ng-container *ngIf="c.estado === EstadoConvenio.VIGENTE">
+                  <button *ngIf="idPorAnular !== c.id; else confirmarAnulacion" type="button"
+                          class="btn-enlace btn-enlace--peligro" (click)="pedirAnular(c)">Anular</button>
+                  <ng-template #confirmarAnulacion>
+                    <span class="confirmar">
+                      ¿Anular?
+                      <button type="button" class="btn-enlace btn-enlace--peligro" (click)="confirmarAnular(c)">Sí</button>
+                      <button type="button" class="btn-enlace" (click)="idPorAnular = null">No</button>
+                    </span>
+                  </ng-template>
+                </ng-container>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Condonaciones {{ usuarioId ? 'de ' + nombreCiudadano(usuarioId) : 'registradas' }}</h2>
+
+      <p class="vacio" *ngIf="condonacionesVisibles.length === 0">Aún no hay condonaciones registradas.</p>
+
+      <div class="tabla-scroll" *ngIf="condonacionesVisibles.length > 0">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Ciudadano</th>
+              <th>Deuda</th>
+              <th>Qué se condonó</th>
+              <th class="derecha">Monto</th>
+              <th>Motivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of condonacionesVisibles">
+              <td class="numero">{{ c.fecha | date:'dd/MM/yyyy' }}</td>
+              <td>{{ nombreCiudadano(c.usuarioId) }}</td>
+              <td>{{ c.nombreDeuda }}</td>
+              <td>{{ etiquetaCondonacion[c.tipo] }}</td>
+              <td class="derecha numero">{{ c.montoCondonado | monto }}</td>
+              <td class="motivo">{{ c.motivo }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ng-container>
+</section>

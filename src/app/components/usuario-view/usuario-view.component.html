@@ -1,0 +1,47 @@
+<app-navbar></app-navbar>
+
+<main class="inicio">
+
+  <app-carrusel-noticias [noticias]="noticias" [intervaloMs]="6000"></app-carrusel-noticias>
+
+  <div class="contenedor tareas">
+    <div class="tarjeta-tareas">
+      <h2>¿Cómo hago para…?</h2>
+      <div class="lista-tareas">
+        <a routerLink="/deudas">Revisar y pagar mis deudas</a>
+        <a routerLink="/historial">Ver mi historial de deudas pagadas</a>
+        <a routerLink="/carrito">Ver mi carrito de pagos</a>
+        <a routerLink="/perfil">Actualizar mis datos de contacto</a>
+        <a href="#" (click)="$event.preventDefault()">Solicitar un convenio de pago</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="contenedor aviso">
+    <div class="caja-aviso">
+      <b>Aviso</b>
+      <span>El miércoles 11 de noviembre las oficinas de atención presencial permanecerán cerradas por feriado.
+      Los pagos en línea funcionan con normalidad.</span>
+    </div>
+  </div>
+
+  <section class="section">
+  <div class="contenedor">
+    <h2 class="titulo-seccion">Servicios del portal</h2>
+
+    <div class="services">
+      <article class="service-card" *ngFor="let service of portalServices"
+               [class.service-card--pronto]="!service.ruta">
+        <h3>{{ service.nombre }}</h3>
+        <p>{{ service.descripcion }}</p>
+        <a *ngIf="service.ruta" class="service-link" [routerLink]="service.ruta">
+          Entrar →
+        </a>
+        <span *ngIf="!service.ruta" class="service-soon">Próximamente</span>
+      </article>
+    </div>
+  </div></section>
+
+</main>
+
+<app-footer></app-footer>

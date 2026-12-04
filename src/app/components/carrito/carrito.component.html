@@ -1,0 +1,173 @@
+<app-navbar></app-navbar>
+
+<main class="pagina">
+
+  <!-- Migas de pan (Breadcrumb) -->
+  <nav class="breadcrumb no-print">
+    <a (click)="irAMenu()" class="breadcrumb-link" style="cursor: pointer;">Menú</a>
+    <span class="separator">›</span>
+    <span class="current-page">
+      <ng-container [ngSwitch]="pasoActual">
+        <span *ngSwitchCase="'carrito'">Carrito de compra</span>
+        <span *ngSwitchCase="'pago'">Pasarela de pago</span>
+        <span *ngSwitchCase="'comprobante'">Comprobante de pago</span>
+      </ng-container>
+    </span>
+  </nav>
+
+  <!-- TARJETA DE CABECERA: título + acción -->
+  <section class="cabecera-card no-print">
+    <div class="cabecera-fila">
+      <div class="cabecera-titulo">
+        <h2 class="titulo-seccion">
+          <span *ngIf="pasoActual === 'carrito'">Carrito de Compra</span>
+          <span *ngIf="pasoActual === 'pago'">Realizar Pago</span>
+          <span *ngIf="pasoActual === 'comprobante'">Comprobante de Pago</span>
+        </h2>
+        <p class="subtitulo" *ngIf="pasoActual === 'carrito'">
+          Revisa las deudas seleccionadas antes de proceder al pago.
+        </p>
+      </div>
+
+      <button *ngIf="pasoActual === 'carrito'" type="button" class="btn-volver" (click)="irADeudas()">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver a mis deudas
+      </button>
+    </div>
+  </section>
+
+  <!-- PASO 1: VISTA DEL CARRITO -->
+  <div *ngIf="pasoActual === 'carrito'">
+
+    <app-notificacion *ngIf="mensajeQuitado !== ''" tipo="exito" [mensaje]="mensajeQuitado"
+                      [cerrable]="true" (cerrar)="mensajeQuitado = ''"></app-notificacion>
+
+    <div *ngIf="productosCarrito.length === 0" class="vacio">
+      <p>El carrito está vacío.</p>
+      <button type="button" class="btn-ir" (click)="irADeudas()">Ir a mis deudas</button>
+    </div>
+
+    <ng-container *ngIf="productosCarrito.length > 0">
+      <div class="tabla-contenedor">
+        <table class="tabla-historial" aria-label="Deudas en el carrito">
+          <thead>
+            <tr>
+              <th>N.º de deuda</th>
+              <th>Concepto</th>
+              <th>Vencimiento</th>
+              <th>Estado</th>
+              <th class="monto">Monto</th>
+              <th class="acciones">Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of productosCarrito">
+              <td class="folio">#{{ item.id }}</td>
+              <td>
+                <span class="principal">{{ item.nameC }}</span>
+                <span class="secundario">{{ item.nombre }}</span>
+              </td>
+              <td>{{ item.fechaVencimiento | date:'dd/MM/yyyy' }}</td>
+              <td>
+                <span class="estado" [ngClass]="claseEstado(item.estado)">
+                  {{ etiquetaEstado[item.estado] || item.estado }}
+                </span>
+              </td>
+              <td class="monto">${{ (item.precio || item.monto || item.valor) | number:'1.0-2' }}</td>
+              <td class="acciones">
+                <button type="button" class="btn-quitar" (click)="quitar(item.id)"
+                        [attr.aria-label]="'Quitar la deuda #' + item.id + ' del carrito'">
+                  <i class="bi bi-trash" aria-hidden="true"></i> Quitar
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="resumen-pago">
+        <p class="resumen-total">
+          Total a pagar
+          <strong>${{ totalPagar | number:'1.0-2' }}</strong>
+        </p>
+        <button type="button" class="btn-accion" (click)="irAPagar()">Ir a pagar</button>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- PASO 2: REALIZAR PAGO (HU-13) -->
+  <app-pago *ngIf="pasoActual === 'pago'"
+            [items]="productosCarrito"
+            [total]="totalPagar"
+            (volver)="volverAlCarrito()"
+            (pagoExitoso)="mostrarComprobante($event)">
+  </app-pago>
+
+  <!-- PASO 3: COMPROBANTE DE PAGO -->
+  <div *ngIf="pasoActual === 'comprobante' && comprobanteActual" class="seccion-comprobante">
+    <div class="comprobante-card">
+      <div class="comprobante-header">
+        <span class="badge-aprobado">✔ Pago Aprobado</span>
+        <h2>Comprobante de Pago</h2>
+        <p>Sistema de Gestión de Conceptos</p>
+      </div>
+
+      <div class="comprobante-info">
+        <div>
+          <small>Nº Transacción:</small><br>
+          <strong>{{ comprobanteActual.nroTransaccion }}</strong>
+        </div>
+        <div class="text-end">
+          <small>Fecha y Hora:</small><br>
+          <strong>{{ comprobanteActual.fechaHora | date:'dd/MM/yyyy HH:mm' }}</strong>
+        </div>
+      </div>
+
+      <div class="comprobante-medio">
+        <small>Método de Pago:</small><br>
+        <span>{{ comprobanteActual.metodoPago }}</span>
+      </div>
+
+      <h4>Detalle de Pagos</h4>
+      <table class="tabla-carrito">
+        <thead>
+          <tr>
+            <th>Concepto / Nombre</th>
+            <th class="text-end">Monto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of comprobanteActual.items">
+            <td>{{ item.nombre || item.nameC }}</td>
+            <td class="text-end">${{ item.precio || item.monto || item.valor }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="subtotalComprobante > comprobanteActual.total">
+        <p>Subtotal: ${{ subtotalComprobante }}</p>
+        <p>Descuento aplicado:
+          -${{ subtotalComprobante - comprobanteActual.total }}
+        </p>
+      </div>
+
+      <div class="comprobante-total">
+        <strong>Total Pagado:</strong>
+        <strong class="monto-exito">${{ comprobanteActual.total }}</strong>
+      </div>
+
+      <div class="comprobante-footer">
+        <p>Gracias por su pago.</p>
+        <p>Conserve este comprobante como respaldo de su transacción.</p>
+      </div>
+    </div>
+
+    <div class="acciones-comprobante no-print">
+      <button class="btn-secundario" (click)="imprimirComprobante()">🖨 Imprimir / Guardar PDF</button>
+      <button class="btn-accion" (click)="irAMenu()">Volver al Menú</button>
+    </div>
+  </div>
+
+</main>
+
+
+<app-footer></app-footer>

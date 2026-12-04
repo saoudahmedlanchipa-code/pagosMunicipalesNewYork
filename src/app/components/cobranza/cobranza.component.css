@@ -1,0 +1,74 @@
+/* Vista Admin: Cobranza. Los estilos comunes están en shared/styles/admin.css */
+
+.columnas--cobranza {
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+}
+
+/* ---------- Días de atraso ---------- */
+.atraso {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.atraso--LEVE {
+  background: var(--bg-item);
+  color: var(--primary-blue);
+}
+
+.atraso--MEDIO {
+  background: var(--warning-bg);
+  color: var(--warning-color);
+}
+
+.atraso--GRAVE {
+  background: var(--error-bg);
+  color: var(--error-color);
+}
+
+/* Acciones una debajo de la otra para que la tabla quepa junto al panel lateral */
+.acciones-fila .btn-enlace {
+  display: block;
+  padding: 3px 0;
+}
+
+/* ---------- Mayores deudores ---------- */
+.morosos {
+  list-style: none;
+}
+
+.moroso {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.moroso:last-child {
+  border-bottom: none;
+}
+
+.moroso__fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.moroso__monto {
+  font-weight: 700;
+  color: var(--error-color);
+}
+
+.moroso .btn-enlace {
+  /* Los dos enlaces, uno debajo del otro */
+  display: block;
+  margin-top: 4px;
+  padding-left: 0;
+}
+
+@media (max-width: 860px) {
+  .columnas--cobranza {
+    grid-template-columns: 1fr;
+  }
+}

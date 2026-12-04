@@ -1,0 +1,99 @@
+/* Vista Admin: Estado de cuenta. Los estilos comunes están en shared/styles/admin.css */
+
+.volver {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding-left: 0;
+}
+
+/* ---------- Ficha del ciudadano ---------- */
+.ficha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 32px;
+}
+
+.ficha h2 {
+  margin-bottom: 4px;
+}
+
+.ficha__estado {
+  text-align: right;
+}
+
+.ficha__estado .estado {
+  margin-bottom: 4px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+
+.kpi .secundario {
+  margin-top: 4px;
+}
+
+/* ---------- Filtro de deudas por estado ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 4px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--card-bg);
+  color: var(--text-gray);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  color: var(--primary-blue);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.chip--activo,
+.chip--activo:hover {
+  background: var(--primary-blue);
+  border-color: var(--primary-blue);
+  color: var(--card-bg);
+}
+
+/* ---------- Celdas ---------- */
+.item-pagado {
+  display: block;
+}
+
+.motivo {
+  max-width: 280px;
+  white-space: normal;
+}
+
+.avance {
+  min-width: 90px;
+  height: 6px;
+  margin-bottom: 4px;
+  border-radius: 3px;
+  background: var(--surface-neutral);
+  overflow: hidden;
+}
+
+.avance__barra {
+  height: 100%;
+  background: var(--success-color);
+}
+
+@media (max-width: 860px) {
+  .ficha__estado {
+    text-align: left;
+  }
+}
