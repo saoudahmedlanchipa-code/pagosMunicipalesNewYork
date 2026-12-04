@@ -1,1 +1,48 @@
-<p>reportes works!</p>
+<main class="admin">
+  <h1 class="admin__titulo">Reportes de Recaudación</h1>
+  <p class="admin__bajada">Consulta los pagos municipales aprobados por período y tipo de concepto.</p>
+
+  <section class="tarjeta" aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros">Filtros</h2>
+    <div class="filtros">
+      <div class="campo"><label for="desde">Fecha inicial</label>
+        <input id="desde" type="date" [(ngModel)]="filtros.desde" (ngModelChange)="actualizar()"></div>
+      <div class="campo"><label for="hasta">Fecha final</label>
+        <input id="hasta" type="date" [(ngModel)]="filtros.hasta" (ngModelChange)="actualizar()"></div>
+      <div class="campo"><label for="tipo">Tipo de concepto</label>
+        <select id="tipo" [(ngModel)]="filtros.tipo" (ngModelChange)="actualizar()">
+          <option value="">Todos los conceptos</option>
+          <option *ngFor="let tipo of tipos" [value]="tipo">{{ etiquetas[tipo] }}</option>
+        </select></div>
+      <button type="button" class="btn-secundario" (click)="limpiar()">Limpiar filtros</button>
+    </div>
+    <p *ngIf="rangoInvalido" role="alert">La fecha final debe ser igual o posterior a la fecha inicial.</p>
+  </section>
+
+  <ng-container *ngIf="!rangoInvalido">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi__etiqueta">Recaudación total (USD)</span>
+        <strong class="kpi__valor">{{ reporte.centavos / 100 | currency:'USD' }}</strong></div>
+      <div class="kpi"><span class="kpi__etiqueta">Transacciones</span><strong class="kpi__valor">{{ reporte.transacciones }}</strong></div>
+      <div class="kpi"><span class="kpi__etiqueta">Conceptos pagados</span><strong class="kpi__valor">{{ reporte.cantidad }}</strong></div>
+    </div>
+    <section class="tarjeta" aria-labelledby="titulo-desglose">
+      <h2 id="titulo-desglose">Recaudación por concepto</h2>
+      <div class="tabla-scroll" *ngIf="reporte.filas.length; else vacio">
+        <table class="tabla" aria-labelledby="titulo-desglose">
+          <thead><tr><th scope="col">Tipo de concepto</th><th scope="col" class="derecha">Conceptos pagados</th>
+            <th scope="col" class="derecha">Recaudación (USD)</th><th scope="col" class="derecha">Participación</th></tr></thead>
+          <tbody><tr *ngFor="let fila of reporte.filas">
+            <td>{{ etiquetas[fila.tipo] }}</td><td class="derecha">{{ fila.cantidad }}</td>
+            <td class="derecha numero">{{ fila.centavos / 100 | currency:'USD' }}</td>
+            <td class="derecha">{{ (reporte.centavos ? fila.centavos / reporte.centavos : 0) | percent:'1.0-2' }}</td>
+          </tr></tbody>
+          <tfoot><tr><td>Total</td><td class="derecha">{{ reporte.cantidad }}</td>
+            <td class="derecha numero">{{ reporte.centavos / 100 | currency:'USD' }}</td>
+            <td class="derecha">{{ reporte.centavos ? '100%' : '0%' }}</td></tr></tfoot>
+        </table>
+      </div>
+      <ng-template #vacio><p role="status">{{ hayPagos ? 'No hay pagos que coincidan con los filtros.' : 'Aún no hay pagos aprobados registrados.' }}</p></ng-template>
+    </section>
+  </ng-container>
+</main>
