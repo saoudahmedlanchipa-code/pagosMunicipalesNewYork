@@ -13,7 +13,7 @@ export class CodigoDescuentoComponent implements OnInit {
   ciudadanos: Usuario2[] = [];
 
   usuarioId: string = '';
-  porcentaje: number = 0;
+  porcentaje: number | null = null;
   fechaVencimiento: string = '';
 
   codigoGenerado: string = '';
@@ -47,7 +47,7 @@ export class CodigoDescuentoComponent implements OnInit {
       this.fechaVencimiento
     );
 
-    this.codigoGenerado = nuevoCodigo.codigo;
+    this.codigoGenerado = 'Codigo generado: ' + nuevoCodigo.codigo;
 
   }
 
