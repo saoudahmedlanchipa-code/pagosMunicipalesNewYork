@@ -1,6 +1,6 @@
 # Portal de Pagos Municipales – Municipalidad de New York
 
-Sistema n.º 3 del Proyecto Semestral de **Tecnologías Web / Taller de Aplicaciones Web** (Ingeniería Civil en Computación e Informática, Universidad de Tarapacá). Es una SPA en Angular que permite a los ciudadanos consultar sus deudas municipales, simular el pago y obtener comprobantes, y al personal municipal administrar cuentas, conceptos de cobro, tarifas, convenios y condonaciones.
+Sistema n.º 3 del Proyecto Semestral de **Tecnología Web** (Ingeniería Civil en Computación e Informática, Universidad de Tarapacá). Es una SPA en Angular que permite a los ciudadanos consultar sus deudas municipales, simular el pago y obtener comprobantes, y al personal municipal administrar cuentas, conceptos de cobro, tarifas, convenios y condonaciones.
 
 > **Alcance:** frontend sin backend. Los datos son simulados en el cliente y se guardan en `localStorage`; la autenticación es de demostración. No debe usarse en producción.
 
@@ -274,9 +274,9 @@ CodigoDescuentoService ──► PagoComponent
 | Decisión | Motivo |
 |---|---|
 | **Guards funcionales** (`CanActivateFn` con `inject()`) en vez de clases | Es el estilo recomendado desde Angular 15 y evita código repetitivo. |
-| **Pago como `Observable` con `setTimeout` y limpieza** | Simula la latencia del banco y cancela el temporizador si el componente se destruye (sin fugas). |
+| **Pago como `Observable` con `setTimeout` y limpieza** | Simula la latencia del banco. El `Observable` incluye la función que cancela el temporizador, pero `PagoComponent` aún no cancela su suscripción (ver deuda técnica). |
 | **Lógica de negocio en servicios, no en componentes** | Separa presentación y negocio; los componentes solo gestionan el formulario y el estado de la vista. |
-| **`PagoComponent` desacoplado del carrito** | Se comunica solo por `@Input`/`@Output`, por lo que es reutilizable y probable. |
+| **`PagoComponent` desacoplado del carrito** | Se comunica solo por `@Input`/`@Output`, por lo que es reutilizable y fácil de probar. |
 | **Servicios con `BehaviorSubject` y `localStorage`** | Los componentes se mantienen sincronizados (el ciudadano ve al instante una deuda recién asignada) y los datos sobreviven a un F5. Todo acceso a `localStorage` va en `try/catch` y el servicio sigue funcionando en memoria si falla. |
 | **La deuda copia la tarifa del concepto** | Editar una tarifa no cambia las deudas ya emitidas. |
 | **El estado de una deuda se deduce de su fecha de vencimiento** | Una deuda vigente cuya fecha ya pasó queda vencida al cargarse y se le aplica el recargo. |
@@ -305,12 +305,13 @@ El enunciado exige que las cinco aplicaciones compartan **exactamente** el mismo
 | Superficies | `--bg-color` `#e8f4f8`, `--card-bg` `#ffffff`, `--bg-item` `#d2ebef`, `--surface-muted`, `--surface-neutral` |
 | Texto y bordes | `--text-dark`, `--text-gray`, `--border-color` |
 | Estados | `--success-color`, `--success-bg`, `--error-color`, `--error-bg`, `--error-border`, `--warning-color`, `--warning-bg` |
+| Notificaciones | `--notif-exito-texto`, `--notif-exito-borde`, `--notif-exito-fondo`, `--notif-error-texto`, `--notif-error-borde`, `--notif-error-fondo` |
 | Tipografía | `--font-body` (Segoe UI, Roboto, Helvetica, Arial, sans-serif), `--font-heading` (Georgia, serif) |
 | Forma y layout | `--radius-sm` `4px`, `--content-max-width` `1100px` |
 
 ### Layout base
 
-Header y navegación (`navbar`, `navbaris`), contenido principal y `footer` son componentes compartidos. Los íconos vienen de Bootstrap Icons. Las vistas del administrador comparten además `shared/styles/admin.css` (tarjetas, KPIs, tablas, campos de formulario y clases de estado `.estado--*`), que se importa desde `styles.css`.
+Header y navegación (`navbar`, `navbaris`), contenido principal y `footer` son componentes compartidos. Los mensajes de éxito y error usan el componente `<app-notificacion>` (HU-06). Los íconos vienen de Bootstrap Icons. Las vistas del administrador comparten además `shared/styles/admin.css` (tarjetas, KPIs, tablas, campos de formulario y clases de estado `.estado--*`), que se importa desde `styles.css`.
 
 ### Cómo usar el Design System
 
@@ -353,7 +354,7 @@ La unificación está en la [sección 13](#13-estado-actual-y-deuda-técnica).
 
 ## 10. Flujo de trabajo con Git
 
-Convención de ramas: `main` (estable), `develop` (integración), `feature/*`, `hotfix/*` y `refactor/*`. El repositorio se trabaja con Pull Requests numerados; el último integrado al elaborar este documento es el #47 (`feature/reportes-recaudacion`). Para ver las ramas disponibles: `git branch -a`.
+Convención de ramas: `main` (estable), `develop` (integración), `feature/*`, `hotfix/*` y `refactor/*`. El repositorio se trabaja con Pull Requests numerados; el último integrado al elaborar este documento es el #49 (`feature/notificaciones`). Para ver las ramas disponibles: `git branch -a`.
 
 1. Crear la rama desde `develop` actualizado: `git checkout develop && git pull`, luego `git checkout -b feature/nombre-corto`.
 2. Hacer commits pequeños y atómicos.
@@ -397,7 +398,7 @@ Finalmente, el equipo mantuvo la responsabilidad sobre el código implementado, 
 |---|---|
 | Autenticación, registro, guards y perfil | Implementado (simulado) |
 | Consulta de deudas: búsqueda por texto, filtros por concepto y estado, agrupación y detalle | Implementado; los datos salen de `DeudasService` |
-| Carrito (sin deudas repetidas), pago simulado y comprobante | Implementado |
+| Carrito (sin deudas repetidas y con opción de quitar), pago simulado y comprobante | Implementado |
 | Código de descuento aplicado al pago | Implementado |
 | Convenios aplicados al pago (cuotas pagables desde el carrito) | Implementado |
 | Historial de deudas pagadas del ciudadano | Implementado (`/historial`) |
@@ -409,7 +410,8 @@ Finalmente, el equipo mantuvo la responsabilidad sobre el código implementado, 
 | Admin: estado de cuenta de un ciudadano | Implementado |
 | Admin: reportes de recaudación | Implementado |
 | Admin: códigos de descuento | Implementado |
-| Portal de pagos (`/portal`) | Implementado |
+| Notificaciones de éxito y error (HU-06) | Implementado |
+| Portal de pagos (`/portal`) | Vista estática, sin conectar al carrito (ver deuda técnica) |
 
 ### Deuda técnica
 
@@ -421,11 +423,12 @@ Finalmente, el equipo mantuvo la responsabilidad sobre el código implementado, 
    - Hay dos modelos de usuario: `usuario.interface.ts` (lo usa el perfil) y `usuario2.ts` (lo usa la sesión).
 5. **`/portal` desconectado:** `portal-pagos` tiene datos fijos (el contador del carrito marca `2`) y no usa el flujo real de `carrito` + `pago`. Hay que integrarlo o retirarlo.
 6. **Pruebas insuficientes:**
-   - Con pruebas reales: `deudas`, `reportes`, `cuentas`, `estado-cuenta`, `AuthService` y `ConveniosService`.
-   - Solo la prueba generada por el CLI (`should create`): `carrito`, `login`, `register`, `navbar`, `navbaris`, `footer`, `usuario-view`, `portal-pagos`, `admin-panel`, `tarifas`, `convenios`, `codigo-descuento`, `CodigoDescuentoService` y `SconceptosService`.
+   - Con pruebas reales: `deudas`, `carrito`, `reportes`, `cuentas`, `estado-cuenta`, `notificacion`, `AuthService`, `ConveniosService` y `SconceptosService`.
+   - Solo la prueba generada por el CLI (`should create`): `login`, `register`, `navbar`, `navbaris`, `footer`, `usuario-view`, `portal-pagos`, `admin-panel`, `tarifas`, `convenios`, `codigo-descuento` y `CodigoDescuentoService`.
    - Sin archivo `.spec.ts`: `pago`, `perfil`, `carrusel-noticias`, `admin-inicio`, `asignar-deudas`, `cobranza`, `historial-deudas`, `PagoService`, `DeudasService`, `ConceptosService`, `PerfilService` y `NoticiasService`.
 7. **Seguridad:** contraseñas en texto plano, permisos, montos y códigos de descuento validados solo en el navegador (ver sección 7).
-8. **Código de descuento y reportes:** el pago guarda el total ya descontado y los ítems con su precio original; el historial reparte el descuento en proporción, y cualquier otra vista que sume ítems debe hacer lo mismo.
+8. **Suscripción del pago sin cancelar:** `PagoComponent` no guarda ni cancela la suscripción a `procesarPago()`. Si el usuario sale de la vista antes de los 2 segundos, el pago se completa igual. Falta cancelarla en `ngOnDestroy` o usar `take(1)`.
+9. **Código de descuento y reportes:** el pago guarda el total ya descontado y los ítems con su precio original; el historial reparte el descuento en proporción, y cualquier otra vista que sume ítems debe hacer lo mismo.
 
 ### Resuelto desde la versión anterior
 
@@ -433,6 +436,9 @@ Finalmente, el equipo mantuvo la responsabilidad sobre el código implementado, 
 - Carrito sin deudas repetidas y confirmaciones en línea en lugar de `alert()`.
 - `DeudasService` con Observables que comparten ciudadano y administrador (las deudas ya no están fijas en el componente).
 - Pagos guardados en `localStorage`, para que el historial y los reportes sobrevivan a un F5.
+- Se arreglaron los tests que fallaban y el límite de CSS que hacía fallar `npm run build`.
+- Notificaciones de éxito y error reutilizables (`<app-notificacion>`, HU-06).
+- El carrito permite quitar deudas.
 
 ## 14. Guía para nuevos integrantes
 
