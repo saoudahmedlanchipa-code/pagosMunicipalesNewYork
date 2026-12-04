@@ -8,9 +8,9 @@
       Elige un ciudadano para ver el detalle de sus deudas, pagos, convenios y condonaciones.
     </p>
 
-    <div class="alerta alerta-error" *ngIf="usuarioNoEncontrado" role="alert">
+    <app-notificacion *ngIf="usuarioNoEncontrado" tipo="error">
       No existe un ciudadano con el identificador "{{ usuarioNoEncontrado }}". Elige uno de la lista.
-    </div>
+    </app-notificacion>
 
     <div class="tarjeta">
       <div class="tarjeta__cabecera">

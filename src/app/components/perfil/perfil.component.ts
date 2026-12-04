@@ -14,16 +14,19 @@ export class PerfilComponent implements OnInit, OnDestroy {
 
   public usuario!: Usuario;
   public usuarioEditado!: Usuario;
-  // La imagen no está en el modelo Usuario del grupo, por eso vive solo en esta vista
+  // Imagen, teléfono y dirección no están en el modelo Usuario del grupo.
+  // Se guardan en el PerfilService para que no se pierdan al salir de esta vista.
   public imagen: string = '';
   public imagenEditada: string = '';
-  // Teléfono y dirección tampoco están en el modelo Usuario; se guardan solo en esta vista
   public telefono: string = '';
   public telefonoEditado: string = '';
   public direccion: string = '';
   public direccionEditada: string = '';
   public editando: boolean = false;
+  // HU-06: mensaje que muestra <app-notificacion> al guardar
+  public mensajeExito: string = '';
   private usuarioSubscription: Subscription = new Subscription();
+  private datosSubscription: Subscription = new Subscription();
 
   constructor(private perfilService: PerfilService) {}
 
@@ -31,10 +34,19 @@ export class PerfilComponent implements OnInit, OnDestroy {
     this.usuarioSubscription = this.perfilService
       .getUsuario$()
       .subscribe((usuario) => (this.usuario = usuario));
+
+    this.datosSubscription = this.perfilService
+      .getDatosPerfil$()
+      .subscribe((datos) => {
+        this.imagen = datos.imagen;
+        this.telefono = datos.telefono;
+        this.direccion = datos.direccion;
+      });
   }
 
   ngOnDestroy(): void {
     if (this.usuarioSubscription) this.usuarioSubscription.unsubscribe();
+    if (this.datosSubscription) this.datosSubscription.unsubscribe();
   }
 
   /** Iniciales del nombre y apellido para el avatar sin imagen. */
@@ -54,6 +66,7 @@ export class PerfilComponent implements OnInit, OnDestroy {
     this.imagenEditada = this.imagen;
     this.telefonoEditado = this.telefono;
     this.direccionEditada = this.direccion;
+    this.mensajeExito = '';
     this.editando = true;
   }
 
@@ -63,10 +76,14 @@ export class PerfilComponent implements OnInit, OnDestroy {
 
   public guardar(): void {
     this.perfilService.actualizarUsuario(this.usuarioEditado);
-    this.imagen = this.imagenEditada;
-    this.telefono = this.telefonoEditado.trim();
-    this.direccion = this.direccionEditada.trim();
+    // El servicio avisa a esta vista y al navbar (los dos están suscritos)
+    this.perfilService.actualizarDatosPerfil({
+      imagen: this.imagenEditada,
+      telefono: this.telefonoEditado.trim(),
+      direccion: this.direccionEditada.trim(),
+    });
     this.editando = false;
+    this.mensajeExito = 'Tus datos se guardaron correctamente.';
   }
 
   public elegirImagen(): void {
@@ -78,7 +95,24 @@ export class PerfilComponent implements OnInit, OnDestroy {
     if (!archivo) return;
 
     const lector = new FileReader();
-    lector.onload = () => (this.imagenEditada = lector.result as string);
+    lector.onload = () => this.achicarImagen(lector.result as string);
     lector.readAsDataURL(archivo);
   }
-}
+
+  /**
+   * Deja la foto en 256 px como máximo antes de guardarla.
+   * Una foto del celular pesa varios MB y no cabría en el localStorage.
+   */
+  private achicarImagen(original: string): void {
+    const img = new Image();
+    img.onload = () => {
+      const escala = Math.min(1, 256 / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * escala);
+      canvas.height = Math.round(img.height * escala);
+      canvas.getContext('2d')?.drawImage(img, 0, 0, canvas.width, canvas.height);
+      this.imagenEditada = canvas.toDataURL('image/jpeg', 0.85);
+    };
+    img.src = original;
+  }
+}

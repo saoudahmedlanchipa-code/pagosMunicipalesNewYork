@@ -44,9 +44,7 @@
       </div>
  
       <button type="submit" class="btn-submit">Ingresar</button>
-      <p *ngIf="mensajeError" role="alert" style="color: #b91c1c; margin-top: 12px;">
-        {{ mensajeError }}
-      </p>
+      <app-notificacion *ngIf="mensajeError" tipo="error" [mensaje]="mensajeError"></app-notificacion>
     </form>
 
     <!-- Acceso rápido con las cuentas simuladas de AuthService -->

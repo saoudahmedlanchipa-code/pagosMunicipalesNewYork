@@ -48,8 +48,8 @@
         <small class="ayuda" *ngIf="estadoInicial">La deuda quedará como: <b>{{ estadoInicial }}</b></small>
       </div>
 
-      <div class="alerta alerta-error" *ngIf="mensajeError">{{ mensajeError }}</div>
-      <div class="alerta alerta-exito" *ngIf="mensajeExito">{{ mensajeExito }}</div>
+      <app-notificacion *ngIf="mensajeError" tipo="error" [mensaje]="mensajeError"></app-notificacion>
+      <app-notificacion *ngIf="mensajeExito" tipo="exito" [mensaje]="mensajeExito"></app-notificacion>
 
       <div class="acciones">
         <button type="submit" class="btn-primario">Asignar deuda</button>

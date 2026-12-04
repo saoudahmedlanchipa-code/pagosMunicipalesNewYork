@@ -59,6 +59,8 @@ import { CobranzaComponent } from './components/cobranza/cobranza.component';
 
 import { CuentasComponent } from './components/cuentas/cuentas.component';
 
+import { NotificacionComponent } from './components/notificacion/notificacion.component';
+
 import { MontoPipe } from './shared/pipes/monto.pipe';
  
 
@@ -85,6 +87,8 @@ import { MontoPipe } from './shared/pipes/monto.pipe';
     CobranzaComponent,
 
     CuentasComponent,
+
+    NotificacionComponent,
 
     MontoPipe,
 

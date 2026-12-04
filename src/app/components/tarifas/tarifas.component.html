@@ -118,8 +118,8 @@
       </aside>
     </div>
 
-    <div class="alerta alerta-error" *ngIf="mensajeError" role="alert">{{ mensajeError }}</div>
-    <div class="alerta alerta-exito" *ngIf="mensajeExito" role="status">{{ mensajeExito }}</div>
+    <app-notificacion *ngIf="mensajeError" tipo="error" [mensaje]="mensajeError"></app-notificacion>
+    <app-notificacion *ngIf="mensajeExito" tipo="exito" [mensaje]="mensajeExito"></app-notificacion>
 
     <div class="acciones">
       <button type="button" class="btn-secundario" *ngIf="idEditando" (click)="descartar()">Cancelar edición</button>
@@ -144,7 +144,7 @@
       </div>
     </div>
 
-    <div class="alerta alerta-exito" *ngIf="mensajeCatalogo" role="status">{{ mensajeCatalogo }}</div>
+    <app-notificacion *ngIf="mensajeCatalogo" tipo="exito" [mensaje]="mensajeCatalogo"></app-notificacion>
 
     <div class="tabla-scroll" *ngIf="conceptosFiltrados.length > 0; else sinResultados">
       <table class="tabla">

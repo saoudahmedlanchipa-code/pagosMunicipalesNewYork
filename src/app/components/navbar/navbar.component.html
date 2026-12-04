@@ -34,7 +34,12 @@
     </a>
     <button type="button" class="perfil-boton" (click)="alternarMenu()"
             aria-label="Menú de usuario" [attr.aria-expanded]="menuAbierto">
-      <span class="avatar">{{ iniciales }}</span>
+      <!-- Foto de perfil si existe; si no, las iniciales -->
+      <img *ngIf="(datosPerfil$ | async)?.imagen as foto; else avatarIniciales"
+           class="avatar avatar--foto" [src]="foto" alt="Foto de perfil">
+      <ng-template #avatarIniciales>
+        <span class="avatar">{{ iniciales }}</span>
+      </ng-template>
     </button>
 
     <!-- Fondo invisible: cierra el menú al hacer clic fuera -->

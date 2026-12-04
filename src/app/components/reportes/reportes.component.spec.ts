@@ -4,6 +4,7 @@ import { PagoService } from '../../services/pago.service';
 import { EstadoPago, ItemCarrito, MetodoPago, Pago, TipoConcepto } from '../../shared/models';
 import { calcularReporte } from './recaudacion';
 import { ReportesComponent } from './reportes.component';
+import { NotificacionComponent } from '../notificacion/notificacion.component';
 
 describe('Reportes de recaudación', () => {
   const filtros = { desde: '', hasta: '', tipo: '' } as const;
@@ -45,7 +46,7 @@ describe('Reportes de recaudación', () => {
 
   it('actualiza los filtros desde la pantalla, valida el rango y permite limpiarlo', async () => {
     await TestBed.configureTestingModule({
-      imports: [FormsModule], declarations: [ReportesComponent],
+      imports: [FormsModule], declarations: [ReportesComponent, NotificacionComponent],
       providers: [{ provide: PagoService, useValue: { obtenerPagos: () => [pago] } }]
     }).compileComponents();
     const vista = TestBed.createComponent(ReportesComponent);

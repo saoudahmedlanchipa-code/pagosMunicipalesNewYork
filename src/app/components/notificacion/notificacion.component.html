@@ -1,0 +1,15 @@
+<!-- role="alert" hace que los lectores de pantalla lean el error al tiro;
+     role="status" lee el éxito sin interrumpir -->
+<div class="notificacion"
+     [class.notificacion--exito]="!esError"
+     [class.notificacion--error]="esError"
+     [attr.role]="esError ? 'alert' : 'status'">
+
+  <p class="notificacion__texto">
+    {{ mensaje }}
+    <ng-content></ng-content>
+  </p>
+
+  <button *ngIf="cerrable" type="button" class="notificacion__cerrar"
+          aria-label="Cerrar notificación" (click)="cerrar.emit()">✕</button>
+</div>

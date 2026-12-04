@@ -1,6 +1,10 @@
 <app-navbar></app-navbar>
 
 <section class="perfil">
+  <!-- HU-06: aviso después de guardar los cambios -->
+  <app-notificacion *ngIf="mensajeExito && !editando" tipo="exito" [mensaje]="mensajeExito"
+                    [cerrable]="true" (cerrar)="mensajeExito = ''"></app-notificacion>
+
   <!-- MODO VER -->
   <div *ngIf="!editando; else modoEditar" class="perfil__tarjeta">
     <header class="perfil__cabecera">

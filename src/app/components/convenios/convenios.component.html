@@ -48,8 +48,8 @@
     </button>
   </nav>
 
-  <div class="alerta alerta-error" *ngIf="mensajeError" role="alert">{{ mensajeError }}</div>
-  <div class="alerta alerta-exito" *ngIf="mensajeExito" role="status">{{ mensajeExito }}</div>
+  <app-notificacion *ngIf="mensajeError" tipo="error" [mensaje]="mensajeError"></app-notificacion>
+  <app-notificacion *ngIf="mensajeExito" tipo="exito" [mensaje]="mensajeExito"></app-notificacion>
 
   <!-- ============ NUEVO CONVENIO ============ -->
   <ng-container *ngIf="pestana === 'convenio'">

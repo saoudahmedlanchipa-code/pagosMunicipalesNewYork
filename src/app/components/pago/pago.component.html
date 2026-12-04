@@ -139,9 +139,7 @@
       <span class="spinner"></span> Procesando el pago, no cierres esta ventana...
     </div>
 
-    <div class="alerta alerta-error" *ngIf="mensajeError">
-      {{ mensajeError }}
-    </div>
+    <app-notificacion *ngIf="mensajeError" tipo="error" [mensaje]="mensajeError"></app-notificacion>
 
     <div class="acciones-formulario">
       <button type="button" class="btn-secundario" (click)="cancelar()"
