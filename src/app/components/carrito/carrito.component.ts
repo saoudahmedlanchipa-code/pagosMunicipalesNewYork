@@ -49,6 +49,14 @@ export class CarritoComponent implements OnInit {
     }, 0);
   }
 
+  get subtotalComprobante(): number {
+    if (this.comprobanteActual === null) return 0;
+
+    return this.comprobanteActual.items.reduce((suma, item) => {
+      return suma + Number(item.monto || item.valor || item.precio || 0);
+    }, 0);
+  }
+
   // Muestra el formulario de pago
   irAPagar(): void {
     if (this.productosCarrito.length === 0) return;
@@ -99,4 +107,4 @@ export class CarritoComponent implements OnInit {
   irADeudas(): void {
     this.router.navigateByUrl('/deudas');
   }
-}
+}
