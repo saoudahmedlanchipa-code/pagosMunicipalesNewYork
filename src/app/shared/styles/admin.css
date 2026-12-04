@@ -1,5 +1,5 @@
 /*
- * Estilos comunes de las vistas del Administrador (Tarifas, Convenios, Cobranza).
+ * Estilos comunes de las vistas del Administrador (Cuentas, Tarifas, Convenios, Cobranza, Estado de cuenta).
  * Es una hoja global (se importa desde src/styles.css) para no repetir estas reglas
  * en cada componente. Todo cuelga de .admin, así que no afecta a otras vistas.
  * Solo usa tokens del Design System definidos en src/styles.css.
@@ -129,6 +129,8 @@
 .admin .campo input[type='number'],
 .admin .campo input[type='date'],
 .admin .campo input[type='search'],
+.admin .campo input[type='email'],
+.admin .campo input[type='password'],
 .admin .campo textarea {
   width: 100%;
   padding: 10px;
@@ -319,6 +321,10 @@
   min-width: 220px;
 }
 
+.admin .filtros--bloque {
+  margin-bottom: 16px;
+}
+
 .admin .filtros__check {
   display: inline-flex;
   align-items: center;
@@ -420,6 +426,21 @@
   display: block;
   font-size: 12px;
   color: var(--text-gray);
+}
+
+.admin .texto-error {
+  color: var(--error-color);
+}
+
+/* Nombre de un ciudadano que lleva a su estado de cuenta */
+.admin .enlace-nombre {
+  color: var(--primary-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin .enlace-nombre:hover {
+  text-decoration: underline;
 }
 
 .admin .vacio {

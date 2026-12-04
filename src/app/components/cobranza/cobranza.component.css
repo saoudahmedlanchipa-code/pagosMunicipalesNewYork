@@ -4,10 +4,6 @@
   grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
 }
 
-.filtros--bloque {
-  margin-bottom: 16px;
-}
-
 /* ---------- Días de atraso ---------- */
 .atraso {
   display: inline-block;
@@ -65,7 +61,8 @@
 }
 
 .moroso .btn-enlace {
-  display: inline-block;
+  /* Los dos enlaces, uno debajo del otro */
+  display: block;
   margin-top: 4px;
   padding-left: 0;
 }

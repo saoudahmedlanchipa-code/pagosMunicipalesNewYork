@@ -34,6 +34,16 @@ export class AdminInicioComponent {
 
     {
 
+      titulo: 'Cuentas',
+
+      descripcion: 'Crea, edita y elimina las cuentas de ciudadanos y administradores.',
+
+      ruta: '/admin/cuentas'
+
+    },
+
+    {
+
       titulo: 'Asignar Deudas',
 
       descripcion: 'Registra una deuda a un ciudadano indicando el concepto, el monto y la fecha de vencimiento.',
@@ -86,7 +96,9 @@ export class AdminInicioComponent {
 
       titulo: 'Estado de Cuenta',
 
-      descripcion: 'Consulta el detalle de deudas, pagos e historial de un ciudadano.'
+      descripcion: 'Consulta el detalle de deudas, pagos e historial de un ciudadano.',
+
+      ruta: '/admin/estado-cuenta'
 
     },
 
