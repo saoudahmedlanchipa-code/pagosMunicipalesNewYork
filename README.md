@@ -381,8 +381,6 @@ Las responsabilidades se distribuyeron en las siguientes áreas: autenticación 
 
 ## 12. Uso responsable de IA
 
-## 12. Uso responsable de inteligencia artificial
-
 Durante el desarrollo del proyecto se utilizaron herramientas de inteligencia artificial como apoyo en distintas etapas del trabajo. Estas herramientas facilitaron la resolución de dudas técnicas, la comprensión de conceptos relacionados con Angular y TypeScript, la detección y corrección de errores y la búsqueda de posibles soluciones durante la implementación de funcionalidades.
 
 También se utilizaron como apoyo para mejorar la redacción de documentación y organizar algunas ideas relacionadas con los requerimientos del sistema.
