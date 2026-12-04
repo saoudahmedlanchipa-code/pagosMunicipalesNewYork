@@ -48,6 +48,15 @@
         {{ mensajeError }}
       </p>
     </form>
+
+    <!-- Acceso rápido con las cuentas simuladas de AuthService -->
+    <div class="test-accounts">
+      <p class="test-accounts__title">Cuentas de prueba</p>
+      <div class="test-accounts__buttons">
+        <button type="button" class="btn-test" (click)="ingresarComo('ciudadano')">Ciudadano</button>
+        <button type="button" class="btn-test" (click)="ingresarComo('admin')">Administrador</button>
+      </div>
+    </div>
   </div>
  
   <!-- Enlace inferior fuera de la tarjeta -->

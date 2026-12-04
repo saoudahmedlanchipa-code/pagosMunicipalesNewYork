@@ -1,19 +1,20 @@
-/* Contenedor general */
-.header-container {
-  padding: 20px 40px;
-  background-color: #ffffff;
+/* ===== Página: mismo sistema de diseño que Historial de Deudas Pagadas ===== */
+.pagina {
+  padding: 24px 40px 40px;
+  background-color: var(--fondo-pagina, #e9f3f8);
+  font-family: var(--fuente-texto, "Source Sans 3", Arial, sans-serif);
+  min-height: 60vh;
 }
 
-/* Estilos de las migas de pan */
 .breadcrumb {
   font-family: sans-serif;
   font-size: 0.9rem;
   color: #333333;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .breadcrumb-link {
-  color: #005ea2; /* Azul clásico de enlaces */
+  color: #005ea2;
   text-decoration: underline;
 }
 
@@ -30,312 +31,65 @@
   color: #1b1b1b;
 }
 
-/* Estilos del Título Principal */
-.page-title {
-  font-family: serif; /* O la fuente que prefieras para simular el estilo formal */
-  font-size: 2.5rem;
-  font-weight: 1000;
-  color: #e0033e; /* Rojo institucional similar al de la imagen */
-  margin: 0;
-}
-
-/* Franja roja inferior opcional */
-.red-bar {
-  height: 10px;
-  background-color: #e0033e;
-  width: 100%;
-}
-
-/* Contenedor de la sección con la imagen de fondo */
-.hero-banner {
-  /* Reemplaza 'assets/img/cúpula.jpg' por la ruta de tu imagen real */
-  background-image: url('/assets/img/Money-700x432-1.jpg');
-  background-size: cover;          /* Asegura que la imagen cubra todo el espacio */
-  background-position: center;     /* Centra la imagen */
-  background-repeat: no-repeat;
-  min-height: 400px;               /* Altura mínima de la sección */
-  display: flex;
-  align-items: center;             /* Centra verticalmente el contenido */
-  padding: 40px 60px;              /* Espaciado interno para que no pegue a los bordes */
-}
-
-/* Estilo del cuadro azul oscuro flotante */
-.popular-card {
-  background-color: #0d233a;       /* Color azul institucional oscuro */
-  color: #ffffff;
-  padding: 30px;
-  width: 100%;
-  max-width: 420px;                /* Ancho máximo del cuadro */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Sombra para darle efecto de profundidad */
-  font-family: sans-serif;
-}
-
-/* Título dentro de la tarjeta */
-.popular-card h2 {
-  font-family: serif;
-  font-size: 1.8rem;
-  margin-top: 0;
-  margin-bottom: 20px;
-  font-weight: bold;
-}
-
-/* Estilos de la lista y los enlaces */
-.popular-card ul {
-  padding-left: 20px;
-  margin: 0;
-}
-
-.popular-card li {
-  margin-bottom: 15px;
-  line-height: 1.4;
-}
-
-.popular-card a {
-  color: #00bde3;                  /* Color celeste para los enlaces */
-  text-decoration: underline;
-  font-size: 1rem;
-}
-
-.popular-card a:hover {
-  color: #ffffff;                  /* Se vuelve blanco al pasar el cursor */
-}
-
-
-.texto-justificado {
-  text-align: center;
-  font-family: var(--fuente-texto, Arial, sans-serif);
-  font-size: 16px;
-  color: #1b1b1b;
-  background-color: var(--fondo-suave, #fdfdfd);
-  padding: 20px 30px;
-  line-height: 1.6;
-}
-
-.texto-justificado p {
-  margin: 0;
-}
-
-
-.blue-bar {
-  height: 10px;
-  background-color: #5393fa;
-  width: 100%;
-}
-
-/* ======================================
-   LISTADO DE DEUDAS (cajones)
-   ====================================== */
-
-/* Margen a los lados, alineado con encabezado y filtros (40px) */
-.productos-container {
-  padding: 0 40px;
-  margin-bottom: 24px;
-  font-family: var(--fuente-texto, "Source Sans 3", Arial, sans-serif);
-}
-
-/* Título del grupo (tipo de concepto): mismo color que el botón */
-.grupo-titulo {
-  font-family: var(--fuente-titulo, Merriweather, Georgia, serif);
-  font-size: 1.3rem;
-  color: var(--navy, #112F4E);
-  margin: 20px 0 12px;
-}
-
-/* Cada cajón de deuda */
-.deuda-card {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 16px 20px;
-  margin: 0 0 16px;
+/* ===== Tarjeta de cabecera (borde rojo superior) ===== */
+.cabecera-card {
   background: #ffffff;
+  border-top: 6px solid var(--nyc-red, #d9381e);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(17, 47, 78, 0.08);
+  padding: 22px 26px;
+  margin-bottom: 28px;
 }
 
-/* Título y texto de la deuda: mismo color que el botón */
-.deuda-titulo {
-  margin: 0 0 8px;
-  font-size: 1.15rem;
-  color: var(--navy, #112F4E);
-}
-
-.deuda-texto {
-  margin: 4px 0;
-  color: var(--navy, #112F4E);
-}
-
-/* ======================================
-   HU-06: VER DETALLE DE UNA DEUDA
-   ====================================== */
-
-/* Acciones */
-
-.hu06-acciones {
+.cabecera-fila {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 14px;
-}
-
-.hu06-boton {
-  padding: 10px 18px;
-  border-radius: 6px;
-  font-family: var(--fuente-texto, "Source Sans 3", Arial, sans-serif);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.hu06-boton-carrito {
-  background-color: var(--navy, #112F4E);
-  color: white;
-  border: 2px solid var(--navy, #112F4E);
-}
-
-.hu06-boton-carrito:hover {
-  background-color: #1A4480;
-}
-
-.hu06-boton-detalle {
-  background-color: white;
-  color: var(--navy, #112F4E);
-  border: 2px solid var(--navy, #112F4E);
-}
-
-.hu06-boton-detalle:hover {
-  background-color: var(--fondo-suave, #F4F7FA);
-}
-
-.hu06-boton:focus-visible {
-  outline: 4px solid var(--cian, #00BDE3);
-  outline-offset: 3px;
-}
-
-.hu06-boton:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* Tarjeta del detalle */
-
-.hu06-detalle {
-  margin-top: 20px;
-  background: white;
-  border: 1px solid var(--borde, #d9d9d9);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-  font-family: var(--fuente-texto, "Source Sans 3", Arial, sans-serif);
-}
-
-.hu06-detalle-header {
-  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  background: var(--fondo-suave, #F4F7FA);
-  border-bottom: 5px solid var(--rojo, #D83933);
-  padding: 20px;
+  gap: 16px 24px;
 }
 
-.hu06-detalle-header h4 {
-  margin: 0;
-  font-family: var(--fuente-titulo, Merriweather, Georgia, serif);
-  font-size: 20px;
-  color: var(--navy, #112F4E);
-}
-
-/* Estado */
-
-.hu06-estado {
-  background: var(--celeste, #D2EBF1);
-  color: var(--navy, #112F4E);
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-/* Atributos */
-
-.hu06-detalle-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  padding: 24px;
-}
-
-.hu06-campo {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.cabecera-titulo {
+  flex: 1 1 320px;
   min-width: 0;
 }
 
-.hu06-campo span {
-  font-size: 13px;
-  color: var(--tx2, #5c6a79);
+.titulo-seccion {
+  font-family: var(--font-heading);
+  color: var(--navy, #112f4e);
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 6px;
 }
 
-.hu06-campo strong {
-  color: var(--navy, #112F4E);
-  font-size: 16px;
-  overflow-wrap: anywhere;
+.subtitulo {
+  margin: 0;
+  color: #4a5a6a;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-/* Pie del detalle */
-
-.hu06-detalle-footer {
-  padding: 16px 24px;
-  border-top: 1px solid var(--borde, #d9d9d9);
-  display: flex;
-  justify-content: flex-end;
+.count {
+  padding: 6px 14px;
+  background: var(--celeste, #d2ebf1);
+  color: var(--navy, #112f4e);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-.hu06-boton-cerrar {
-  background: white;
-  color: var(--navy, #112F4E);
-  border: 2px solid var(--navy, #112F4E);
-}
-
-.hu06-boton-cerrar:hover {
-  background: var(--fondo-suave, #F4F7FA);
-}
-
-/* Adaptación para móviles */
-
-@media (max-width: 600px) {
-  .hu06-detalle-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hu06-acciones {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .productos-container {
-    padding: 0 16px;
-  }
-}
-
-/* ===== Barra de búsqueda y filtros ===== */
+/* ===== Búsqueda y filtros (dentro de la cabecera) ===== */
 .filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin: 24px 40px 12px;
-  padding: 16px 20px;
-  background: #ffffff;
-  border: 1px solid var(--borde, #d9e2ea);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(17, 47, 78, 0.06);
-  font-family: var(--fuente-texto, "Source Sans 3", Arial, sans-serif);
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e1e8ee;
 }
 
-/* Campo de búsqueda con lupa */
 .search-box {
   position: relative;
   flex: 1 1 280px;
@@ -348,22 +102,22 @@
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--tx2, #5c6a79);
+  color: #5c6a79;
   font-size: 15px;
   pointer-events: none;
 }
 
 .filters input,
 .filters select {
-  height: 42px;
+  height: 46px;
   padding: 0 14px;
-  border: 1px solid #b5bec7;
-  border-radius: 8px;
-  background-color: #f8fafc;
-  color: var(--navy, #112F4E);
+  border: 1px solid #cfd8e0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1b1b1b;
   font-family: inherit;
-  font-size: 14px;
-  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .search {
@@ -375,7 +129,6 @@
   color: #7b8794;
 }
 
-/* Selects con flecha propia */
 .filters select {
   min-width: 190px;
   padding-right: 38px;
@@ -389,45 +142,27 @@
 
 .filters input:hover,
 .filters select:hover {
-  border-color: var(--navy, #112F4E);
+  border-color: var(--navy, #112f4e);
 }
 
 .filters input:focus,
 .filters select:focus {
   outline: none;
-  background-color: #ffffff;
-  border-color: var(--cian, #00BDE3);
+  border-color: var(--cian, #00bde3);
   box-shadow: 0 0 0 3px rgba(0, 189, 227, 0.25);
-}
-
-/* Contador y botón limpiar, alineados a la derecha */
-.filters-end {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-left: auto;
-}
-
-.count {
-  padding: 6px 14px;
-  background: var(--celeste, #D2EBF1);
-  color: var(--navy, #112F4E);
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
 }
 
 .limpiar {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 38px;
-  padding: 0 14px;
+  height: 46px;
+  padding: 0 16px;
+  margin-left: auto;
   background: #ffffff;
-  border: 2px solid var(--navy, #112F4E);
-  border-radius: 8px;
-  color: var(--navy, #112F4E);
+  border: 2px solid var(--navy, #112f4e);
+  border-radius: 6px;
+  color: var(--navy, #112f4e);
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -436,45 +171,263 @@
 }
 
 .limpiar:hover {
-  background: var(--navy, #112F4E);
+  background: var(--navy, #112f4e);
   color: #ffffff;
 }
 
 .limpiar:focus-visible {
-  outline: 4px solid var(--cian, #00BDE3);
+  outline: 4px solid var(--cian, #00bde3);
   outline-offset: 2px;
 }
 
-.sin-resultados { padding: 0 40px; }
-
-/* Adaptación para móviles */
-@media (max-width: 700px) {
-  .filters {
-    margin: 16px 16px 12px;
-    padding: 14px;
-  }
-
-  .search-box {
-    flex-basis: 100%;
-    max-width: none;
-  }
-
-  .filters select {
-    flex: 1 1 100%;
-  }
-
-  .filters-end {
-    width: 100%;
-    justify-content: space-between;
-    margin-left: 0;
-  }
+/* ===== Tabla ===== */
+.tabla-contenedor {
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(17, 47, 78, 0.08);
 }
 
-.titulo-seccion {
-  font-family: var(--font-heading);
-  color: var(--nyc-red);
-  font-size: 26px;
-  padding-bottom: 8px;
-  border-bottom: 5px solid var(--nyc-red);
-  margin: 0 0 18px;
+.tabla-historial {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  color: #1b1b1b;
+}
+
+.tabla-historial th,
+.tabla-historial td {
+  padding: 18px 20px;
+  text-align: left;
+  vertical-align: middle;
+  border: 1px solid #e1e8ee;
+}
+
+/* Encabezado azul marino */
+.tabla-historial thead th {
+  background: var(--navy, #112f4e);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 18px;
+  border-color: #28496b;
+  white-space: nowrap;
+}
+
+/* Sin borde exterior para que se vea limpia dentro de la tarjeta */
+.tabla-historial tr > *:first-child { border-left: none; }
+.tabla-historial tr > *:last-child { border-right: none; }
+.tabla-historial tbody tr:last-child td { border-bottom: none; }
+
+.tabla-historial tbody tr:hover,
+.tabla-historial tbody tr.seleccionada {
+  background: #e8f2f8;
+}
+
+.folio {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Texto principal + texto secundario */
+.principal {
+  display: block;
+  font-weight: 600;
+}
+
+.secundario {
+  display: block;
+  margin-top: 2px;
+  color: #5b6773;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.tabla-historial .monto {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tabla-historial th.acciones {
+  text-align: center;
+}
+
+.acciones-fila {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Badge de estado */
+.estado {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.estado.vigente {
+  background: #d2ebf1;
+  color: #0f2c4b;
+}
+
+.estado.vencido {
+  background: #fde2e1;
+  color: #a1251c;
+}
+
+.estado.en-convenio {
+  background: #fdf1d2;
+  color: #7a5200;
+}
+
+/* ===== Botones de cada fila ===== */
+.hu06-boton {
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.hu06-boton-carrito {
+  background-color: var(--navy, #112f4e);
+  color: #ffffff;
+  border: 2px solid var(--navy, #112f4e);
+}
+
+.hu06-boton-carrito:hover {
+  background-color: #1a4480;
+  border-color: #1a4480;
+}
+
+.hu06-boton-detalle {
+  background-color: #ffffff;
+  color: var(--navy, #112f4e);
+  border: 2px solid var(--navy, #112f4e);
+}
+
+.hu06-boton-detalle:hover {
+  background-color: #f4f7fa;
+}
+
+.hu06-boton:disabled,
+.hu06-boton:disabled:hover {
+  background-color: #c9c9c9;
+  border-color: #c9c9c9;
+  color: #565c65;
+  cursor: not-allowed;
+}
+
+.hu06-boton:focus-visible {
+  outline: 4px solid var(--cian, #00bde3);
+  outline-offset: 2px;
+}
+
+/* Reemplaza al botón cuando la deuda ya está en el carrito */
+.hu06-agregado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 4px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--success-color, #15803d);
+}
+
+/* ===== HU-06: detalle desplegado bajo la fila ===== */
+.tabla-historial tbody tr.fila-detalle,
+.tabla-historial tbody tr.fila-detalle:hover {
+  background: #f3f8fb;
+}
+
+.fila-detalle td {
+  border-left: 4px solid var(--nyc-red, #d9381e) !important;
+}
+
+.hu06-detalle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.hu06-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hu06-campo span {
+  font-size: 13px;
+  color: #5c6a79;
+}
+
+.hu06-campo strong {
+  color: var(--navy, #112f4e);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Vacíos ===== */
+.vacio {
+  padding: 32px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #b5bec7;
+  border-radius: 6px;
+  color: var(--navy, #112f4e);
+}
+
+.sin-resultados {
+  padding: 8px 4px;
+  color: #1b1b1b;
+}
+
+/* ===== Móviles ===== */
+@media (max-width: 700px) {
+  .pagina {
+    padding: 16px;
+  }
+
+  .cabecera-card {
+    padding: 18px 16px;
+  }
+
+  .titulo-seccion {
+    font-size: 24px;
+  }
+
+  .search-box,
+  .filters select,
+  .limpiar {
+    flex: 1 1 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .tabla-historial {
+    font-size: 15px;
+  }
+
+  .tabla-historial th,
+  .tabla-historial td {
+    padding: 12px;
+  }
+
+  .acciones-fila {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hu06-detalle-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }

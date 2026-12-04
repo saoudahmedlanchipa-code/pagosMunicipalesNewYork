@@ -1,0 +1,75 @@
+/* Vista Admin: Tarifas. Los estilos comunes están en shared/styles/admin.css */
+
+.tarjeta--editando {
+  border-left: 4px solid var(--accent-blue);
+}
+
+.form-concepto {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--text-gray);
+  font-size: 13px;
+}
+
+/* ---------- Vista previa del cálculo ---------- */
+.vista-previa {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  align-self: start;
+}
+
+.precio {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.precio:last-of-type {
+  border-bottom: none;
+}
+
+.precio__etiqueta {
+  font-size: 13px;
+  color: var(--text-gray);
+}
+
+.precio__valor {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--primary-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.precio--vencido .precio__valor {
+  color: var(--nyc-red);
+}
+
+.precio__detalle {
+  font-size: 13px;
+  color: var(--text-gray);
+}
+
+/* ---------- Catálogo ---------- */
+.fila--inactiva td {
+  color: var(--text-gray);
+  background: var(--surface-neutral);
+}
+
+.fila--editando td {
+  background: var(--bg-item);
+}
+
+@media (max-width: 860px) {
+  .form-concepto {
+    grid-template-columns: 1fr;
+  }
+}

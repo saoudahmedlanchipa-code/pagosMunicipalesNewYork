@@ -1,70 +1,87 @@
 <app-navbar></app-navbar>
 
-<div class="header-container">
+<main class="pagina">
+
   <!-- Migas de pan (Breadcrumb) -->
-  <nav class="breadcrumb">
-    <a (click)="irAMenu()" class="breadcrumb-link" style="cursor: pointer;">Menú</a> 
-    <span class="separator">›</span> 
+  <nav class="breadcrumb no-print">
+    <a (click)="irAMenu()" class="breadcrumb-link" style="cursor: pointer;">Menú</a>
+    <span class="separator">›</span>
     <span class="current-page">
       <ng-container [ngSwitch]="pasoActual">
-        <span *ngSwitchCase="'carrito'">Carrito de Compra</span>
-        <span *ngSwitchCase="'pago'">Pasarela de Pago</span>
-        <span *ngSwitchCase="'comprobante'">Comprobante de Pago</span>
+        <span *ngSwitchCase="'carrito'">Carrito de compra</span>
+        <span *ngSwitchCase="'pago'">Pasarela de pago</span>
+        <span *ngSwitchCase="'comprobante'">Comprobante de pago</span>
       </ng-container>
     </span>
   </nav>
 
-  <!-- Título principal -->
-  <h1 class="page-title">
-    <span *ngIf="pasoActual === 'carrito'">Carrito de Compra</span>
-    <span *ngIf="pasoActual === 'pago'">Realizar Pago</span>
-    <span *ngIf="pasoActual === 'comprobante'">Comprobante de Pago</span>
-  </h1>
-</div>
+  <!-- TARJETA DE CABECERA: título + acción -->
+  <section class="cabecera-card no-print">
+    <div class="cabecera-fila">
+      <div class="cabecera-titulo">
+        <h2 class="titulo-seccion">
+          <span *ngIf="pasoActual === 'carrito'">Carrito de Compra</span>
+          <span *ngIf="pasoActual === 'pago'">Realizar Pago</span>
+          <span *ngIf="pasoActual === 'comprobante'">Comprobante de Pago</span>
+        </h2>
+        <p class="subtitulo" *ngIf="pasoActual === 'carrito'">
+          Revisa las deudas seleccionadas antes de proceder al pago.
+        </p>
+      </div>
 
-<!-- Franja roja superior decorativa -->
-<div class="red-bar"></div>
-
-<!-- ======================================================== -->
-<!-- CONTENIDO PRINCIPAL: DEUDAS Y PAGOS PRIMERO -->
-<!-- ======================================================== -->
-<div class="contenedor-principal">
+      <button *ngIf="pasoActual === 'carrito'" type="button" class="btn-volver" (click)="irADeudas()">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver a mis deudas
+      </button>
+    </div>
+  </section>
 
   <!-- PASO 1: VISTA DEL CARRITO -->
   <div *ngIf="pasoActual === 'carrito'">
-    <div class="texto-justificado">
-      <p>A continuación se detallan los conceptos y deudas seleccionadas para su pago. Por favor revise el detalle antes de proceder al pago.</p>
-    </div>
 
-    <div *ngIf="productosCarrito.length === 0" class="mensaje-vacio">
+    <div *ngIf="productosCarrito.length === 0" class="vacio">
       <p>El carrito está vacío.</p>
+      <button type="button" class="btn-ir" (click)="irADeudas()">Ir a mis deudas</button>
     </div>
 
-    <div *ngIf="productosCarrito.length > 0">
-      <table class="tabla-carrito">
-        <thead>
-          <tr>
-            <th>Nombre</th>
-            <th>Precio</th>
-            <th>Estado</th>
-            <th>Concepto</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let item of productosCarrito">
-            <td>{{ item.nombre }}</td>
-            <td>${{ item.precio || item.monto || item.valor }}</td>
-            <td>{{ etiquetaEstado[item.estado] || item.estado }}</td>
-            <td>{{ item.nameC }}</td>
-          </tr>
-        </tbody>
-      </table>
+    <ng-container *ngIf="productosCarrito.length > 0">
+      <div class="tabla-contenedor">
+        <table class="tabla-historial" aria-label="Deudas en el carrito">
+          <thead>
+            <tr>
+              <th>N.º de deuda</th>
+              <th>Concepto</th>
+              <th>Vencimiento</th>
+              <th>Estado</th>
+              <th class="monto">Monto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of productosCarrito">
+              <td class="folio">#{{ item.id }}</td>
+              <td>
+                <span class="principal">{{ item.nameC }}</span>
+                <span class="secundario">{{ item.nombre }}</span>
+              </td>
+              <td>{{ item.fechaVencimiento | date:'dd/MM/yyyy' }}</td>
+              <td>
+                <span class="estado" [ngClass]="claseEstado(item.estado)">
+                  {{ etiquetaEstado[item.estado] || item.estado }}
+                </span>
+              </td>
+              <td class="monto">${{ (item.precio || item.monto || item.valor) | number:'1.0-2' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div class="resumen-pago">
-        <h3>Total a Pagar: <strong>${{ totalPagar }}</strong></h3>
-        <button class="btn-accion" (click)="irAPagar()">Ir A Pagar</button>
+        <p class="resumen-total">
+          Total a pagar
+          <strong>${{ totalPagar | number:'1.0-2' }}</strong>
+        </p>
+        <button type="button" class="btn-accion" (click)="irAPagar()">Ir a pagar</button>
       </div>
-    </div>
+    </ng-container>
   </div>
 
   <!-- PASO 2: REALIZAR PAGO (HU-13) -->
@@ -133,7 +150,7 @@
     </div>
   </div>
 
-</div>
+</main>
 
 
 <app-footer></app-footer>

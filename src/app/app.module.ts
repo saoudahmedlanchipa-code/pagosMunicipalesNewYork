@@ -55,6 +55,10 @@ import { AdminInicioComponent } from './components/admin-inicio/admin-inicio.com
 import { HistorialDeudasComponent } from './components/historial-deudas/historial-deudas.component';
 
 import { CodigoDescuentoComponent } from './components/codigo-descuento/codigo-descuento.component';
+import { CobranzaComponent } from './components/cobranza/cobranza.component';
+
+import { MontoPipe } from './shared/pipes/monto.pipe';
+ 
 
 @NgModule({
 
@@ -75,6 +79,10 @@ import { CodigoDescuentoComponent } from './components/codigo-descuento/codigo-d
     TarifasComponent,
 
     ConveniosComponent,
+
+    CobranzaComponent,
+
+    MontoPipe,
 
     EstadoCuentaComponent,
 
