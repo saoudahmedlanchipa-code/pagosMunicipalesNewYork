@@ -9,6 +9,7 @@ import { Deuda, EstadoPago, MetodoPago, Pago } from '../../shared/models';
 import { MontoPipe } from '../../shared/pipes/monto.pipe';
 import { hoyTexto, sumarMeses } from '../../shared/utils/fechas';
 import { EstadoCuentaComponent } from './estado-cuenta.component';
+import { NotificacionComponent } from '../notificacion/notificacion.component';
 
 /**
  * Estado de cuenta del Administrador.
@@ -38,7 +39,7 @@ describe('EstadoCuentaComponent', () => {
   beforeEach(async () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
-      declarations: [EstadoCuentaComponent, MontoPipe],
+      declarations: [EstadoCuentaComponent, MontoPipe, NotificacionComponent],
       imports: [FormsModule, RouterTestingModule.withRoutes([])]
     }).compileComponents();
   });
@@ -135,6 +136,6 @@ describe('EstadoCuentaComponent', () => {
 
     expect(component.cuenta).toBeNull();
     expect(component.usuarioNoEncontrado).toBe('no-existe');
-    expect(fixture.nativeElement.querySelector('.alerta-error')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-notificacion .notificacion--error')).not.toBeNull();
   });
 });

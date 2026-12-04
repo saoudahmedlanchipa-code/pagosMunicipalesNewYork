@@ -38,12 +38,8 @@
                 (click)="generarParaTodos()">
             Generar para todos
         </button>
-        <p class="mensaje-error" *ngIf="mensajeError !== ''">
-        {{ mensajeError }}
-        </p>
+        <app-notificacion *ngIf="mensajeError !== ''" tipo="error" [mensaje]="mensajeError"></app-notificacion>
     </div>
 
-    <div class="alerta alerta-exito" *ngIf="codigoGenerado !== ''">
-        {{ codigoGenerado }}
-    </div>
+    <app-notificacion *ngIf="codigoGenerado !== ''" tipo="exito" [mensaje]="codigoGenerado"></app-notificacion>
 </section>

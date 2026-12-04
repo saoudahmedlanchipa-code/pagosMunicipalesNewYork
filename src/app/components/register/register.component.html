@@ -107,9 +107,7 @@
 
       <button type="submit" class="btn-submit">Registrarse</button>
 
-      <p *ngIf="mostrarMensaje" role="alert" class="mensaje" [class.exito]="esExito" [class.error]="!esExito">
-        {{ mensaje }}
-      </p>
+      <app-notificacion *ngIf="mostrarMensaje" [tipo]="esExito ? 'exito' : 'error'" [mensaje]="mensaje"></app-notificacion>
     </form>
   </div>
 

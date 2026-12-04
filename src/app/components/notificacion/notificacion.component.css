@@ -1,0 +1,56 @@
+/* HU-06 Notificaciones: los colores salen de los tokens --notif-* de styles.css */
+
+:host {
+  display: block;
+  margin: 12px 0;
+}
+
+.notificacion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.notificacion--exito {
+  background-color: var(--notif-exito-fondo);
+  border-color: var(--notif-exito-borde);
+  color: var(--notif-exito-texto);
+}
+
+.notificacion--error {
+  background-color: var(--notif-error-fondo);
+  border-color: var(--notif-error-borde);
+  color: var(--notif-error-texto);
+}
+
+/* Se repite la letra aquí para que los estilos globales de cada vista
+   (por ejemplo los "p" del login) no cambien el tamaño ni el color */
+.notificacion__texto {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: inherit;
+  text-align: left;
+}
+
+.notificacion__cerrar {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.notificacion__cerrar:hover {
+  opacity: 1;
+}

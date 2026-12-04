@@ -84,8 +84,8 @@
 
     <p class="nota" *ngIf="editandoCuentaPropia">Estás editando tu propia cuenta: los cambios también se aplican a tu sesión.</p>
 
-    <div class="alerta alerta-error" *ngIf="mensajeError" role="alert">{{ mensajeError }}</div>
-    <div class="alerta alerta-exito" *ngIf="mensajeExito" role="status">{{ mensajeExito }}</div>
+    <app-notificacion *ngIf="mensajeError" tipo="error" [mensaje]="mensajeError"></app-notificacion>
+    <app-notificacion *ngIf="mensajeExito" tipo="exito" [mensaje]="mensajeExito"></app-notificacion>
 
     <div class="acciones">
       <button type="button" class="btn-secundario" *ngIf="idEditando" (click)="descartar()">Cancelar edición</button>
@@ -109,8 +109,8 @@
       </div>
     </div>
 
-    <div class="alerta alerta-error" *ngIf="errorTabla" role="alert">{{ errorTabla }}</div>
-    <div class="alerta alerta-exito" *ngIf="mensajeTabla" role="status">{{ mensajeTabla }}</div>
+    <app-notificacion *ngIf="errorTabla" tipo="error" [mensaje]="errorTabla"></app-notificacion>
+    <app-notificacion *ngIf="mensajeTabla" tipo="exito" [mensaje]="mensajeTabla"></app-notificacion>
 
     <p class="vacio" *ngIf="cuentasFiltradas.length === 0">Ninguna cuenta coincide con la búsqueda.</p>
 

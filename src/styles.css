@@ -26,6 +26,14 @@
   --error-border: #fecaca;
   --warning-color: #92400e;
   --warning-bg: #fef3c7;
+
+  /* HU-06 Notificaciones (componente <app-notificacion>) */
+  --notif-exito-texto: #205c2a;
+  --notif-exito-borde: #2e8540;
+  --notif-exito-fondo: #e7f4e4;
+  --notif-error-texto: #8a1f1a;
+  --notif-error-borde: #d83933;
+  --notif-error-fondo: #fbe1e0;
 }
 
 * {

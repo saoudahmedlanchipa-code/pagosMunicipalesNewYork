@@ -46,12 +46,15 @@ describe('DeudasComponent', () => {
   it('should filter by concept type', () => {
     component.conceptoSeleccionado = 'MULTA_TRANSITO';
     expect(component.totalResultados).toBe(2);
-    expect(component.grupos.length).toBe(1);
+    expect(component.resultados.every(d => d.tipo === 'MULTA_TRANSITO')).toBeTrue();
   });
  
   it('should filter by estado', () => {
+    // El estado depende de la fecha de hoy, así que se revisa el filtro y no un número fijo
     component.estadoSeleccionado = EstadoPago.VIGENTE;
-    expect(component.totalResultados).toBe(2);
+    const vigentes = component.deudas.filter(d => d.estado === EstadoPago.VIGENTE).length;
+    expect(component.totalResultados).toBe(vigentes);
+    expect(component.resultados.every(d => d.estado === EstadoPago.VIGENTE)).toBeTrue();
   });
  
   it('should toggle the detail of a debt', () => {

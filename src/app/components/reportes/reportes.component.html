@@ -16,7 +16,7 @@
         </select></div>
       <button type="button" class="btn-secundario" (click)="limpiar()">Limpiar filtros</button>
     </div>
-    <p *ngIf="rangoInvalido" role="alert">La fecha final debe ser igual o posterior a la fecha inicial.</p>
+    <app-notificacion *ngIf="rangoInvalido" tipo="error" mensaje="La fecha final debe ser igual o posterior a la fecha inicial."></app-notificacion>
   </section>
 
   <ng-container *ngIf="!rangoInvalido">
