@@ -43,6 +43,16 @@ export class AdminInicioComponent {
     },
 
     {
+      
+      titulo: 'Códigos de Descuento',
+
+      descripcion: 'Genera códigos de descuento para ciudadanos y valida su uso en el portal de pagos.',
+
+      ruta: '/admin/codigo-descuento'
+
+    },
+
+    {
 
       titulo: 'Tarifas y Conceptos',
 

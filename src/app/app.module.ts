@@ -36,7 +36,7 @@ import { LoginComponent } from './components/login/login.component';
 
 import { RegisterComponent } from './components/register/register.component';
 
- 
+
 
 // 1. Importación actualizada de tu nuevo componente
 
@@ -53,7 +53,8 @@ import { AsignarDeudasComponent } from './components/asignar-deudas/asignar-deud
 import { AdminInicioComponent } from './components/admin-inicio/admin-inicio.component';
 
 import { HistorialDeudasComponent } from './components/historial-deudas/historial-deudas.component';
- 
+
+import { CodigoDescuentoComponent } from './components/codigo-descuento/codigo-descuento.component';
 
 @NgModule({
 
@@ -101,7 +102,8 @@ import { HistorialDeudasComponent } from './components/historial-deudas/historia
 
     AdminInicioComponent,
 
-    HistorialDeudasComponent
+    HistorialDeudasComponent,
+      CodigoDescuentoComponent
 
   ],
 

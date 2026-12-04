@@ -40,6 +40,8 @@ import { AdminInicioComponent } from './components/admin-inicio/admin-inicio.com
 
 import { HistorialDeudasComponent } from './components/historial-deudas/historial-deudas.component';
 
+import { CodigoDescuentoComponent } from './components/codigo-descuento/codigo-descuento.component';
+
 const routes: Routes = [
 
   { path: 'admin',
@@ -58,8 +60,9 @@ const routes: Routes = [
 
     { path: 'estado-cuenta', component: EstadoCuentaComponent },
 
-    { path: 'reportes', component: ReportesComponent }
+    { path: 'reportes', component: ReportesComponent },
 
+    { path: 'codigo-descuento', component: CodigoDescuentoComponent }
     ],
 
   canActivate: [authGuard, adminGuard]
