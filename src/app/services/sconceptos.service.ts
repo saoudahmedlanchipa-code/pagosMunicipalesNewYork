@@ -9,9 +9,18 @@ export class SconceptosService {
 
   constructor() { }
 
-  agregarCarro(producto: any){
+  /** Agrega la deuda solo si no está ya en el carrito. Devuelve false si estaba repetida. */
+  agregarCarro(producto: any): boolean {
+    if (this.estaEnCarro(producto)) {
+      return false;
+    }
     this.productosCarrito.push(producto);
-    console.log('se agrgo', producto);
+    return true;
+  }
+
+  /** Indica si la deuda (comparada por id) ya fue agregada al carrito. */
+  estaEnCarro(producto: any): boolean {
+    return this.productosCarrito.some(p => p.id === producto.id);
   }
 
   obtenerCarro(){

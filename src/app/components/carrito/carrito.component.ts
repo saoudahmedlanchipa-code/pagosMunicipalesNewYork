@@ -90,4 +90,13 @@ export class CarritoComponent implements OnInit {
   irAMenu(): void {
     this.router.navigateByUrl('/usuario');
   }
+
+  // Clase CSS del badge de estado: vigente, vencido o en-convenio
+  claseEstado(estado: string): string {
+    return (estado ?? '').toLowerCase().replace('_', '-');
+  }
+
+  irADeudas(): void {
+    this.router.navigateByUrl('/deudas');
+  }
 }

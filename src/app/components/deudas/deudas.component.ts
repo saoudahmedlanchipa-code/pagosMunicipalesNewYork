@@ -18,13 +18,6 @@ interface OpcionFiltro {
   etiqueta: string;
 }
  
-// Grupo de deudas que se muestra bajo un mismo tipo de concepto
-interface GrupoConcepto {
-  valor: string;
-  etiqueta: string;
-  deudas: DeudaListado[];
-}
- 
 @Component({
   selector: 'app-deudas',
   templateUrl: './deudas.component.html',
@@ -84,7 +77,11 @@ export class DeudasComponent implements OnInit, OnDestroy {
   // Funcionalidad existente del carrito
   agregar(producto: any): void {
     this.carritoservi.agregarCarro(producto);
-    
+  }
+
+  // Cada deuda se puede agregar una sola vez
+  estaEnCarrito(deuda: DeudaListado): boolean {
+    return this.carritoservi.estaEnCarro(deuda);
   }
  
   // Funcionalidad barra de búsqueda
@@ -99,24 +96,22 @@ export class DeudasComponent implements OnInit, OnDestroy {
     );
   }
  
-  // Deudas filtradas, agrupadas bajo su tipo de concepto
-  get grupos(): GrupoConcepto[] {
-    const filtradas = this.filtrar();
-    return this.conceptos
-      .map(c => ({
-        valor: c.valor,
-        etiqueta: c.etiqueta,
-        deudas: filtradas.filter(deuda => deuda.tipo === c.valor)
-      }))
-      .filter(grupo => grupo.deudas.length > 0);
+  // Deudas filtradas que se muestran en la tabla
+  get resultados(): DeudaListado[] {
+    return this.filtrar();
   }
- 
+
   get totalResultados(): number {
-    return this.filtrar().length;
+    return this.resultados.length;
   }
- 
-  trackByGrupo(_indice: number, grupo: GrupoConcepto): string {
-    return grupo.valor;
+
+  trackByDeuda(_indice: number, deuda: DeudaListado): number {
+    return deuda.id;
+  }
+
+  // Clase CSS del badge de estado: vigente, vencido o en-convenio
+  claseEstado(estado: EstadoPago): string {
+    return estado.toLowerCase().replace('_', '-');
   }
  
   limpiarFiltros(): void {

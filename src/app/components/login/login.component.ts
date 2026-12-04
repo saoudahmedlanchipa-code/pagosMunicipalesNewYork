@@ -14,8 +14,22 @@ export class LoginComponent {
   contrasena: string = '';
   mensajeError: string = '';
  
+  /** Credenciales de las cuentas simuladas definidas en AuthService */
+  private readonly cuentasPrueba = {
+    ciudadano: { correo: 'ciudadano@nyc.gov', contrasena: '1234' },
+    admin: { correo: 'admin@nyc.gov', contrasena: 'admin1234' }
+  };
+
   constructor(private auth: AuthService, private router: Router) { }
- 
+
+  /** Rellena el formulario con una cuenta de prueba e inicia sesión. */
+  ingresarComo(tipo: 'ciudadano' | 'admin'): void {
+    const cuenta = this.cuentasPrueba[tipo];
+    this.correo = cuenta.correo;
+    this.contrasena = cuenta.contrasena;
+    this.IniciarSecion();
+  }
+
   IniciarSecion(): void {
  
     this.mensajeError = '';

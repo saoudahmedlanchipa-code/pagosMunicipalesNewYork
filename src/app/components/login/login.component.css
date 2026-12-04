@@ -119,3 +119,38 @@
   font-weight: 600;
   text-decoration: none;
 }
+/* Cuentas de prueba */
+.test-accounts {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.test-accounts__title {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.test-accounts__buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-test {
+  flex: 1;
+  padding: 9px 12px;
+  background-color: #ffffff;
+  color: #0d314f;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-test:hover {
+  background-color: #f1f5f9;
+  border-color: #0d314f;
+}

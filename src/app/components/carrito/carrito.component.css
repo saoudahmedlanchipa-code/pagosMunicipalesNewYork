@@ -1,44 +1,16 @@
-/* ==========================================
-   ESTILOS GENERALES Y TABLA
-   ========================================== */
-.contenedor-principal {
-  padding: 20px 40px;
-  min-height: 400px;
-}
-
-.tabla-carrito {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-}
-
-.tabla-carrito th, 
-.tabla-carrito td {
-  border: 1px solid #ccc;
-  padding: 12px;
-  text-align: left;
-}
-
-.tabla-carrito th {
-  background-color: #f5f5f5;
-  font-weight: bold;
-}
-
-.text-end {
-  text-align: right !important;
-}
-
-/* Header y Breadcrumbs */
-.header-container {
-  padding: 20px 40px;
-  background-color: #ffffff;
+/* ===== Página: mismo sistema de diseño que Historial de Deudas Pagadas ===== */
+.pagina {
+  padding: 24px 40px 40px;
+  background-color: var(--fondo-pagina, #e9f3f8);
+  font-family: var(--fuente-texto, "Source Sans 3", Arial, sans-serif);
+  min-height: 60vh;
 }
 
 .breadcrumb {
   font-family: sans-serif;
   font-size: 0.9rem;
   color: #333333;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .breadcrumb-link {
@@ -59,83 +31,313 @@
   color: #1b1b1b;
 }
 
-.page-title {
-  font-family: serif;
-  font-size: 2.5rem;
-  font-weight: 1000;
-  color: #e0033e;
+/* ===== Tarjeta de cabecera (borde rojo superior) ===== */
+.cabecera-card {
+  background: #ffffff;
+  border-top: 6px solid var(--nyc-red, #d9381e);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(17, 47, 78, 0.08);
+  padding: 22px 26px;
+  margin-bottom: 28px;
+}
+
+.cabecera-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.cabecera-titulo {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.titulo-seccion {
+  font-family: var(--font-heading);
+  color: var(--navy, #112f4e);
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.subtitulo {
   margin: 0;
+  color: #4a5a6a;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-/* Franjas decorativas */
-.red-bar {
-  height: 10px;
-  background-color: #e0033e;
+/* Volver a la lista de deudas */
+.btn-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  background-color: #ffffff;
+  color: var(--navy, #112f4e);
+  border: 2px solid var(--navy, #112f4e);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-volver:hover {
+  background-color: var(--navy, #112f4e);
+  color: #ffffff;
+}
+
+/* ===== Tabla del carrito (igual que el historial) ===== */
+.tabla-contenedor {
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(17, 47, 78, 0.08);
+}
+
+.tabla-historial {
   width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  color: #1b1b1b;
 }
 
-.blue-bar {
-  height: 10px;
-  background-color: #5393fa;
-  width: 100%;
+.tabla-historial th,
+.tabla-historial td {
+  padding: 18px 20px;
+  text-align: left;
+  vertical-align: middle;
+  border: 1px solid #e1e8ee;
 }
 
-.texto-justificado {
-  text-align: center;
-  font-family: sans-serif;
-  font-weight: 500;
-  line-height: 2;
-  margin-bottom: 20px;
+.tabla-historial thead th {
+  background: var(--navy, #112f4e);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 18px;
+  border-color: #28496b;
+  white-space: nowrap;
 }
 
-.mensaje-vacio {
-  text-align: center;
-  padding: 30px;
-  color: #666;
-  font-size: 1.1rem;
+.tabla-historial tr > *:first-child { border-left: none; }
+.tabla-historial tr > *:last-child { border-right: none; }
+.tabla-historial tbody tr:last-child td { border-bottom: none; }
+
+.tabla-historial tbody tr:nth-child(even) {
+  background: #f3f8fb;
 }
 
-/* ==========================================
-   RESUMEN Y BOTONES DE ACCIÓN
-   ========================================== */
+.tabla-historial tbody tr:hover {
+  background: #e8f2f8;
+}
+
+.folio {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.principal {
+  display: block;
+  font-weight: 600;
+}
+
+.secundario {
+  display: block;
+  margin-top: 2px;
+  color: #5b6773;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.tabla-historial .monto {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Badge de estado */
+.estado {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #eef2f5;
+  color: #333333;
+}
+
+.estado.vigente {
+  background: #d2ebf1;
+  color: #0f2c4b;
+}
+
+.estado.vencido {
+  background: #fde2e1;
+  color: #a1251c;
+}
+
+.estado.en-convenio {
+  background: #fdf1d2;
+  color: #7a5200;
+}
+
+/* ===== Resumen: total + Ir a pagar ===== */
 .resumen-pago {
   margin-top: 20px;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  background-color: #f9f9f9;
-  padding: 15px 20px;
-  border-radius: 6px;
-  border: 1px solid #eee;
+  gap: 16px 28px;
+  background: #ffffff;
+  padding: 18px 22px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(17, 47, 78, 0.08);
 }
 
-.btn-accion {
-  background-color: #e0033e;
-  color: white;
-  border: none;
-  padding: 10px 24px;
-  font-size: 1rem;
+.resumen-total {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 17px;
+  color: #4a5a6a;
+}
+
+.resumen-total strong {
+  font-size: 26px;
+  color: var(--navy, #112f4e);
+}
+
+/* ===== Vacío ===== */
+.vacio {
+  padding: 32px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #b5bec7;
+  border-radius: 6px;
+  color: var(--navy, #112f4e);
+}
+
+.btn-ir {
+  margin-top: 12px;
+  height: 42px;
+  padding: 0 22px;
+  background: var(--navy, #112f4e);
+  border: 2px solid var(--navy, #112f4e);
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-ir:hover {
+  background: #ffffff;
+  color: var(--navy, #112f4e);
+}
+
+/* ===== Tabla del comprobante ===== */
+.tabla-carrito {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.tabla-carrito th,
+.tabla-carrito td {
+  border: 1px solid #e1e8ee;
+  padding: 12px;
+  text-align: left;
+}
+
+.tabla-carrito th {
+  background-color: var(--navy, #112f4e);
+  color: #ffffff;
   font-weight: bold;
-  border-radius: 4px;
+}
+
+.text-end {
+  text-align: right !important;
+}
+
+/* ===== Botones de acción ===== */
+.btn-accion {
+  height: 46px;
+  background-color: var(--navy, #112f4e);
+  color: #ffffff;
+  border: 2px solid var(--navy, #112f4e);
+  padding: 0 28px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 6px;
   cursor: pointer;
 }
 
 .btn-accion:hover {
-  background-color: #b80232;
+  background-color: #1a4480;
+  border-color: #1a4480;
 }
 
 .btn-secundario {
-  background-color: #6c757d;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  font-size: 1rem;
-  border-radius: 4px;
+  height: 46px;
+  background-color: #ffffff;
+  color: var(--navy, #112f4e);
+  border: 2px solid var(--navy, #112f4e);
+  padding: 0 20px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 6px;
   cursor: pointer;
 }
 
 .btn-secundario:hover {
-  background-color: #5a6268;
+  background-color: #f4f7fa;
+}
+
+.btn-accion:focus-visible,
+.btn-secundario:focus-visible,
+.btn-volver:focus-visible,
+.btn-ir:focus-visible {
+  outline: 4px solid var(--cian, #00bde3);
+  outline-offset: 2px;
+}
+
+/* ===== Móviles ===== */
+@media (max-width: 700px) {
+  .pagina {
+    padding: 16px;
+  }
+
+  .cabecera-card {
+    padding: 18px 16px;
+  }
+
+  .titulo-seccion {
+    font-size: 24px;
+  }
+
+  .tabla-historial {
+    font-size: 15px;
+  }
+
+  .tabla-historial th,
+  .tabla-historial td {
+    padding: 12px;
+  }
+
+  .resumen-pago {
+    justify-content: space-between;
+  }
 }
 
 /* ==========================================
@@ -276,15 +478,15 @@
    ========================================== */
 @media print {
   app-navbar,
-  .header-container,
-  .red-bar,
+  .breadcrumb,
+  .cabecera-card,
   .blue-bar,
   .banner-inferior,
   .no-print {
     display: none !important;
   }
 
-  .contenedor-principal {
+  .pagina {
     padding: 0 !important;
   }
 
