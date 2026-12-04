@@ -69,7 +69,8 @@
           <tbody>
             <tr *ngFor="let f of filas; trackBy: porId">
               <td>
-                {{ f.ciudadano }}
+                <a class="enlace-nombre" routerLink="/admin/estado-cuenta" [queryParams]="{ usuario: f.deuda.usuarioId }"
+                   title="Ver estado de cuenta">{{ f.ciudadano }}</a>
                 <span class="secundario">{{ f.correo }}</span>
               </td>
               <td>
@@ -128,6 +129,9 @@
             {{ m.cantidad }} {{ m.cantidad === 1 ? 'deuda vencida' : 'deudas vencidas' }} ·
             hasta {{ m.mayorAtraso }} días de atraso
           </span>
+          <a class="btn-enlace" routerLink="/admin/estado-cuenta" [queryParams]="{ usuario: m.usuarioId }">
+            Ver estado de cuenta →
+          </a>
           <a class="btn-enlace" routerLink="/admin/convenios" [queryParams]="{ usuario: m.usuarioId }">
             Gestionar en Convenios →
           </a>

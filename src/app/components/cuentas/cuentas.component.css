@@ -1,0 +1,41 @@
+/* Vista Admin: Cuentas. Los estilos comunes están en shared/styles/admin.css */
+
+.tarjeta--editando {
+  border-left: 4px solid var(--accent-blue);
+}
+
+.campos-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--text-gray);
+}
+
+/* La validación es propia (no de Angular), así que el borde rojo se marca con esta clase */
+.campo .invalido {
+  border-color: var(--nyc-red);
+}
+
+/* Contraseña con botón Mostrar / Ocultar */
+.clave {
+  display: flex;
+  gap: 8px;
+}
+
+.clave .btn-secundario {
+  padding: 8px 14px;
+}
+
+.fila--editando td {
+  background: var(--bg-item);
+}
+
+@media (max-width: 860px) {
+  .campos-2 {
+    grid-template-columns: 1fr;
+  }
+}

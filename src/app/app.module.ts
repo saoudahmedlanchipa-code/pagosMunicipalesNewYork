@@ -57,6 +57,8 @@ import { HistorialDeudasComponent } from './components/historial-deudas/historia
 import { CodigoDescuentoComponent } from './components/codigo-descuento/codigo-descuento.component';
 import { CobranzaComponent } from './components/cobranza/cobranza.component';
 
+import { CuentasComponent } from './components/cuentas/cuentas.component';
+
 import { MontoPipe } from './shared/pipes/monto.pipe';
  
 
@@ -81,6 +83,8 @@ import { MontoPipe } from './shared/pipes/monto.pipe';
     ConveniosComponent,
 
     CobranzaComponent,
+
+    CuentasComponent,
 
     MontoPipe,
 
