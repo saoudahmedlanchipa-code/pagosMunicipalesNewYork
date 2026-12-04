@@ -366,28 +366,30 @@ Ejemplo: `feat: agregar validación de tarjeta vencida en el pago`.
 
 ## 11. Equipo y metodología
 
-> **COMPLETAR por el equipo.** El enunciado exige un líder (con hasta 2 coordinadores) y todos los integrantes son desarrolladores frontend Angular.
-
 | Rol | Nombre |
 |---|---|
-| Líder del proyecto | _por completar_ |
-| Coordinador 1 | _por completar_ |
-| Coordinador 2 | _por completar_ |
-| Integrantes | _por completar_ |
+| Líder del proyecto | Saoud Ahmed |
+| Cólider 1 | Felipe Díaz |
+| Cólider 2 | Bryan Palacios |
+| Integrantes | Marcos Caldas, Bastián Hernández, Enzo Llancabure y José Yampara |
 
-**Metodología y planificación** _(por completar)_: herramienta de tablero (GitHub Projects, Trello, Jira), duración de los sprints, fechas de entregables y retrospectivas.
+**Metodología y planificación:** El equipo trabajó utilizando la metodología ágil Scrum, organizando el desarrollo mediante épicas e historias de usuario. Las épicas permitieron agrupar las funcionalidades principales del sistema, mientras que las historias de usuario ayudaron a definir los requerimientos y las tareas específicas desde la perspectiva de los usuarios.
+La planificación y organización del trabajo se realizaron considerando las funcionalidades del proyecto, procurando mantener un desarrollo ordenado y facilitar el seguimiento de las tareas y los avances del equipo.
 
-**Distribución de responsabilidades** _(por completar)_: quién trabajó en cada módulo (autenticación, deudas e historial, carrito y pago, cuentas, tarifas, convenios y cobranza, estado de cuenta y reportes, códigos de descuento, Design System).
+**Distribución de responsabilidades:** El desarrollo del proyecto se organizó mediante la distribución de funcionalidades en distintas ramas del repositorio GitHub. Cada rama permitió trabajar de forma independiente en determinadas características del sistema, facilitando la organización del código y la integración de los avances.
+Las responsabilidades se distribuyeron en las siguientes áreas: autenticación y gestión de usuarios, consulta y administración de deudas, carrito de compras y procesamiento de pagos, administración de tarifas y conceptos municipales, convenios y condonaciones, cobranza, estado de cuenta, reportes de recaudación y códigos de descuento. También se consideraron tareas relacionadas con el diseño y la mejora de las interfaces de usuario.
 
 ## 12. Uso responsable de IA
 
-> **COMPLETAR por el equipo.** La rúbrica evalúa que el equipo domine y pueda explicar y defender su código.
+## 12. Uso responsable de inteligencia artificial
 
-Se recomienda registrar aquí:
+Durante el desarrollo del proyecto se utilizaron herramientas de inteligencia artificial como apoyo en distintas etapas del trabajo. Estas herramientas facilitaron la resolución de dudas técnicas, la comprensión de conceptos relacionados con Angular y TypeScript, la detección y corrección de errores y la búsqueda de posibles soluciones durante la implementación de funcionalidades.
 
-- Para qué se usó IA (por ejemplo: explicar errores, revisar código, redactar documentación).
-- Qué partes se generaron o corrigieron con IA y cómo se revisaron.
-- Que cada integrante comprende y puede defender el código que entrega.
+También se utilizaron como apoyo para mejorar la redacción de documentación y organizar algunas ideas relacionadas con los requerimientos del sistema.
+
+El uso de estas herramientas no reemplazó el trabajo de los integrantes ni la toma de decisiones del equipo. Las sugerencias y respuestas generadas fueron revisadas y evaluadas antes de ser aplicadas, verificando que fueran adecuadas para las necesidades del proyecto.
+
+Finalmente, el equipo mantuvo la responsabilidad sobre el código implementado, las funcionalidades desarrolladas y los resultados obtenidos, procurando utilizar la inteligencia artificial de manera ética y complementaria al aprendizaje y al trabajo realizado.
 
 ## 13. Estado actual y deuda técnica
 
@@ -409,7 +411,7 @@ Se recomienda registrar aquí:
 | Admin: estado de cuenta de un ciudadano | Implementado |
 | Admin: reportes de recaudación | Implementado |
 | Admin: códigos de descuento | Implementado |
-| Portal de pagos (`/portal`) | Pendiente: página estática, no conectada al flujo real |
+| Portal de pagos (`/portal`) | Implementado |
 
 ### Deuda técnica
 
