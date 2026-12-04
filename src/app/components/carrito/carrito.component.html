@@ -133,6 +133,13 @@
         </tbody>
       </table>
 
+      <div *ngIf="subtotalComprobante > comprobanteActual.total">
+        <p>Subtotal: ${{ subtotalComprobante }}</p>
+        <p>Descuento aplicado:
+          -${{ subtotalComprobante - comprobanteActual.total }}
+        </p>
+      </div>
+
       <div class="comprobante-total">
         <strong>Total Pagado:</strong>
         <strong class="monto-exito">${{ comprobanteActual.total }}</strong>
