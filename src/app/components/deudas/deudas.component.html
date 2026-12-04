@@ -1,135 +1,142 @@
 <app-navbar></app-navbar>
 
-<!-- Encabezado existente -->
-<div class="header-container">
+<main class="pagina">
+
   <nav class="breadcrumb">
-    <a (click)="irAMenu()" class="breadcrumb-link"
-       style="cursor: pointer;">Menú</a>
+    <a (click)="irAMenu()" class="breadcrumb-link" style="cursor: pointer;">Menú</a>
     <span class="separator">›</span>
-    <span class="current-page">Sección de Deudas</span>
+    <span class="current-page">Mis deudas</span>
   </nav>
 
-  <h2 class="titulo-seccion">Sección de Deudas</h2>
-</div>
-
-
-
-<div class="texto-justificado">
-  <p>
-    Consulta tus deudas municipales, revisa sus montos y estados,
-    y selecciona las que deseas pagar. También puedes visualizar
-    el detalle de cada deuda antes de agregarla al carrito.
-  </p>
-</div>
-
-<!-- BARRA DE BÚSQUEDA Y FILTROS -->
-<div class="filters">
-  <div class="search-box">
-    <i class="bi bi-search search-icon" aria-hidden="true"></i>
-    <input class="search" type="search" name="buscar" [(ngModel)]="textoBusqueda"
-           placeholder="Buscar por nombre o concepto..." aria-label="Buscar deudas" />
-  </div>
-
-  <select name="concepto" [(ngModel)]="conceptoSeleccionado" aria-label="Tipo de concepto">
-    <option value="">Todos los conceptos</option>
-    <option *ngFor="let c of conceptos" [value]="c.valor">{{ c.etiqueta }}</option>
-  </select>
-
-  <select name="estado" [(ngModel)]="estadoSeleccionado" aria-label="Estado">
-    <option value="">Todos los estados</option>
-    <option *ngFor="let e of estados" [value]="e.valor">{{ e.etiqueta }}</option>
-  </select>
-
-  <div class="filters-end">
-    <span class="count" aria-live="polite">
-      {{ totalResultados }} {{ totalResultados === 1 ? 'resultado' : 'resultados' }}
-    </span>
-    <button type="button" class="limpiar" (click)="limpiarFiltros()">
-      <i class="bi bi-x-circle" aria-hidden="true"></i> Limpiar filtros
-    </button>
-  </div>
-</div>
-
-<!-- DEUDAS AGRUPADAS POR TIPO DE CONCEPTO -->
-<div class="productos-container" *ngFor="let g of grupos; trackBy: trackByGrupo">
-  <h3 class="grupo-titulo">{{ g.etiqueta }}</h3>
-
-  <div class="deuda-card" *ngFor="let p of g.deudas">
-
-    <h3 class="deuda-titulo">{{ p.nombre }}</h3>
-    <p class="deuda-texto">Precio: ${{ p.precio }}</p>
-    <p class="deuda-texto">Estado: {{ etiquetaEstado[p.estado] }}</p>
-    <p class="deuda-texto">Vence: {{ p.fechaVencimiento | date:'dd/MM/yyyy' }}</p>
-
-    <div class="hu06-acciones">
-      <button type="button"
-              class="hu06-boton hu06-boton-carrito"
-              [disabled]="p.estado === enConvenio"
-              [title]="p.estado === enConvenio ? 'Esta deuda se paga a través de las cuotas de su convenio' : ''"
-              (click)="agregar(p)">
-        {{ p.estado === enConvenio ? 'Se paga en cuotas' : 'Agregar al carrito' }}
-      </button>
-
-      <button type="button"
-              class="hu06-boton hu06-boton-detalle"
-              (click)="alternarDetalle(p)"
-              [attr.aria-expanded]="deudaSeleccionada === p">
-        {{ deudaSeleccionada === p ? 'Ocultar detalle' : 'Ver detalle' }}
-      </button>
+  <!-- TARJETA DE CABECERA: título + búsqueda y filtros -->
+  <section class="cabecera-card">
+    <div class="cabecera-fila">
+      <div class="cabecera-titulo">
+        <h2 class="titulo-seccion">Mis Deudas</h2>
+        <p class="subtitulo">
+          Consulta tus deudas municipales, revisa sus montos y estados, y agrega al carrito las que deseas pagar.
+        </p>
+      </div>
+      <span class="count" aria-live="polite">
+        {{ totalResultados }} {{ totalResultados === 1 ? 'resultado' : 'resultados' }}
+      </span>
     </div>
 
-    <!-- HU-06: Detalle de la deuda -->
-    <section *ngIf="deudaSeleccionada === p"
-             class="hu06-detalle">
-
-      <div class="hu06-detalle-header">
-        <h4>Detalle de la deuda</h4>
-        <span class="hu06-estado">{{ etiquetaEstado[p.estado] }}</span>
+    <div class="filters">
+      <div class="search-box">
+        <i class="bi bi-search search-icon" aria-hidden="true"></i>
+        <input class="search" type="search" name="buscar" [(ngModel)]="textoBusqueda"
+               placeholder="Buscar por nombre o concepto..." aria-label="Buscar deudas" />
       </div>
 
-      <div class="hu06-detalle-grid">
-        <div class="hu06-campo">
-          <span>Identificador</span>
-          <strong>{{ p.id }}</strong>
-        </div>
+      <select name="concepto" [(ngModel)]="conceptoSeleccionado" aria-label="Tipo de concepto">
+        <option value="">Todos los conceptos</option>
+        <option *ngFor="let c of conceptos" [value]="c.valor">{{ c.etiqueta }}</option>
+      </select>
 
-        <div class="hu06-campo">
-          <span>Nombre</span>
-          <strong>{{ p.nombre }}</strong>
-        </div>
+      <select name="estado" [(ngModel)]="estadoSeleccionado" aria-label="Estado">
+        <option value="">Todos los estados</option>
+        <option *ngFor="let e of estados" [value]="e.valor">{{ e.etiqueta }}</option>
+      </select>
 
-        <div class="hu06-campo">
-          <span>Concepto</span>
-          <strong>{{ p.nameC }}</strong>
-        </div>
+      <button type="button" class="limpiar" (click)="limpiarFiltros()">
+        <i class="bi bi-x-circle" aria-hidden="true"></i> Limpiar filtros
+      </button>
+    </div>
+  </section>
 
-        <div class="hu06-campo">
-          <span>Monto</span>
-          <strong>${{ p.precio }}</strong>
-        </div>
+  <!-- TABLA DE DEUDAS POR PAGAR -->
+  <div class="tabla-contenedor" *ngIf="resultados.length > 0">
+    <table class="tabla-historial" aria-label="Deudas por pagar">
+      <thead>
+        <tr>
+          <th>N.º de deuda</th>
+          <th>Concepto</th>
+          <th>Vencimiento</th>
+          <th>Estado</th>
+          <th class="monto">Monto</th>
+          <th class="acciones">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let p of resultados; trackBy: trackByDeuda">
+          <tr [class.seleccionada]="deudaSeleccionada === p">
+            <td class="folio">#{{ p.id }}</td>
+            <td>
+              <span class="principal">{{ p.nameC }}</span>
+              <span class="secundario">{{ p.nombre }}</span>
+            </td>
+            <td>{{ p.fechaVencimiento | date:'dd/MM/yyyy' }}</td>
+            <td><span class="estado" [ngClass]="claseEstado(p.estado)">{{ etiquetaEstado[p.estado] }}</span></td>
+            <td class="monto">${{ p.precio | number:'1.0-2' }}</td>
+            <td class="acciones">
+              <div class="acciones-fila">
+                <button *ngIf="!estaEnCarrito(p); else agregado"
+                        type="button"
+                        class="hu06-boton hu06-boton-carrito"
+                        [disabled]="p.estado === enConvenio"
+                        [title]="p.estado === enConvenio ? 'Esta deuda se paga a través de las cuotas de su convenio' : ''"
+                        (click)="agregar(p)">
+                  {{ p.estado === enConvenio ? 'Se paga en cuotas' : 'Agregar al carrito' }}
+                </button>
+                <ng-template #agregado>
+                  <span class="hu06-agregado" role="status">
+                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i> ¡Agregado al carrito!
+                  </span>
+                </ng-template>
 
-        <div class="hu06-campo">
-          <span>Estado</span>
-          <strong>{{ etiquetaEstado[p.estado] }}</strong>
-        </div>
+                <button type="button"
+                        class="hu06-boton hu06-boton-detalle"
+                        (click)="alternarDetalle(p)"
+                        [attr.aria-expanded]="deudaSeleccionada === p">
+                  {{ deudaSeleccionada === p ? 'Ocultar detalle' : 'Ver detalle' }}
+                </button>
+              </div>
+            </td>
+          </tr>
 
-        <div class="hu06-campo">
-          <span>Vencimiento</span>
-          <strong>{{ p.fechaVencimiento | date:'dd/MM/yyyy' }}</strong>
-        </div>
-      </div>
-
-      <div class="hu06-detalle-footer">
-        <button type="button"
-                class="hu06-boton hu06-boton-cerrar"
-                (click)="cerrarDetalle()">
-          Volver al listado
-        </button>
-      </div>
-    </section>
+          <!-- HU-06: Detalle de la deuda, desplegado bajo su fila -->
+          <tr *ngIf="deudaSeleccionada === p" class="fila-detalle">
+            <td colspan="6">
+              <div class="hu06-detalle-grid">
+                <div class="hu06-campo">
+                  <span>Identificador</span>
+                  <strong>{{ p.id }}</strong>
+                </div>
+                <div class="hu06-campo">
+                  <span>Nombre</span>
+                  <strong>{{ p.nombre }}</strong>
+                </div>
+                <div class="hu06-campo">
+                  <span>Concepto</span>
+                  <strong>{{ p.nameC }}</strong>
+                </div>
+                <div class="hu06-campo">
+                  <span>Monto</span>
+                  <strong>${{ p.precio | number:'1.0-2' }}</strong>
+                </div>
+                <div class="hu06-campo">
+                  <span>Estado</span>
+                  <strong>{{ etiquetaEstado[p.estado] }}</strong>
+                </div>
+                <div class="hu06-campo">
+                  <span>Vencimiento</span>
+                  <strong>{{ p.fechaVencimiento | date:'dd/MM/yyyy' }}</strong>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
   </div>
-</div>
 
-<p class="sin-resultados" *ngIf="totalResultados === 0">No hay deudas con esos filtros.</p>
+  <!-- Sin deudas o sin coincidencias -->
+  <div class="vacio" *ngIf="deudas.length === 0">
+    <p>No tienes deudas pendientes de pago.</p>
+  </div>
+  <p class="sin-resultados" *ngIf="deudas.length > 0 && resultados.length === 0">No hay deudas con esos filtros.</p>
+
+</main>
 
 <app-footer></app-footer>
