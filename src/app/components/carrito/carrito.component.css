@@ -304,6 +304,41 @@
   background-color: #f4f7fa;
 }
 
+/* Botón para quitar una deuda del carrito (solo tokens del Design System) */
+.tabla-historial .acciones {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn-quitar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: var(--card-bg);
+  color: var(--error-color);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-quitar:hover {
+  background-color: var(--error-bg);
+}
+
+.btn-quitar:focus-visible {
+  outline: 3px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.btn-quitar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .btn-accion:focus-visible,
 .btn-secundario:focus-visible,
 .btn-volver:focus-visible,

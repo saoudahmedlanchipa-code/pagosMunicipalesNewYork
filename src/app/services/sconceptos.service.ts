@@ -14,7 +14,8 @@ export class SconceptosService {
     if (this.estaEnCarro(producto)) {
       return false;
     }
-    this.productosCarrito.push(producto);
+    // Inmutabilidad: se crea una lista nueva en vez de usar push
+    this.productosCarrito = [...this.productosCarrito, producto];
     return true;
   }
 
@@ -23,8 +24,16 @@ export class SconceptosService {
     return this.productosCarrito.some(p => p.id === producto.id);
   }
 
-  obtenerCarro(){
-    return this.productosCarrito;
+  /** Devuelve una copia para que ningún componente modifique el carrito por fuera del servicio. */
+  obtenerCarro(): any[] {
+    return [...this.productosCarrito];
+  }
+
+  /** Quita una deuda del carrito por su id. Devuelve false si no estaba en el carrito. */
+  quitarDelCarro(id: number): boolean {
+    const cantidadAntes = this.productosCarrito.length;
+    this.productosCarrito = this.productosCarrito.filter(p => p.id !== id);
+    return this.productosCarrito.length < cantidadAntes;
   }
 
   // HU-13: después de un pago aprobado el carrito queda vacío

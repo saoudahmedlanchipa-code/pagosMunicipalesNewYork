@@ -38,6 +38,9 @@
   <!-- PASO 1: VISTA DEL CARRITO -->
   <div *ngIf="pasoActual === 'carrito'">
 
+    <app-notificacion *ngIf="mensajeQuitado !== ''" tipo="exito" [mensaje]="mensajeQuitado"
+                      [cerrable]="true" (cerrar)="mensajeQuitado = ''"></app-notificacion>
+
     <div *ngIf="productosCarrito.length === 0" class="vacio">
       <p>El carrito está vacío.</p>
       <button type="button" class="btn-ir" (click)="irADeudas()">Ir a mis deudas</button>
@@ -53,6 +56,7 @@
               <th>Vencimiento</th>
               <th>Estado</th>
               <th class="monto">Monto</th>
+              <th class="acciones">Acción</th>
             </tr>
           </thead>
           <tbody>
@@ -69,6 +73,12 @@
                 </span>
               </td>
               <td class="monto">${{ (item.precio || item.monto || item.valor) | number:'1.0-2' }}</td>
+              <td class="acciones">
+                <button type="button" class="btn-quitar" (click)="quitar(item.id)"
+                        [attr.aria-label]="'Quitar la deuda #' + item.id + ' del carrito'">
+                  <i class="bi bi-trash" aria-hidden="true"></i> Quitar
+                </button>
+              </td>
             </tr>
           </tbody>
         </table>

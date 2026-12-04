@@ -27,6 +27,9 @@ export class CarritoComponent implements OnInit {
 
   comprobanteActual: Comprobante | null = null;
 
+  // Aviso que aparece después de quitar una deuda del carrito
+  mensajeQuitado: string = '';
+
   // Nombre legible del estado de cada deuda
   etiquetaEstado: Record<string, string> = ETIQUETAS_ESTADO_PAGO;
 
@@ -57,9 +60,18 @@ export class CarritoComponent implements OnInit {
     }, 0);
   }
 
+  // Quita una deuda del carrito; vuelve a estar disponible en "Mis deudas"
+  quitar(id: number): void {
+    if (!this.carritoservi.quitarDelCarro(id)) return;
+
+    this.productosCarrito = this.carritoservi.obtenerCarro();
+    this.mensajeQuitado = `Se quitó la deuda #${id} del carrito.`;
+  }
+
   // Muestra el formulario de pago
   irAPagar(): void {
     if (this.productosCarrito.length === 0) return;
+    this.mensajeQuitado = '';
     this.pasoActual = 'pago';
   }
 
