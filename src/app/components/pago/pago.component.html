@@ -10,10 +10,45 @@
         <span>${{ item.precio }}</span>
       </li>
     </ul>
-    <p class="resumen-total">
-      <span>Total a pagar</span>
-      <strong>${{ total }}</strong>
-    </p>
+    <div class="descuentos-disponibles" *ngIf="codigosDisponibles.length > 0">
+      <strong>Descuentos disponibles</strong>
+
+      <p *ngFor="let c of codigosDisponibles">
+        {{ c.codigo }} -> {{ c.porcentaje }}% de descuento
+        (Válido hasta: {{ c.fechaVencimiento }})
+      </p>
+    </div>
+    <div class="campo">
+  <label>Código de descuento</label>
+
+  <input type="text"
+    placeholder="Ingrese su código"
+    [(ngModel)]="codigoIngresado"
+    [class.codigo-invalido]="errorCodigo"
+    (ngModelChange)="errorCodigo = false; codigoAplicado = undefined"
+    [disabled]="estado === EstadoPago.PROCESANDO">
+
+  <small class="error" *ngIf="errorCodigo">
+    El código de descuento no es válido.
+  </small>
+
+  <button type="button"
+    class="btn-secundario btn-aplicar"
+    (click)="aplicarCodigo()"
+    [disabled]="estado === EstadoPago.PROCESANDO">
+    Aplicar
+  </button>
+</div>
+
+<p *ngIf="codigoAplicado !== undefined">
+  Descuento ({{ codigoAplicado.porcentaje }}%):
+  -${{ montoDescuento }}
+</p>
+
+<p class="resumen-total">
+  <span>Total a pagar</span>
+  <strong>${{ totalConDescuento }}</strong>
+</p>
   </div>
 
   <form #formPago="ngForm" (ngSubmit)="pagar(formPago)" novalidate>
@@ -83,7 +118,7 @@
             <dt>Banco</dt><dd>NYC Municipal Bank</dd>
             <dt>Cuenta corriente</dt><dd>0001-2345-6789</dd>
             <dt>Titular</dt><dd>Municipalidad de New York</dd>
-            <dt>Monto</dt><dd>${{ total }}</dd>
+            <dt>Monto</dt><dd>${{ totalConDescuento }}</dd>
           </dl>
         </div>
 

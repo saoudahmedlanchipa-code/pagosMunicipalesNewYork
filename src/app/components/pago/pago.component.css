@@ -232,3 +232,30 @@ fieldset {
     flex-direction: column;
   }
 }
+
+.campo input[type="text"].codigo-invalido {
+  border-color: #e00034;
+}
+
+.btn-aplicar {
+  background-color: #17354b;
+  color: white;
+  margin-top: 8px;
+}
+
+.btn-aplicar:hover:not(:disabled) {
+  background-color: #174568;
+}
+
+.descuentos-disponibles {
+  background-color: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 15px;
+  color: #2e7d32;
+}
+
+.descuentos-disponibles p {
+  margin: 8px 0;
+}

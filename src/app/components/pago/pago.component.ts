@@ -12,6 +12,9 @@ import {
   RegistrarPagoDto
 } from '../../shared/models';
 
+import { CodigoDescuentoService } from '../../services/codigo-descuento.service';
+import { CodigoDescto } from '../../shared/models/interfaces/codigo-descto.interface';
+
 /**
  * HU-13 Realizar pagos.
  * Recibe los ítems y el total desde el carrito (@Input), valida los datos
@@ -48,7 +51,46 @@ export class PagoComponent {
   estado: EstadoPago = EstadoPago.PENDIENTE;
   mensajeError: string = '';
 
-  constructor(private pagoService: PagoService, private auth: AuthService) { }
+  constructor(private pagoService: PagoService, private auth: AuthService, private codigoService: CodigoDescuentoService) { }
+
+  codigoIngresado: string = '';
+  codigoAplicado: CodigoDescto | undefined
+  errorCodigo: boolean = false;
+
+  aplicarCodigo(): void {
+    const usuario = this.auth.getUsuarioActual();
+    if (usuario === null) {
+      return;
+    }
+
+    this.codigoAplicado = this.codigoService.validarCodigo(
+      this.codigoIngresado,
+      usuario.id
+    );
+
+    this.errorCodigo = this.codigoAplicado === undefined;
+  }
+
+  get montoDescuento(): number {
+    if (this.codigoAplicado !== undefined) {
+      return this.total * (this.codigoAplicado.porcentaje / 100);
+    }
+    return 0;
+  }
+
+  get totalConDescuento(): number {
+    return this.total - this.montoDescuento;
+  }
+
+  get codigosDisponibles(): CodigoDescto[] {
+  const usuario = this.auth.getUsuarioActual();
+
+  if (usuario === null) {
+    return [];
+  }
+
+  return this.codigoService.listarCodigosDisponibles(usuario.id);
+}
 
   get textoBoton(): string {
     if (this.estado === EstadoPago.PROCESANDO) {
@@ -57,7 +99,7 @@ export class PagoComponent {
     if (this.estado === EstadoPago.RECHAZADO) {
       return 'Reintentar pago';
     }
-    return 'Pagar $' + this.total;
+    return 'Pagar $' + this.totalConDescuento;
   }
 
   esTarjeta(): boolean {
@@ -88,12 +130,31 @@ export class PagoComponent {
       metodoPago: this.datosPago.metodo
     };
 
+    if (this.codigoAplicado !== undefined) {
+      this.codigoAplicado = this.codigoService.validarCodigo(
+        this.codigoAplicado.codigo,
+        dto.usuarioId
+      );
+
+      if (this.codigoAplicado === undefined) {
+        this.errorCodigo = true;
+        return;
+      }
+    }
+
     this.estado = EstadoPago.PROCESANDO;
 
-    this.pagoService.procesarPago(dto, this.items, this.total, this.datosPago.numeroTarjeta)
+    this.pagoService.procesarPago(dto, this.items, this.totalConDescuento, this.datosPago.numeroTarjeta)
       .subscribe({
         next: (pago: Pago) => {
           this.estado = EstadoPago.PAGADO;
+          if(this.codigoAplicado !== undefined) {
+            this.codigoService.utilizarCodigo(
+              this.codigoAplicado.codigo,
+              pago.usuarioId
+            )
+          }
+
           this.pagoExitoso.emit(pago);
         },
         error: (error: Error) => {

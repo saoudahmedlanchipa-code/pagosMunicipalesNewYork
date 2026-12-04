@@ -36,7 +36,7 @@ import { LoginComponent } from './components/login/login.component';
 
 import { RegisterComponent } from './components/register/register.component';
 
- 
+
 
 // 1. Importación actualizada de tu nuevo componente
 
@@ -54,6 +54,7 @@ import { AdminInicioComponent } from './components/admin-inicio/admin-inicio.com
 
 import { HistorialDeudasComponent } from './components/historial-deudas/historial-deudas.component';
 
+import { CodigoDescuentoComponent } from './components/codigo-descuento/codigo-descuento.component';
 import { CobranzaComponent } from './components/cobranza/cobranza.component';
 
 import { MontoPipe } from './shared/pipes/monto.pipe';
@@ -109,7 +110,8 @@ import { MontoPipe } from './shared/pipes/monto.pipe';
 
     AdminInicioComponent,
 
-    HistorialDeudasComponent
+    HistorialDeudasComponent,
+      CodigoDescuentoComponent
 
   ],
 
