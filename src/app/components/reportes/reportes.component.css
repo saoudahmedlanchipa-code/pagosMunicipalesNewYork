@@ -1,0 +1,9 @@
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.filtros .campo { margin-bottom: 0; }
+.admin .tabla thead th { background: var(--primary-blue); color: var(--card-bg); }
+[role="alert"] { margin: 12px 0 0; color: var(--error-color); }

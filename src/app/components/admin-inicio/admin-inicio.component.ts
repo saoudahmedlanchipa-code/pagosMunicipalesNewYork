@@ -106,7 +106,8 @@ export class AdminInicioComponent {
 
       titulo: 'Reportes de Recaudación',
 
-      descripcion: 'Revisa la recaudación municipal por período y por tipo de concepto.'
+      descripcion: 'Revisa la recaudación municipal por período y por tipo de concepto.',
+      ruta: '/admin/reportes'
 
     }
 
